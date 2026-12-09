@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: #c9c3d2;
+  --color-sidebarActive: #eadce4;
+  --color-tableHead: #eadce4;
+  --color-orange: #f98a02;
+  --color-purpleDark: #2b1245;
+  --color-pink: #ba5187;
+  --color-maroon: #9c1457;
+  --color-textGray: #7a7686;
+  --color-red: #b3261e;
+  --color-teal: #1f7a4d;
+  --color-purpleBar: #4a2c82;
+  --color-badgeOkBg: #deebe5;
+  --color-badgeOkText: #2f7a56;
+  --color-badgeOkBorder: #9fc9b2;
+  --color-badgeWarnBg: #fdf0dc;
+  --color-badgeWarnText: #c17d12;
+  --color-badgeWarnBorder: #f0c585;
+  --color-badgeBadBg: #fbdede;
+  --color-badgeBadText: #c0423b;
+  --color-badgeBadBorder: #f0a9a4;
+  --color-badgeMuteBg: #e3e3e3;
+  --color-badgeMuteText: #6e6e6e;
+  --color-badgeMuteBorder: #c4c4c4;
+}
+
+@theme inline {
+  --font-lora: var(--font-lora), serif;
+  --font-baloo: var(--font-baloo), sans-serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+}
+
+body {
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+.font-serif-custom {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-lora: var(--font-lora), serif;
+  --font-baloo: var(--font-baloo), sans-serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-jakarta), sans-serif;
+  }
+}
+
+.font-serif-custom {
+  font-family: var(--font-playfair), Georgia, serif;
+}
