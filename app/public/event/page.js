@@ -24,15 +24,15 @@ function formatRentangTanggal(mulai, selesai) {
 
 function getEventBadge(event) {
   if (event.bisa_daftar) {
-    return { label: 'BERLANGSUNG', cls: 'bg-[#3b0764] text-white' };
+    return { label: 'BERLANGSUNG', cls: 'bg-plum text-white' };
   }
   if (event.status === 'buka') {
-    return { label: 'SEGERA DIBUKA', cls: 'bg-[#d1d5db] text-[#374151]' };
+    return { label: 'SEGERA DIBUKA', cls: 'bg-garis text-muted' };
   }
   if (event.status === 'selesai') {
-    return { label: 'SELESAI', cls: 'bg-[#f472b6] text-white' };
+    return { label: 'SELESAI', cls: 'bg-magenta text-white' };
   }
-  return { label: 'DITUTUP', cls: 'bg-[#d1d5db] text-[#374151]' };
+  return { label: 'DITUTUP', cls: 'bg-garis text-muted' };
 }
 
 export default function EventCatalogPage() {
@@ -71,29 +71,29 @@ export default function EventCatalogPage() {
   }, [loadEvents]);
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       <header className="mb-9">
-        <span className="text-[#9333ea] text-[0.85rem] font-bold tracking-[1px] uppercase block mb-1.5">
-          EVENT
+        <span className="font-serif-custom italic text-magenta text-[18px] leading-none block mb-2">
+          Event
         </span>
-        <h1 className="text-[2.2rem] font-extrabold text-[#3b0764] tracking-[-0.5px] mb-1.5">
+        <h1 className="font-serif-custom text-[32px] sm:text-[44px] font-semibold text-plum tracking-[-0.01em] mb-2 leading-[1.08]">
           Sedang Berlangsung
         </h1>
-        <p className="text-[#6b7280] text-[0.95rem]">
+        <p className="text-muted text-[14px] leading-[1.75]">
           Pilih event yang ingin kamu ikuti lalu selesaikan pendaftaran
         </p>
       </header>
 
       {error && (
-        <div className="mb-6 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+        <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
         </div>
       )}
 
       {loading ? (
-        <p className="text-sm text-[#6b7280]">Memuat daftar event...</p>
+        <p className="text-sm text-muted">Memuat daftar event...</p>
       ) : events.length === 0 ? (
-        <div className="border border-[#e5e7eb] rounded-xl p-12 text-center text-sm text-[#6b7280]">
+        <div className="border border-garis rounded-none p-12 text-center text-sm text-muted">
           Belum ada event yang tersedia saat ini.
         </div>
       ) : (
@@ -103,15 +103,15 @@ export default function EventCatalogPage() {
             return (
               <article
                 key={ev.id}
-                className="bg-white rounded-xl relative overflow-hidden flex flex-col border border-[#e5e7eb] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
+                className="bg-white rounded-none relative overflow-hidden flex flex-col border border-garis shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
               >
                 <div
-                  className={`absolute top-0 right-0 px-3.5 py-1.5 text-[0.68rem] font-extrabold tracking-[0.5px] rounded-bl-lg uppercase ${badge.cls}`}
+                  className={`absolute top-3 right-3 px-3.5 py-1.5 text-[0.68rem] font-semibold tracking-[0.5px] rounded-full uppercase ${badge.cls}`}
                 >
                   {badge.label}
                 </div>
 
-                <div className="h-35 flex items-center justify-center px-5 pt-6 pb-3 border-b border-[#f3f4f6]">
+                <div className="h-35 flex items-center justify-center px-5 pt-6 pb-3 border-b border-garis">
                   {ev.poster_url ? (
                     <img
                       src={ev.poster_url}
@@ -119,55 +119,55 @@ export default function EventCatalogPage() {
                       className="max-h-21.25 max-w-[80%] object-contain"
                     />
                   ) : (
-                    <div className="px-4 py-2 rounded bg-[#f3e8ff] text-[#3b0764] font-extrabold text-sm text-center">
+                    <div className="px-4 py-2 rounded-none bg-violet/10 text-plum font-serif-custom text-[16px] font-semibold text-center">
                       {ev.judul}
                     </div>
                   )}
                 </div>
 
-                <div className="p-5 flex flex-col grow">
-                  <h2 className="text-[0.92rem] font-bold text-[#111827] mb-3.5 leading-[1.35] line-clamp-2">
+                <div className="p-7 flex flex-col grow">
+                  <h2 className="font-serif-custom text-[18px] sm:text-[19px] font-semibold text-plum mb-3.5 leading-[1.3] line-clamp-2">
                     {ev.judul}
                   </h2>
 
-                  <ul className="space-y-2 text-[0.8rem] text-[#9ca3af] mb-4">
+                  <ul className="space-y-2 text-[0.8rem] text-muted mb-4">
                     <li className="flex justify-between items-center gap-2">
-                      <span className="flex items-center gap-1.5 text-[#9ca3af] shrink-0">
+                      <span className="flex items-center gap-1.5 text-muted shrink-0">
                         <span className="text-xs opacity-60">📅</span> Pendaftaran
                       </span>
-                      <span className="text-[#4b5563] font-medium text-right">
+                      <span className="text-muted font-semibold text-right">
                         {formatRentangTanggal(ev.pendaftaran_mulai, ev.pendaftaran_selesai)}
                       </span>
                     </li>
                     <li className="flex justify-between items-center gap-2">
-                      <span className="flex items-center gap-1.5 text-[#9ca3af] shrink-0">
+                      <span className="flex items-center gap-1.5 text-muted shrink-0">
                         <span className="text-xs opacity-60">📅</span> Pelaksanaan
                       </span>
-                      <span className="text-[#4b5563] font-medium text-right">
+                      <span className="text-muted font-semibold text-right">
                         {formatTanggal(ev.tanggal_event)}
                       </span>
                     </li>
                     <li className="flex justify-between items-center gap-2">
-                      <span className="flex items-center gap-1.5 text-[#9ca3af] shrink-0">
+                      <span className="flex items-center gap-1.5 text-muted shrink-0">
                         <span className="text-xs opacity-60">📍</span> Lokasi
                       </span>
-                      <span className="text-[#4b5563] font-medium text-right truncate">
+                      <span className="text-muted font-semibold text-right truncate">
                         {ev.lokasi || '-'}
                       </span>
                     </li>
                   </ul>
 
                   <div className="mt-auto">
-                    <div className="flex justify-between items-center border-t border-[#f3f4f6] pt-3 mb-3.5 text-[0.82rem] text-[#374151]">
+                    <div className="flex justify-between items-center border-t border-garis pt-3 mb-3.5 text-[0.82rem] text-muted">
                       <span>Kuota</span>
-                      <strong className="text-[#111827] font-extrabold">
+                      <strong className="text-plum font-semibold">
                         {ev.kuota ? `${ev.kuota} Peserta` : 'Tidak Terbatas'}
                       </strong>
                     </div>
 
                     <Link
                       href={`/public/event/${ev.slug}`}
-                      className="block w-full bg-[#22123b] hover:bg-[#331b57] text-white text-center py-3 rounded-md text-[0.78rem] font-bold tracking-[0.5px] uppercase transition-colors"
+                      className="inline-flex items-center justify-center w-full bg-plum hover:bg-magenta text-white text-center py-3 rounded-none text-[0.78rem] font-semibold tracking-[0.5px] uppercase transition-colors min-h-12"
                     >
                       SELENGKAPNYA
                     </Link>
@@ -180,7 +180,7 @@ export default function EventCatalogPage() {
       )}
 
       {meta.last_page > 1 && (
-        <div className="flex items-center justify-between mt-8 text-xs text-[#6b7280]">
+        <div className="flex items-center justify-between mt-8 text-xs text-muted">
           <span>
             Halaman {meta.current_page} dari {meta.last_page}
           </span>
@@ -189,7 +189,7 @@ export default function EventCatalogPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="px-3.5 py-2 border border-[#d1d5db] rounded-sm font-bold disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-12 px-3.5 py-2 border border-garis rounded-none font-semibold disabled:opacity-40 cursor-pointer"
             >
               Sebelumnya
             </button>
@@ -197,7 +197,7 @@ export default function EventCatalogPage() {
               type="button"
               disabled={page >= meta.last_page}
               onClick={() => setPage((p) => p + 1)}
-              className="px-3.5 py-2 border border-[#d1d5db] rounded-sm font-bold disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center justify-center px-3.5 py-2 border border-garis rounded-none font-semibold disabled:opacity-40 cursor-pointer min-h-12"
             >
               Berikutnya
             </button>

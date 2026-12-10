@@ -19,8 +19,8 @@ function EditBookContent() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p className="text-sm text-textGray font-baloo">Memuat data buku...</p>;
-  if (error) return <p className="text-sm text-red font-baloo">{error}</p>;
+  if (loading) return <p className="text-sm text-textGray font-body">Memuat data buku...</p>;
+  if (error) return <p className="text-sm text-red font-body">{error}</p>;
   if (!book) return null;
 
   return <BookForm initialData={book} />;
@@ -30,9 +30,9 @@ export default function EditBookPage() {
   return (
     <div>
       <p className="text-xs font-bold text-pink mb-1">Manajemen Buku</p>
-      <h1 className="font-lora text-2xl font-semibold mb-6">Edit Buku</h1>
+      <h1 className="font-serif-custom text-2xl font-semibold mb-6">Edit Buku</h1>
 
-      <Suspense fallback={<p className="text-sm text-textGray font-baloo">Memuat data buku...</p>}>
+      <Suspense fallback={<p className="text-sm text-textGray font-body">Memuat data buku...</p>}>
         <EditBookContent />
       </Suspense>
     </div>

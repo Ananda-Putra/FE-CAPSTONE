@@ -251,8 +251,8 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
   const scaledFontPx = Math.max(8, (Number(tplForm.font_size || 24) * previewWidth) / 842);
 
   const inputClass =
-    'w-full border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark';
-  const labelClass = 'block text-xs font-semibold text-textGray mb-1 font-baloo';
+    'w-full border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark';
+  const labelClass = 'block text-xs font-semibold text-textGray mb-1 font-body';
 
   return (
     <div className="space-y-6">
@@ -260,14 +260,14 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
       <div className="bg-white border border-border rounded-[3px] p-4 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap items-end gap-4">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-baloo">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-body">
               Mata Pelajaran
             </label>
             <select
               value={selectedSubjectId}
               disabled={loadingSubjects || subjects.length === 0}
               onChange={(e) => setSelectedSubjectId(e.target.value)}
-              className="w-60 border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark"
+              className="w-60 border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark"
             >
               {subjects.length === 0 && <option value="">Belum ada mata pelajaran</option>}
               {subjects.map((sub) => (
@@ -279,13 +279,13 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-baloo">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-body">
               Jenjang
             </label>
             <select
               value={jenjang}
               onChange={(e) => setJenjang(e.target.value)}
-              className="w-40 border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark"
+              className="w-40 border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark"
             >
               {jenjangOptions.map((j) => (
                 <option key={j} value={j}>
@@ -307,24 +307,24 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
                 ? 'Klik Simpan Template terlebih dahulu sebelum generate'
                 : 'Generate PDF untuk Rank 1 - 30'
           }
-          className="px-4 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-baloo font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
+          className="px-4 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-body font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
         >
           {generating ? 'Memproses PDF...' : 'Generate Sertifikat (Rank 1–30)'}
         </button>
       </div>
 
       {hasUnsavedChanges && existingTemplate && (
-        <div className="p-3 rounded-[3px] bg-[#fff4e5] border border-orange/30 text-orange text-xs font-baloo">
+        <div className="p-3 rounded-[3px] bg-[#fff4e5] border border-orange/30 text-orange text-xs font-body">
           Ada perubahan pengaturan template yang belum disimpan. Klik <strong>Simpan Template</strong> sebelum menekan{' '}
           <strong>Generate Sertifikat</strong>.
         </div>
       )}
 
       {error && (
-        <div className="p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
       {success && (
-        <div className="p-3 rounded-[3px] bg-[#e6f6ee] border border-teal/30 text-teal text-xs font-baloo">
+        <div className="p-3 rounded-[3px] bg-[#e6f6ee] border border-teal/30 text-teal text-xs font-body">
           {success}
         </div>
       )}
@@ -338,8 +338,8 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
             className="lg:col-span-5 bg-white border border-border rounded-[3px] p-5 space-y-4"
           >
             <div className="border-b border-[#eee] pb-3">
-              <h2 className="font-lora text-base font-semibold">Template Sertifikat ({jenjang})</h2>
-              <p className="text-xs text-textGray font-baloo mt-0.5">
+              <h2 className="font-serif-custom text-base font-semibold">Template Sertifikat ({jenjang})</h2>
+              <p className="text-xs text-textGray font-body mt-0.5">
                 Ukuran kertas A4 Landscape (842pt × 595pt).
               </p>
             </div>
@@ -352,18 +352,18 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
                 type="file"
                 accept="image/jpeg,image/png"
                 onChange={handleFileChange}
-                className="block w-full text-xs text-textGray font-baloo file:mr-3 file:py-2 file:px-3 file:rounded-[3px] file:border-0 file:text-xs file:font-semibold file:bg-sidebarActive file:text-purpleDark cursor-pointer"
+                className="block w-full text-xs text-textGray font-body file:mr-3 file:py-2 file:px-3 file:rounded-[3px] file:border-0 file:text-xs file:font-semibold file:bg-sidebarActive file:text-purpleDark cursor-pointer"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-textGray font-baloo">Posisi X (pt) *</label>
+                  <label className="text-xs font-semibold text-textGray font-body">Posisi X (pt) *</label>
                   <button
                     type="button"
                     onClick={() => setTplForm((p) => ({ ...p, name_x: '421' }))}
-                    className="text-[11px] font-semibold text-pink hover:underline cursor-pointer font-baloo"
+                    className="text-[11px] font-semibold text-pink hover:underline cursor-pointer font-body"
                   >
                     Tengah (421)
                   </button>
@@ -446,7 +446,7 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
             <button
               type="submit"
               disabled={savingTemplate || loadingTemplate}
-              className="w-full py-2 rounded-[3px] bg-purpleDark text-white text-sm font-baloo font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              className="w-full py-2 rounded-[3px] bg-purpleDark text-white text-sm font-body font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {savingTemplate ? 'Menyimpan Template...' : 'Simpan Template'}
             </button>
@@ -456,8 +456,8 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
           <div className="lg:col-span-7 bg-white border border-border rounded-[3px] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-lora text-base font-semibold">Preview Posisi Nama</h2>
-                <p className="text-xs text-textGray font-baloo">
+                <h2 className="font-serif-custom text-base font-semibold">Preview Posisi Nama</h2>
+                <p className="text-xs text-textGray font-body">
                   Klik pada area gambar untuk mengatur titik tengah koordinat X & Y secara langsung.
                 </p>
               </div>
@@ -466,7 +466,7 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
                 value={sampleName}
                 onChange={(e) => setSampleName(e.target.value)}
                 placeholder="Contoh nama peserta"
-                className="w-52 border border-border rounded-[3px] px-2.5 py-1 text-xs font-baloo focus:outline-none focus:border-purpleDark"
+                className="w-52 border border-border rounded-[3px] px-2.5 py-1 text-xs font-body focus:outline-none focus:border-purpleDark"
               />
             </div>
 
@@ -478,7 +478,7 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
               }`}
             >
               {loadingTemplate ? (
-                <div className="w-full h-full flex items-center justify-center text-xs text-textGray font-baloo">
+                <div className="w-full h-full flex items-center justify-center text-xs text-textGray font-body">
                   Memuat template...
                 </div>
               ) : previewBgUrl ? (
@@ -508,7 +508,7 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
                   </div>
                 </>
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-xs text-textGray font-baloo px-6 text-center">
+                <div className="w-full h-full flex items-center justify-center text-xs text-textGray font-body px-6 text-center">
                   Template untuk jenjang {jenjang} belum dibuat. Upload gambar template di sebelah kiri untuk melihat
                   preview.
                 </div>
@@ -520,19 +520,19 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
 
       {/* Daftar Sertifikat Terbit */}
       <div className="bg-white border border-border rounded-[3px] overflow-x-auto">
-        <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-          <h3 className="font-lora text-base font-semibold">Sertifikat Terbit ({jenjang})</h3>
-          <span className="text-xs text-textGray font-baloo">Total: {certificates.length} sertifikat</span>
+        <div className="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-serif-custom text-base font-semibold">Sertifikat Terbit ({jenjang})</h3>
+          <span className="text-xs text-textGray font-body">Total: {certificates.length} sertifikat</span>
         </div>
 
         {loadingCerts ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Memuat daftar sertifikat...</p>
+          <p className="p-6 text-sm text-textGray font-body">Memuat daftar sertifikat...</p>
         ) : certificates.length === 0 ? (
-          <p className="p-6 text-sm text-textGray font-baloo">
+          <p className="p-6 text-sm text-textGray font-body">
             Belum ada sertifikat digenerate untuk mata pelajaran & jenjang ini.
           </p>
         ) : (
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[820px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode</th>
@@ -543,7 +543,7 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
                 <th className="py-3 px-4 font-semibold text-right">File</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee] text-sm font-baloo">
+            <tbody className="divide-y divide-[#eee] text-sm font-body">
               {certificates.map((cert) => (
                 <tr key={cert.id} className="hover:bg-[#fcfcfc]">
                   <td className="py-3 px-4 whitespace-nowrap">

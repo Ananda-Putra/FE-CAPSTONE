@@ -79,12 +79,12 @@ export default function BookListPage() {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-bold text-pink mb-1">Manajemen</p>
-          <h1 className="font-lora text-2xl font-semibold">Katalog Buku</h1>
+          <h1 className="font-serif-custom text-2xl font-semibold">Katalog Buku</h1>
         </div>
 
         <Link
           href="/admin/buku/tambah"
-          className="px-4 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-baloo font-semibold hover:opacity-90"
+          className="inline-flex items-center justify-center w-full sm:w-auto px-4 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-body font-semibold hover:opacity-90"
         >
           + Tambah Buku
         </Link>
@@ -98,11 +98,11 @@ export default function BookListPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Cari judul buku atau penulis..."
-            className="w-full sm:w-72 border border-border rounded-[3px] px-3 py-1.5 text-xs font-baloo bg-white focus:outline-none focus:border-purpleDark"
+            className="w-full sm:w-72 border border-border rounded-[3px] px-3 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-purpleDark"
           />
           <button
             type="submit"
-            className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-baloo font-semibold hover:opacity-90 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-body font-semibold hover:opacity-90 cursor-pointer"
           >
             Cari
           </button>
@@ -110,28 +110,28 @@ export default function BookListPage() {
             <button
               type="button"
               onClick={handleResetSearch}
-              className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-baloo text-textGray hover:bg-[#fafafa] cursor-pointer"
+              className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-body text-textGray hover:bg-[#fafafa] cursor-pointer"
             >
               Reset
             </button>
           )}
         </form>
 
-        <span className="text-xs text-textGray font-baloo">Total: {meta.total} buku</span>
+        <span className="text-xs text-textGray font-body">Total: {meta.total} buku</span>
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
 
       {/* Tabel Buku */}
       <div className="bg-white border border-border rounded-[3px] overflow-x-auto">
         {loading ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Memuat daftar buku...</p>
+          <p className="p-6 text-sm text-textGray font-body">Memuat daftar buku...</p>
         ) : books.length === 0 ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Belum ada buku yang sesuai dengan pencarian.</p>
+          <p className="p-6 text-sm text-textGray font-body">Belum ada buku yang sesuai dengan pencarian.</p>
         ) : (
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[760px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Buku</th>
@@ -142,7 +142,7 @@ export default function BookListPage() {
                 <th className="py-3 px-4 font-semibold text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee] text-sm font-baloo">
+            <tbody className="divide-y divide-[#eee] text-sm font-body">
               {books.map((book) => {
                 const cover = getStorageUrl(book.cover);
                 const isActive = Boolean(book.is_active);
@@ -234,7 +234,7 @@ export default function BookListPage() {
 
       {/* Pagination */}
       {meta.last_page > 1 && (
-        <div className="flex items-center justify-between mt-4 text-xs font-baloo text-textGray">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-xs font-body text-textGray">
           <span>
             Halaman {meta.current_page} dari {meta.last_page} (Total {meta.total} buku)
           </span>

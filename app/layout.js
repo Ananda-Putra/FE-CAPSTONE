@@ -1,16 +1,17 @@
-import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
+import { EB_Garamond, Poppins } from 'next/font/google';
 import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
+// Font aplikasi (sesuai style guide Figma: judul EB Garamond, isi Poppins)
+const ebGaramond = EB_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  weight: ['400', '600'],
+  variable: '--font-ebgaramond-src',
 });
 
-const playfair = Playfair_Display({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-playfair',
+  weight: ['400', '500', '600'],
+  variable: '--font-poppins-body-src',
 });
 
 export const metadata = {
@@ -20,7 +21,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${playfair.variable}`}>
+    <html lang="id" className={`${ebGaramond.variable} ${poppins.variable}`}>
       <body className="antialiased bg-[#FBF9FC] text-[#1D1135]">
         {children}
       </body>

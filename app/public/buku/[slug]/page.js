@@ -100,30 +100,30 @@ function DetailBukuContent() {
   }
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       <button
         type="button"
         onClick={() => router.push('/public/buku')}
-        className="w-8 h-8 rounded-full bg-[#e5e7eb] hover:bg-gray-300 flex items-center justify-center mb-6 text-[#374151] cursor-pointer"
+        className="w-12 h-12 rounded-full bg-garis hover:bg-garis flex items-center justify-center mb-6 text-muted cursor-pointer"
       >
         &#x2190;
       </button>
 
-      <span className="text-[0.85rem] text-[#6b7280] block mb-5">
+      <span className="text-[0.85rem] text-muted block mb-5">
         Buku persiapan untuk kompetisi
       </span>
 
       {feedback.text && (
         <div
-          className={`mb-6 px-4 py-3 rounded-md text-xs font-semibold flex items-center justify-between border ${
+          className={`min-h-12 mb-6 px-4 py-3 rounded-none text-xs font-semibold flex items-center justify-between border ${
             feedback.type === 'success'
-              ? 'bg-[#f0fdf4] border-[#10b981] text-[#065f46]'
-              : 'bg-red-50 border-red-300 text-red-700'
+              ? 'bg-sukses/10 border-sukses text-sukses'
+              : 'bg-error/10 border-error text-error'
           }`}
         >
           <span>{feedback.text}</span>
           {feedback.type === 'success' && (
-            <Link href="/public/keranjang" className="underline font-bold ml-4">
+            <Link href="/public/keranjang" className="underline font-semibold ml-4">
               Buka Keranjang &rarr;
             </Link>
           )}
@@ -131,13 +131,13 @@ function DetailBukuContent() {
       )}
 
       {loading ? (
-        <p className="text-sm text-[#6b7280]">Memuat detail buku...</p>
+        <p className="text-sm text-muted">Memuat detail buku...</p>
       ) : !book ? (
-        <div className="border border-[#e5e7eb] rounded-lg p-10 text-center text-sm text-[#6b7280]">
+        <div className="border border-garis rounded-none p-10 text-center text-sm text-muted">
           Buku tidak tersedia.
         </div>
       ) : (
-        <div className="border border-[#e5e7eb] rounded-lg p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 items-center bg-white">
+        <div className="border border-garis rounded-none p-7 sm:p-10 grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 items-center bg-white">
           <div className="flex items-center justify-center">
             {book.cover_url ? (
               <img
@@ -146,45 +146,45 @@ function DetailBukuContent() {
                 className="max-w-full max-h-85 object-contain shadow-md"
               />
             ) : (
-              <div className="w-55 h-75 bg-[#f3e8ff] text-[#2b0c3d] rounded flex items-center justify-center text-center p-4 font-bold text-sm">
+              <div className="w-55 h-75 bg-violet/10 text-plum rounded-none flex items-center justify-center text-center p-4 font-semibold text-sm">
                 {book.judul}
               </div>
             )}
           </div>
 
           <div>
-            <span className="inline-block px-2.5 py-1 text-[0.65rem] font-extrabold text-white bg-[#3b0764] rounded-sm uppercase mb-3">
+            <span className="inline-block px-2.5 py-1 text-[0.65rem] font-semibold text-white bg-plum rounded-full uppercase mb-3">
               {book.kategori || book.mapel || 'BUKU OLIMPIADE'}
             </span>
 
-            <h1 className="text-2xl sm:text-[2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] leading-tight mb-2">
+            <h1 className="text-2xl sm:text-[2rem] font-semibold text-plum tracking-[-0.5px] leading-tight mb-2">
               {book.judul}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 text-[0.78rem] font-bold text-[#6b7280] mb-3">
+            <div className="flex flex-wrap items-center gap-3 text-[0.78rem] font-semibold text-muted mb-3">
               <span>STOK : {book.stok}</span>
               {book.penulis && <span>· Oleh {book.penulis}</span>}
               {book.penerbit && <span>· {book.penerbit}</span>}
             </div>
 
-            <div className="text-[1.8rem] font-extrabold text-[#db2777] mb-4">
+            <div className="text-[1.8rem] font-semibold text-magenta mb-4">
               {formatRupiah(book.harga)}
             </div>
 
-            <p className="text-[0.85rem] text-[#6b7280] leading-[1.6] mb-6 whitespace-pre-line">
+            <p className="text-[0.85rem] text-muted leading-[1.6] mb-6 whitespace-pre-line">
               {book.deskripsi ||
                 'Kumpulan teknik, pola soal, dan pembahasan bertahap dari soal olimpiade tingkat kota hingga nasional.'}
             </p>
 
             {Number(book.stok) <= 0 ? (
-              <p className="text-xs font-bold text-red-600">Stok buku sedang habis.</p>
+              <p className="text-xs font-semibold text-error">Stok buku sedang habis.</p>
             ) : (
               <div className="flex flex-wrap gap-4 items-center">
-                <div className="flex items-center border border-[#d1d5db] rounded-sm">
+                <div className="flex items-center border border-garis rounded-none">
                   <button
                     type="button"
                     onClick={() => adjustQty(-1)}
-                    className="w-9 h-9 text-lg font-semibold hover:bg-gray-50 cursor-pointer"
+                    className="w-12 h-12 text-lg font-semibold hover:bg-gading cursor-pointer"
                   >
                     -
                   </button>
@@ -192,12 +192,12 @@ function DetailBukuContent() {
                     type="text"
                     value={qty}
                     readOnly
-                    className="w-10 text-center font-bold text-[0.95rem] focus:outline-none"
+                    className="w-10 text-center font-semibold text-[0.95rem] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => adjustQty(1)}
-                    className="w-9 h-9 text-lg font-semibold hover:bg-gray-50 cursor-pointer"
+                    className="w-12 h-12 text-lg font-semibold hover:bg-gading cursor-pointer"
                   >
                     +
                   </button>
@@ -207,7 +207,7 @@ function DetailBukuContent() {
                   type="button"
                   disabled={submitting}
                   onClick={handleBuyNow}
-                  className="bg-white text-[#374151] border border-[#d1d5db] hover:bg-gray-50 py-3 px-8 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                  className="inline-flex items-center justify-center bg-white text-muted border border-garis hover:bg-gading py-3 px-8 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                 >
                   BELI BUKU
                 </button>
@@ -217,7 +217,7 @@ function DetailBukuContent() {
                   disabled={submitting}
                   onClick={handleAddCart}
                   title="Tambah ke keranjang"
-                  className="bg-[#24143a] hover:bg-[#331b57] text-white w-11 h-11 rounded-md flex items-center justify-center cursor-pointer"
+                  className="bg-plum hover:bg-magenta text-white w-12 h-12 rounded-none flex items-center justify-center cursor-pointer"
                 >
                   <svg
                     width="18"
@@ -247,8 +247,8 @@ export default function DetailBukuPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
-          <p className="text-sm text-[#6b7280]">Memuat detail buku...</p>
+        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+          <p className="text-sm text-muted">Memuat detail buku...</p>
         </div>
       }
     >

@@ -10,7 +10,7 @@ function LineChart({ data = [], color = '#9c1457' }) {
 
   if (list.length === 0) {
     return (
-      <div className="flex items-center justify-center h-64 text-xs text-textGray font-baloo">
+      <div className="flex items-center justify-center h-64 text-xs text-textGray font-body">
         Belum ada data untuk ditampilkan.
       </div>
     );
@@ -89,7 +89,7 @@ function LineChart({ data = [], color = '#9c1457' }) {
                   textAnchor="end"
                   fill="#888"
                   fontSize="11"
-                  className="font-poppins"
+                  className="font-body"
                 >
                   {tick}
                 </text>
@@ -145,7 +145,7 @@ function LineChart({ data = [], color = '#9c1457' }) {
                 fill="#222"
                 fontSize="12"
                 fontWeight="700"
-                className="font-poppins"
+                className="font-body"
               >
                 {p.value}
               </text>
@@ -165,7 +165,7 @@ function LineChart({ data = [], color = '#9c1457' }) {
           {list.map((item, idx) => (
             <span
               key={`label-${item.label}-${idx}`}
-              className="min-w-0 text-[11px] text-textGray text-center font-baloo leading-tight wrap-break-word"
+              className="min-w-0 text-[11px] text-textGray text-center font-body leading-tight wrap-break-word"
             >
               {item.label}
             </span>
@@ -180,8 +180,10 @@ function StatCard({ label, value, sub }) {
   return (
     <div className="bg-white border border-border border-l-[3px] border-l-orange rounded-[3px] px-4 pt-4 pb-3.5">
       <p className="text-[11px] font-semibold tracking-[0.04em] text-textGray mb-2.5 uppercase">{label}</p>
-      <p className="font-lora text-2xl font-semibold mb-1.5 leading-tight">{value}</p>
-      {sub && <p className="text-[11px] text-textGray font-baloo">{sub}</p>}
+      <p className="font-serif-custom text-xl sm:text-2xl font-semibold mb-1.5 leading-tight wrap-break-word">
+        {value}
+      </p>
+      {sub && <p className="text-[11px] text-textGray font-body">{sub}</p>}
     </div>
   );
 }
@@ -229,30 +231,30 @@ export default function DashboardPage() {
   return (
     <div>
       <p className="text-xs font-bold text-pink mb-1">Ringkasan</p>
-      <h1 className="font-lora text-2xl font-semibold mb-1">Dashboard</h1>
+      <h1 className="font-serif-custom text-2xl font-semibold mb-1">Dashboard</h1>
 
       {loading ? (
-        <p className="my-6 text-sm text-textGray font-baloo">Memuat data dashboard...</p>
+        <p className="my-6 text-sm text-textGray font-body">Memuat data dashboard...</p>
       ) : error ? (
-        <p className="my-6 text-red font-baloo">{error}</p>
+        <p className="my-6 text-red font-body">{error}</p>
       ) : (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 my-6">
             {stats.map((s) => (
               <StatCard key={s.label} {...s} />
             ))}
           </div>
 
-          <p className="font-lora text-lg font-semibold mb-3.5">Grafik</p>
+          <p className="font-serif-custom text-lg font-semibold mb-3.5">Grafik</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white border border-border rounded-[3px] px-5 pt-6 pb-4.5">
-              <h3 className="mb-3.5 pb-3 border-b border-[#eee] font-baloo text-[13px] font-semibold text-textGray">
+              <h3 className="mb-3.5 pb-3 border-b border-[#eee] font-body text-[13px] font-semibold text-textGray">
                 Grafik Jumlah Peserta per Event
               </h3>
               <LineChart data={data?.peserta_per_event ?? []} color="#9c1457" />
             </div>
             <div className="bg-white border border-border rounded-[3px] px-5 pt-6 pb-4.5">
-              <h3 className="mb-3.5 pb-3 border-b border-[#eee] font-baloo text-[13px] font-semibold text-textGray">
+              <h3 className="mb-3.5 pb-3 border-b border-[#eee] font-body text-[13px] font-semibold text-textGray">
                 Grafik Pembelian Buku
               </h3>
               <LineChart data={data?.pembelian_buku ?? []} color="#4a2c82" />

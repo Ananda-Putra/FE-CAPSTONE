@@ -19,8 +19,8 @@ function EditEventContent() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p className="text-sm text-textGray font-baloo">Memuat data event...</p>;
-  if (error) return <p className="text-sm text-red font-baloo">{error}</p>;
+  if (loading) return <p className="text-sm text-textGray font-body">Memuat data event...</p>;
+  if (error) return <p className="text-sm text-red font-body">{error}</p>;
   if (!event) return null;
 
   return <EventForm initialData={event} />;
@@ -30,9 +30,9 @@ export default function EditEventPage() {
   return (
     <div>
       <p className="text-xs font-bold text-pink mb-1">Manajemen Event</p>
-      <h1 className="font-lora text-2xl font-semibold mb-6">Edit Event</h1>
+      <h1 className="font-serif-custom text-2xl font-semibold mb-6">Edit Event</h1>
 
-      <Suspense fallback={<p className="text-sm text-textGray font-baloo">Memuat data event...</p>}>
+      <Suspense fallback={<p className="text-sm text-textGray font-body">Memuat data event...</p>}>
         <EditEventContent />
       </Suspense>
     </div>

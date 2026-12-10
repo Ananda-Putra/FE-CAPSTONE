@@ -109,10 +109,10 @@ export default function TransaksiPage() {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-bold text-pink mb-1">Manajemen</p>
-          <h1 className="font-lora text-2xl font-semibold">Riwayat Transaksi</h1>
+          <h1 className="font-serif-custom text-2xl font-semibold">Riwayat Transaksi</h1>
         </div>
 
-        <span className="text-xs text-textGray font-baloo">Total: {meta.total} transaksi</span>
+        <span className="text-xs text-textGray font-body">Total: {meta.total} transaksi</span>
       </div>
 
       {/* Bar Filter Status, Jenis & Pencarian */}
@@ -128,7 +128,7 @@ export default function TransaksiPage() {
                   setStatusFilter(tab.value);
                   setPage(1);
                 }}
-                className={`px-3.5 py-1.5 rounded-[3px] text-xs font-baloo font-semibold border cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-[3px] text-xs font-body font-semibold border cursor-pointer ${
                   active
                     ? 'bg-purpleDark text-white border-purpleDark'
                     : 'bg-white text-textGray border-border hover:bg-[#fafafa]'
@@ -140,14 +140,14 @@ export default function TransaksiPage() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full md:w-auto">
           <select
             value={jenisFilter}
             onChange={(e) => {
               setJenisFilter(e.target.value);
               setPage(1);
             }}
-            className="border border-border rounded-[3px] px-3 py-1.5 text-xs font-baloo bg-white focus:outline-none focus:border-purpleDark"
+            className="border border-border rounded-[3px] px-3 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-purpleDark"
           >
             <option value="">Semua Jenis</option>
             <option value="event">Pendaftaran Event</option>
@@ -160,11 +160,11 @@ export default function TransaksiPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Cari ID Midtrans, kode, atau nama..."
-              className="w-full md:w-64 border border-border rounded-[3px] px-3 py-1.5 text-xs font-baloo bg-white focus:outline-none focus:border-purpleDark"
+              className="w-full md:w-64 border border-border rounded-[3px] px-3 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-purpleDark"
             />
             <button
               type="submit"
-              className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-baloo font-semibold hover:opacity-90 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-body font-semibold hover:opacity-90 cursor-pointer"
             >
               Cari
             </button>
@@ -172,7 +172,7 @@ export default function TransaksiPage() {
               <button
                 type="button"
                 onClick={handleResetSearch}
-                className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-baloo text-textGray hover:bg-[#fafafa] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-body text-textGray hover:bg-[#fafafa] cursor-pointer"
               >
                 Reset
               </button>
@@ -182,17 +182,17 @@ export default function TransaksiPage() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
 
       {/* Tabel Transaksi */}
       <div className="bg-white border border-border rounded-[3px] overflow-x-auto">
         {loading ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Memuat riwayat transaksi...</p>
+          <p className="p-6 text-sm text-textGray font-body">Memuat riwayat transaksi...</p>
         ) : payments.length === 0 ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Belum ada transaksi pada filter yang dipilih.</p>
+          <p className="p-6 text-sm text-textGray font-body">Belum ada transaksi pada filter yang dipilih.</p>
         ) : (
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[960px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Midtrans Order ID</th>
@@ -203,7 +203,7 @@ export default function TransaksiPage() {
                 <th className="py-3 px-4 font-semibold text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee] text-sm font-baloo">
+            <tbody className="divide-y divide-[#eee] text-sm font-body">
               {payments.map((pay) => {
                 const isEvent = Boolean(pay.registration_id);
                 const statusInfo = getStatusBadge(pay.transaction_status);
@@ -284,7 +284,7 @@ export default function TransaksiPage() {
 
       {/* Pagination */}
       {meta.last_page > 1 && (
-        <div className="flex items-center justify-between mt-4 text-xs font-baloo text-textGray">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-xs font-body text-textGray">
           <span>
             Halaman {meta.current_page} dari {meta.last_page} (Total {meta.total} transaksi)
           </span>

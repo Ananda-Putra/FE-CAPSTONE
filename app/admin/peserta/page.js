@@ -176,12 +176,12 @@ function PesertaContent() {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-bold text-pink mb-1">Manajemen</p>
-          <h1 className="font-lora text-2xl font-semibold">Peserta Event</h1>
+          <h1 className="font-serif-custom text-2xl font-semibold">Peserta Event</h1>
         </div>
 
         {/* Pemilih Event */}
         <div className="w-full sm:w-80">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-baloo">
+          <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-body">
             Pilih Event
           </label>
           <select
@@ -192,7 +192,7 @@ function PesertaContent() {
               setSubjectFilter('');
               setPage(1);
             }}
-            className="w-full border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark"
+            className="w-full border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark"
           >
             {loadingEvents && <option value="">Memuat event...</option>}
             {!loadingEvents && events.length === 0 && <option value="">Belum ada event</option>}
@@ -218,7 +218,7 @@ function PesertaContent() {
                   setStatusFilter(tab.value);
                   setPage(1);
                 }}
-                className={`px-3.5 py-1.5 rounded-[3px] text-xs font-baloo font-semibold border cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-[3px] text-xs font-body font-semibold border cursor-pointer ${
                   active
                     ? 'bg-purpleDark text-white border-purpleDark'
                     : 'bg-white text-textGray border-border hover:bg-[#fafafa]'
@@ -230,7 +230,7 @@ function PesertaContent() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full md:w-auto">
           {subjects.length > 0 && (
             <select
               value={subjectFilter}
@@ -238,7 +238,7 @@ function PesertaContent() {
                 setSubjectFilter(e.target.value);
                 setPage(1);
               }}
-              className="border border-border rounded-[3px] px-3 py-1.5 text-xs font-baloo bg-white focus:outline-none focus:border-purpleDark"
+              className="border border-border rounded-[3px] px-3 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-purpleDark"
             >
               <option value="">Semua Mapel</option>
               {subjects.map((sub) => (
@@ -255,11 +255,11 @@ function PesertaContent() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Cari nama, sekolah, atau kode..."
-              className="w-full md:w-60 border border-border rounded-[3px] px-3 py-1.5 text-xs font-baloo bg-white focus:outline-none focus:border-purpleDark"
+              className="w-full md:w-60 border border-border rounded-[3px] px-3 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-purpleDark"
             />
             <button
               type="submit"
-              className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-baloo font-semibold hover:opacity-90 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-body font-semibold hover:opacity-90 cursor-pointer"
             >
               Cari
             </button>
@@ -267,7 +267,7 @@ function PesertaContent() {
               <button
                 type="button"
                 onClick={handleResetSearch}
-                className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-baloo text-textGray hover:bg-[#fafafa] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-body text-textGray hover:bg-[#fafafa] cursor-pointer"
               >
                 Reset
               </button>
@@ -277,19 +277,19 @@ function PesertaContent() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
 
       {/* Tabel Peserta */}
       <div className="bg-white border border-border rounded-[3px] overflow-x-auto">
         {loading ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Memuat data peserta...</p>
+          <p className="p-6 text-sm text-textGray font-body">Memuat data peserta...</p>
         ) : !selectedEventId ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Silakan pilih event terlebih dahulu.</p>
+          <p className="p-6 text-sm text-textGray font-body">Silakan pilih event terlebih dahulu.</p>
         ) : registrations.length === 0 ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Belum ada peserta pada filter yang dipilih.</p>
+          <p className="p-6 text-sm text-textGray font-body">Belum ada peserta pada filter yang dipilih.</p>
         ) : (
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[900px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode Daftar</th>
@@ -300,7 +300,7 @@ function PesertaContent() {
                 <th className="py-3 px-4 font-semibold">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee] text-sm font-baloo">
+            <tbody className="divide-y divide-[#eee] text-sm font-body">
               {registrations.map((reg) => {
                 const statusInfo = STATUS_STYLE[reg.status] || {
                   label: reg.status,
@@ -382,7 +382,7 @@ function PesertaContent() {
 
       {/* Pagination */}
       {meta.last_page > 1 && (
-        <div className="flex items-center justify-between mt-4 text-xs font-baloo text-textGray">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-xs font-body text-textGray">
           <span>
             Halaman {meta.current_page} dari {meta.last_page} (Total {meta.total} peserta)
           </span>
@@ -412,7 +412,7 @@ function PesertaContent() {
 
 export default function PesertaPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-textGray font-baloo">Memuat halaman peserta...</p>}>
+    <Suspense fallback={<p className="text-sm text-textGray font-body">Memuat halaman peserta...</p>}>
       <PesertaContent />
     </Suspense>
   );

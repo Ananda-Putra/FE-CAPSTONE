@@ -8,24 +8,24 @@ function getMedalBadge(rank) {
   if (r === 1) {
     return {
       label: 'Juara 1',
-      cls: 'bg-amber-100 text-amber-800 border-amber-300',
+      cls: 'bg-jingga/15 text-plum border-jingga/50',
     };
   }
   if (r === 2) {
     return {
       label: 'Juara 2',
-      cls: 'bg-slate-100 text-slate-700 border-slate-300',
+      cls: 'bg-gading text-muted border-garis',
     };
   }
   if (r === 3) {
     return {
       label: 'Juara 3',
-      cls: 'bg-orange-100 text-orange-800 border-orange-300',
+      cls: 'bg-violet/10 text-violet border-violet/30',
     };
   }
   return {
     label: `Peringkat #${r}`,
-    cls: 'bg-[#f3e8ff] text-[#3b0764] border-[#e9d5ff]',
+    cls: 'bg-violet/10 text-plum border-violet/30',
   };
 }
 
@@ -111,26 +111,26 @@ export default function NominasiJuaraPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#f3e8ff] py-12 px-5">
-        <div className="max-w-285 mx-auto">
-          <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[1px] uppercase block mb-2">
-            NOMINASI &amp; PRESTASI
+      <section className="bg-violet/10 py-12 px-5">
+        <div className="max-w-[1200px] mx-auto">
+          <span className="font-serif-custom italic text-magenta text-[18px] leading-none block mb-2">
+            Nominasi &amp; Prestasi
           </span>
-          <h1 className="text-[2rem] sm:text-[2.4rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] mb-2">
+          <h1 className="font-serif-custom text-[32px] sm:text-[44px] font-semibold text-plum tracking-[-0.01em] mb-3 leading-[1.08]">
             Daftar Para Juara
           </h1>
-          <p className="text-[#6b7280] text-[0.9rem] max-w-140">
+          <p className="text-muted text-[14px] leading-[1.75] max-w-[560px]">
             Apresiasi resmi bagi para peserta berprestasi dalam kompetisi pendidikan Yayasan Intan
             Mutia.
           </p>
         </div>
       </section>
 
-      <div className="max-w-285 mx-auto px-5 pt-8 pb-20">
+      <div className="max-w-[1200px] mx-auto px-5 pt-8 pb-20">
         {/* Filter Bar */}
-        <div className="border border-[#e5e7eb] rounded-lg p-5 bg-white mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="border border-garis rounded-none p-5 bg-white mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label className="block text-[0.72rem] font-bold text-[#374151] uppercase mb-1.5">
+            <label className="block text-[0.72rem] font-semibold text-muted uppercase mb-1.5">
               Kompetisi / Event
             </label>
             <select
@@ -139,7 +139,7 @@ export default function NominasiJuaraPage() {
                 setSelectedEventId(e.target.value);
                 setSelectedSubjectId('');
               }}
-              className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-md text-xs bg-white focus:outline-none focus:border-[#24143a]"
+              className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs bg-white focus:outline-none focus:border-jingga"
             >
               <option value="">Semua Event</option>
               {events.map((ev) => (
@@ -151,13 +151,13 @@ export default function NominasiJuaraPage() {
           </div>
 
           <div>
-            <label className="block text-[0.72rem] font-bold text-[#374151] uppercase mb-1.5">
+            <label className="block text-[0.72rem] font-semibold text-muted uppercase mb-1.5">
               Mata Pelajaran
             </label>
             <select
               value={selectedSubjectId}
               onChange={(e) => setSelectedSubjectId(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-md text-xs bg-white focus:outline-none focus:border-[#24143a]"
+              className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs bg-white focus:outline-none focus:border-jingga"
             >
               <option value="">Semua Pelajaran</option>
               {availableSubjects.map((sub) => (
@@ -169,13 +169,13 @@ export default function NominasiJuaraPage() {
           </div>
 
           <div>
-            <label className="block text-[0.72rem] font-bold text-[#374151] uppercase mb-1.5">
+            <label className="block text-[0.72rem] font-semibold text-muted uppercase mb-1.5">
               Jenjang
             </label>
             <select
               value={selectedJenjang}
               onChange={(e) => setSelectedJenjang(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-md text-xs bg-white focus:outline-none focus:border-[#24143a]"
+              className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs bg-white focus:outline-none focus:border-jingga"
             >
               <option value="">Semua Jenjang</option>
               <option value="TK">TK</option>
@@ -186,7 +186,7 @@ export default function NominasiJuaraPage() {
           </div>
 
           <div>
-            <label className="block text-[0.72rem] font-bold text-[#374151] uppercase mb-1.5">
+            <label className="block text-[0.72rem] font-semibold text-muted uppercase mb-1.5">
               Cari Peserta / Sekolah
             </label>
             <input
@@ -194,30 +194,30 @@ export default function NominasiJuaraPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Ketik nama peserta atau sekolah..."
-              className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-md text-xs focus:outline-none focus:border-[#24143a]"
+              className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs focus:outline-none focus:border-jingga"
             />
           </div>
         </div>
 
         {error && (
-          <div className="mb-6 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+          <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
             {error}
           </div>
         )}
 
         {/* Tabel Daftar Juara */}
         {loading ? (
-          <p className="text-sm text-[#6b7280]">Memuat daftar para juara...</p>
+          <p className="text-sm text-muted">Memuat daftar para juara...</p>
         ) : filteredWinners.length === 0 ? (
-          <div className="border border-[#e5e7eb] rounded-lg p-12 text-center text-sm text-[#6b7280] bg-white">
+          <div className="border border-garis rounded-none p-12 text-center text-sm text-muted bg-white">
             Belum ada data juara yang sesuai dengan filter.
           </div>
         ) : (
-          <div className="border border-[#e5e7eb] rounded-lg overflow-hidden bg-white">
+          <div className="border border-garis rounded-none overflow-hidden bg-white">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#f9fafb] border-b border-[#e5e7eb] text-[0.72rem] font-extrabold text-[#374151] uppercase tracking-wider">
+                  <tr className="bg-gading border-b border-garis text-[0.72rem] font-semibold text-muted uppercase tracking-wider">
                     <th className="py-3.5 px-4">Peringkat</th>
                     <th className="py-3.5 px-4">Nama Peserta</th>
                     <th className="py-3.5 px-4">Asal Sekolah</th>
@@ -226,32 +226,32 @@ export default function NominasiJuaraPage() {
                     <th className="py-3.5 px-4 text-right">Nilai</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f3f4f6] text-xs">
+                <tbody className="divide-y divide-garis text-xs">
                   {filteredWinners.map((w, idx) => {
                     const badge = getMedalBadge(w.rank);
                     return (
-                      <tr key={idx} className="hover:bg-[#fafafa]">
+                      <tr key={idx} className="hover:bg-gading">
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
-                            className={`inline-block border px-2.5 py-1 rounded-sm text-[0.7rem] font-extrabold ${badge.cls}`}
+                            className={`inline-block border px-2.5 py-1 rounded-full text-[0.7rem] font-semibold ${badge.cls}`}
                           >
                             {badge.label}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-[#111827]">
+                        <td className="py-3.5 px-4 font-semibold text-plum">
                           {w.nama_lengkap}
                         </td>
-                        <td className="py-3.5 px-4 text-[#4b5563]">{w.asal_sekolah}</td>
-                        <td className="py-3.5 px-4 font-semibold text-[#374151]">{w.jenjang}</td>
+                        <td className="py-3.5 px-4 text-muted">{w.asal_sekolah}</td>
+                        <td className="py-3.5 px-4 font-semibold text-muted">{w.jenjang}</td>
                         <td className="py-3.5 px-4">
-                          <div className="font-semibold text-[#2b0c3d]">
+                          <div className="font-semibold text-plum">
                             {w.event?.judul || '-'}
                           </div>
-                          <div className="text-[0.72rem] text-[#db2777] font-bold">
+                          <div className="text-[0.72rem] text-magenta font-semibold">
                             {w.mata_pelajaran || '-'}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-extrabold text-[#111827]">
+                        <td className="py-3.5 px-4 text-right font-semibold text-plum">
                           {w.nilai}
                         </td>
                       </tr>

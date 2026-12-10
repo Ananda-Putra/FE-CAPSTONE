@@ -78,14 +78,14 @@ export default function PaymentDetailModal({ paymentId, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-white border border-border rounded-[3px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg"
+        className="bg-white border border-border rounded-[3px] w-full max-w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-bold text-pink uppercase">Detail Transaksi</p>
-            <h2 className="font-lora text-lg font-semibold">
+            <h2 className="font-serif-custom text-lg font-semibold break-words">
               {payment ? payment.midtrans_order_id : `Transaksi #${paymentId}`}
             </h2>
           </div>
@@ -93,7 +93,7 @@ export default function PaymentDetailModal({ paymentId, onClose }) {
           <div className="flex items-center gap-3">
             {statusInfo && (
               <span
-                className={`px-2.5 py-0.5 rounded-[3px] text-[11px] font-baloo font-semibold uppercase ${statusInfo.badge}`}
+                className={`px-2.5 py-0.5 rounded-[3px] text-[11px] font-body font-semibold uppercase ${statusInfo.badge}`}
               >
                 {statusInfo.label}
               </span>
@@ -101,7 +101,7 @@ export default function PaymentDetailModal({ paymentId, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-2.5 py-1 rounded-[3px] border border-border text-xs font-baloo text-textGray hover:bg-[#fafafa] cursor-pointer"
+              className="px-2.5 py-1 rounded-[3px] border border-border text-xs font-body text-textGray hover:bg-[#fafafa] cursor-pointer"
             >
               Tutup
             </button>
@@ -109,7 +109,7 @@ export default function PaymentDetailModal({ paymentId, onClose }) {
         </div>
 
         {/* Body */}
-        <div className="p-5 font-baloo text-sm space-y-5">
+        <div className="p-5 font-body text-sm space-y-5">
           {loading ? (
             <p className="text-textGray">Memuat detail transaksi...</p>
           ) : error ? (
@@ -227,7 +227,7 @@ export default function PaymentDetailModal({ paymentId, onClose }) {
               <div className="flex items-center justify-between pt-3 border-t border-border">
                 <div>
                   <span className="text-xs text-textGray">Total Tagihan</span>
-                  <p className="font-lora text-lg font-semibold text-purpleDark">
+                  <p className="font-serif-custom text-lg font-semibold text-purpleDark">
                     {formatRupiah(payment.gross_amount)}
                   </p>
                 </div>

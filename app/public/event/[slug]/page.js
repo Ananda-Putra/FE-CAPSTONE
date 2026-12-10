@@ -163,12 +163,12 @@ function DetailEventContent() {
   );
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       {/* Tombol Kembali */}
       <button
         type="button"
         onClick={handleGoBack}
-        className="w-8 h-8 rounded-full bg-[#e5e7eb] hover:bg-gray-300 flex items-center justify-center mb-6 text-[#374151] cursor-pointer"
+        className="w-12 h-12 rounded-full bg-garis hover:bg-garis flex items-center justify-center mb-6 text-muted cursor-pointer"
       >
         &#x2190;
       </button>
@@ -176,51 +176,51 @@ function DetailEventContent() {
       {/* Stepper Bar (Step 01 - 03) */}
       {(step === 'form' || step === 'confirm') && (
         <div className="max-w-175 mx-auto mb-10 flex justify-between relative">
-          <div className="absolute top-1/2 left-0 right-0 h-0.75 bg-[#e5e7eb] -translate-y-1/2 z-1" />
+          <div className="absolute top-1/2 left-0 right-0 h-0.75 bg-garis -translate-y-1/2 z-1" />
           <div
-            className="absolute top-1/2 left-0 h-0.75 bg-[#10b981] -translate-y-1/2 z-1 transition-all duration-300"
+            className="absolute top-1/2 left-0 h-0.75 bg-sukses -translate-y-1/2 z-1 transition-all duration-300"
             style={{ width: step === 'confirm' ? '50%' : '0%' }}
           />
           <span
-            className={`relative z-2 bg-white px-2 text-xs font-bold ${
-              step === 'form' ? 'text-[#db2777]' : 'text-[#10b981]'
+            className={`relative z-2 bg-white px-2 text-xs font-semibold ${
+              step === 'form' ? 'text-magenta' : 'text-sukses'
             }`}
           >
             01. Isi Formulir
           </span>
           <span
-            className={`relative z-2 bg-white px-2 text-xs font-bold ${
-              step === 'confirm' ? 'text-[#db2777]' : 'text-[#9ca3af]'
+            className={`relative z-2 bg-white px-2 text-xs font-semibold ${
+              step === 'confirm' ? 'text-magenta' : 'text-muted'
             }`}
           >
             02. Konfirmasi Data
           </span>
-          <span className="relative z-2 bg-white px-2 text-xs font-bold text-[#9ca3af]">
+          <span className="relative z-2 bg-white px-2 text-xs font-semibold text-muted">
             03. Pembayaran
           </span>
         </div>
       )}
 
       {error && (
-        <div className="mb-6 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+        <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
         </div>
       )}
 
       {loading ? (
-        <p className="text-sm text-[#6b7280]">Memuat detail event...</p>
+        <p className="text-sm text-muted">Memuat detail event...</p>
       ) : !event ? null : (
         <>
           {/* VIEW 1: DETAIL EVENT */}
           {step === 'detail' && (
             <>
-              <span className="text-[0.85rem] font-semibold text-[#6b7280] block mb-4">
+              <span className="text-[0.85rem] font-semibold text-muted block mb-4">
                 Event / {event.judul}
               </span>
 
               <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 items-start">
                 <div>
-                  <div className="border border-[#e5e7eb] rounded-lg p-10 flex items-center justify-center bg-white mb-6">
+                  <div className="border border-garis rounded-none p-10 flex items-center justify-center bg-white mb-6">
                     {event.poster_url ? (
                       <img
                         src={event.poster_url}
@@ -228,31 +228,31 @@ function DetailEventContent() {
                         className="max-w-full max-h-65 object-contain"
                       />
                     ) : (
-                      <div className="py-12 px-6 text-center font-extrabold text-xl text-[#3b0764]">
+                      <div className="py-12 px-6 text-center font-semibold text-xl text-plum">
                         {event.judul}
                       </div>
                     )}
                   </div>
 
-                  <h1 className="text-[1.8rem] font-extrabold text-[#3b0764] tracking-[-0.5px] leading-tight mb-2">
+                  <h1 className="text-[1.8rem] font-semibold text-plum tracking-[-0.5px] leading-tight mb-2">
                     {event.judul}
                   </h1>
 
-                  <p className="text-[#6b7280] text-[0.85rem] mb-6 leading-[1.6] whitespace-pre-line">
+                  <p className="text-muted text-[0.85rem] mb-6 leading-[1.6] whitespace-pre-line">
                     {event.deskripsi ||
                       'Kompetisi akademik tingkat nasional untuk mengasah potensi dan prestasi pelajar Indonesia.'}
                   </p>
 
                   {event.subjects?.length > 0 && (
                     <div className="mb-6">
-                      <h3 className="text-sm font-bold text-[#3b0764] mb-2">
+                      <h3 className="text-sm font-semibold text-plum mb-2">
                         Bidang / Mata Pelajaran
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {event.subjects.map((sub) => (
                           <span
                             key={sub.id}
-                            className="px-3 py-1 rounded-sm bg-[#f3e8ff] text-[#3b0764] text-xs font-bold"
+                            className="px-3 py-1 rounded-full bg-violet/10 text-plum text-xs font-semibold"
                           >
                             {sub.nama}
                           </span>
@@ -261,49 +261,49 @@ function DetailEventContent() {
                     </div>
                   )}
 
-                  <h3 className="text-[1.2rem] font-bold text-[#3b0764] mb-3">Jadwal</h3>
-                  <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                    <span className="text-[#6b7280]">Pendaftaran</span>
-                    <strong className="text-[#111827] font-bold">
+                  <h3 className="text-[1.2rem] font-semibold text-plum mb-3">Jadwal</h3>
+                  <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                    <span className="text-muted">Pendaftaran</span>
+                    <strong className="text-plum font-semibold">
                       {formatRentangTanggal(event.pendaftaran_mulai, event.pendaftaran_selesai)}
                     </strong>
                   </div>
-                  <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                    <span className="text-[#6b7280]">Pelaksanaan</span>
-                    <strong className="text-[#111827] font-bold">
+                  <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                    <span className="text-muted">Pelaksanaan</span>
+                    <strong className="text-plum font-semibold">
                       {formatTanggal(event.tanggal_event)}
                     </strong>
                   </div>
                 </div>
 
                 {/* Sidebar */}
-                <div className="border border-[#e5e7eb] rounded-lg p-6 bg-white">
-                  <div className="text-[#db2777] text-[0.75rem] font-bold uppercase mb-1">
+                <div className="border border-garis rounded-none p-7 bg-white">
+                  <div className="text-magenta text-[0.75rem] font-semibold uppercase mb-1">
                     Pendaftaran
                   </div>
-                  <div className="text-[1.8rem] font-extrabold text-[#111827] mb-5">
+                  <div className="text-[1.8rem] font-semibold text-plum mb-5">
                     {formatRupiah(event.harga)}
                   </div>
 
                   {event.benefit && (
-                    <div className="flex justify-between gap-4 py-3 border-t border-[#f3f4f6] text-[0.85rem]">
-                      <span className="text-[#6b7280] shrink-0">Benefit</span>
-                      <strong className="text-[#111827] font-bold text-right">
+                    <div className="flex justify-between gap-4 py-3 border-t border-garis text-[0.85rem]">
+                      <span className="text-muted shrink-0">Benefit</span>
+                      <strong className="text-plum font-semibold text-right">
                         {event.benefit}
                       </strong>
                     </div>
                   )}
 
-                  <div className="flex justify-between gap-4 py-3 border-t border-[#f3f4f6] text-[0.85rem]">
-                    <span className="text-[#6b7280] shrink-0">Lokasi</span>
-                    <strong className="text-[#111827] font-bold text-right">
+                  <div className="flex justify-between gap-4 py-3 border-t border-garis text-[0.85rem]">
+                    <span className="text-muted shrink-0">Lokasi</span>
+                    <strong className="text-plum font-semibold text-right">
                       {event.lokasi || '-'}
                     </strong>
                   </div>
 
-                  <div className="flex justify-between gap-4 py-3 border-t border-[#f3f4f6] text-[0.85rem] mb-6">
-                    <span className="text-[#6b7280] shrink-0">Kuota</span>
-                    <strong className="text-[#111827] font-bold text-right">
+                  <div className="flex justify-between gap-4 py-3 border-t border-garis text-[0.85rem] mb-6">
+                    <span className="text-muted shrink-0">Kuota</span>
+                    <strong className="text-plum font-semibold text-right">
                       {event.kuota ? `${event.kuota} Peserta` : 'Tidak Terbatas'}
                     </strong>
                   </div>
@@ -312,7 +312,7 @@ function DetailEventContent() {
                     <button
                       type="button"
                       onClick={handleStartRegistration}
-                      className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center w-full bg-jingga hover:bg-jingga text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase transition-colors cursor-pointer min-h-12"
                     >
                       DAFTAR EVENT
                     </button>
@@ -320,7 +320,7 @@ function DetailEventContent() {
                     <button
                       type="button"
                       disabled
-                      className="w-full bg-gray-200 text-gray-500 py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-not-allowed"
+                      className="inline-flex items-center justify-center w-full bg-garis text-muted py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-not-allowed min-h-12"
                     >
                       PENDAFTARAN DITUTUP
                     </button>
@@ -334,18 +334,18 @@ function DetailEventContent() {
           {step === 'form' && (
             <>
               <div className="max-w-200 mx-auto mb-6">
-                <h1 className="text-[2rem] font-extrabold text-[#3b0764] tracking-[-0.5px] mb-1">
+                <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px] mb-1">
                   Formulir Pendaftaran
                 </h1>
-                <p className="text-[#6b7280] text-[0.95rem]">{event.judul}</p>
+                <p className="text-muted text-[0.95rem]">{event.judul}</p>
               </div>
 
-              <div className="max-w-200 mx-auto border border-[#e5e7eb] rounded-lg p-6 sm:p-8 bg-white">
+              <div className="max-w-200 mx-auto border border-garis rounded-none p-7 bg-white">
                 <form onSubmit={handleFormNext}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.8rem] font-bold text-[#374151]">
-                        Nama Lengkap Peserta<span className="text-red-500">*</span>
+                      <label className="text-[0.8rem] font-semibold text-muted">
+                        Nama Lengkap Peserta<span className="text-error">*</span>
                       </label>
                       <input
                         type="text"
@@ -353,19 +353,19 @@ function DetailEventContent() {
                         placeholder="Masukkan nama lengkap peserta"
                         value={form.nama_lengkap}
                         onChange={(e) => setForm({ ...form, nama_lengkap: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-[0.85rem] focus:outline-none focus:border-[#3b0764]"
+                        className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.8rem] font-bold text-[#374151]">
-                        Jenjang<span className="text-red-500">*</span>
+                      <label className="text-[0.8rem] font-semibold text-muted">
+                        Jenjang<span className="text-error">*</span>
                       </label>
                       <select
                         required
                         value={form.jenjang}
                         onChange={(e) => setForm({ ...form, jenjang: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-[0.85rem] bg-white focus:outline-none focus:border-[#3b0764]"
+                        className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] bg-white focus:outline-none focus:border-jingga"
                       >
                         <option value="TK">TK</option>
                         <option value="SD">SD</option>
@@ -375,8 +375,8 @@ function DetailEventContent() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.8rem] font-bold text-[#374151]">
-                        Asal Sekolah<span className="text-red-500">*</span>
+                      <label className="text-[0.8rem] font-semibold text-muted">
+                        Asal Sekolah<span className="text-error">*</span>
                       </label>
                       <input
                         type="text"
@@ -384,19 +384,19 @@ function DetailEventContent() {
                         placeholder="Nama Sekolah"
                         value={form.asal_sekolah}
                         onChange={(e) => setForm({ ...form, asal_sekolah: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-[0.85rem] focus:outline-none focus:border-[#3b0764]"
+                        className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.8rem] font-bold text-[#374151]">
-                        Pelajaran<span className="text-red-500">*</span>
+                      <label className="text-[0.8rem] font-semibold text-muted">
+                        Pelajaran<span className="text-error">*</span>
                       </label>
                       <select
                         required
                         value={form.subject_id}
                         onChange={(e) => setForm({ ...form, subject_id: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-[0.85rem] bg-white focus:outline-none focus:border-[#3b0764]"
+                        className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] bg-white focus:outline-none focus:border-jingga"
                       >
                         <option value="" disabled>
                           Pilih mata pelajaran
@@ -410,8 +410,8 @@ function DetailEventContent() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.8rem] font-bold text-[#374151]">
-                        Nama Orang Tua / Wali<span className="text-red-500">*</span>
+                      <label className="text-[0.8rem] font-semibold text-muted">
+                        Nama Orang Tua / Wali<span className="text-error">*</span>
                       </label>
                       <input
                         type="text"
@@ -419,13 +419,13 @@ function DetailEventContent() {
                         placeholder="Masukkan Nama Orang Tua / Wali"
                         value={form.nama_orang_tua}
                         onChange={(e) => setForm({ ...form, nama_orang_tua: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-[0.85rem] focus:outline-none focus:border-[#3b0764]"
+                        className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.8rem] font-bold text-[#374151]">
-                        WhatsApp Orang Tua / Wali<span className="text-red-500">*</span>
+                      <label className="text-[0.8rem] font-semibold text-muted">
+                        WhatsApp Orang Tua / Wali<span className="text-error">*</span>
                       </label>
                       <input
                         type="tel"
@@ -433,14 +433,14 @@ function DetailEventContent() {
                         placeholder="08xx xxxx xxxx"
                         value={form.no_whatsapp}
                         onChange={(e) => setForm({ ...form, no_whatsapp: e.target.value })}
-                        className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-[0.85rem] focus:outline-none focus:border-[#3b0764]"
+                        className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                    className="inline-flex items-center justify-center w-full bg-jingga hover:bg-jingga text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                   >
                     LANJUT KONFIRMASI DATA
                   </button>
@@ -453,49 +453,49 @@ function DetailEventContent() {
           {step === 'confirm' && (
             <>
               <div className="max-w-200 mx-auto mb-6">
-                <h1 className="text-[2rem] font-extrabold text-[#3b0764] tracking-[-0.5px] mb-1">
+                <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px] mb-1">
                   Konfirmasi Data
                 </h1>
-                <p className="text-[#6b7280] text-[0.95rem]">
+                <p className="text-muted text-[0.95rem]">
                   Pastikan semua data sudah benar sebelum melanjutkan.
                 </p>
               </div>
 
-              <div className="max-w-200 mx-auto border border-[#e5e7eb] rounded-lg p-6 sm:p-8 bg-white">
-                <div className="text-[#db2777] text-[0.85rem] font-extrabold tracking-[0.5px] uppercase border-b border-[#f3f4f6] pb-3 mb-4">
+              <div className="max-w-200 mx-auto border border-garis rounded-none p-7 bg-white">
+                <div className="text-magenta text-[0.85rem] font-semibold tracking-[0.5px] uppercase border-b border-garis pb-3 mb-4">
                   {event.judul}
                 </div>
 
-                <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                  <span className="text-[#6b7280]">Nama Lengkap Peserta</span>
-                  <strong className="text-[#111827] font-bold">{form.nama_lengkap}</strong>
+                <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                  <span className="text-muted">Nama Lengkap Peserta</span>
+                  <strong className="text-plum font-semibold">{form.nama_lengkap}</strong>
                 </div>
-                <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                  <span className="text-[#6b7280]">Asal Sekolah</span>
-                  <strong className="text-[#111827] font-bold">{form.asal_sekolah}</strong>
+                <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                  <span className="text-muted">Asal Sekolah</span>
+                  <strong className="text-plum font-semibold">{form.asal_sekolah}</strong>
                 </div>
-                <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                  <span className="text-[#6b7280]">Nama Orang Tua / Wali</span>
-                  <strong className="text-[#111827] font-bold">{form.nama_orang_tua}</strong>
+                <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                  <span className="text-muted">Nama Orang Tua / Wali</span>
+                  <strong className="text-plum font-semibold">{form.nama_orang_tua}</strong>
                 </div>
-                <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                  <span className="text-[#6b7280]">Jenjang</span>
-                  <strong className="text-[#111827] font-bold">{form.jenjang}</strong>
+                <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                  <span className="text-muted">Jenjang</span>
+                  <strong className="text-plum font-semibold">{form.jenjang}</strong>
                 </div>
-                <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                  <span className="text-[#6b7280]">Pelajaran</span>
-                  <strong className="text-[#111827] font-bold">
+                <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                  <span className="text-muted">Pelajaran</span>
+                  <strong className="text-plum font-semibold">
                     {selectedSubject?.nama || '-'}
                   </strong>
                 </div>
-                <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                  <span className="text-[#6b7280]">WhatsApp Orang Tua / Wali</span>
-                  <strong className="text-[#111827] font-bold">{form.no_whatsapp}</strong>
+                <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                  <span className="text-muted">WhatsApp Orang Tua / Wali</span>
+                  <strong className="text-plum font-semibold">{form.no_whatsapp}</strong>
                 </div>
 
                 <div className="flex justify-between py-3 mt-3 text-base">
-                  <span className="text-[#6b7280]">Biaya Pendaftaran</span>
-                  <strong className="text-[#db2777] text-[1.2rem] font-extrabold">
+                  <span className="text-muted">Biaya Pendaftaran</span>
+                  <strong className="text-magenta text-[1.2rem] font-semibold">
                     {formatRupiah(event.harga)}
                   </strong>
                 </div>
@@ -505,7 +505,7 @@ function DetailEventContent() {
                     type="button"
                     disabled={submitting}
                     onClick={() => setStep('form')}
-                    className="bg-white text-[#374151] border border-[#d1d5db] hover:bg-gray-50 py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                    className="inline-flex items-center justify-center bg-white text-muted border border-garis hover:bg-gading py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                   >
                     UBAH DATA
                   </button>
@@ -513,7 +513,7 @@ function DetailEventContent() {
                     type="button"
                     disabled={submitting}
                     onClick={handleConfirmSubmit}
-                    className="bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                    className="inline-flex items-center justify-center bg-jingga hover:bg-jingga disabled:opacity-50 text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                   >
                     {submitting ? 'MEMPROSES PENDAFTARAN...' : 'LANJUTKAN KE PEMBAYARAN'}
                   </button>
@@ -531,8 +531,8 @@ export default function DetailEventPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
-          <p className="text-sm text-[#6b7280]">Memuat detail event...</p>
+        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+          <p className="text-sm text-muted">Memuat detail event...</p>
         </div>
       }
     >

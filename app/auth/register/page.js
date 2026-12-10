@@ -110,17 +110,17 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white grid grid-cols-1 lg:grid-cols-2 m-0 p-0 font-(family-name:--font-jakarta)">
+    <div className="min-h-screen bg-gading text-plum grid grid-cols-1 lg:grid-cols-2 m-0 p-0 font-body">
       {/* Sisi Kiri: Hero Banner dengan Overlay */}
       <div
         className="relative min-h-87.5 lg:min-h-screen bg-cover bg-center flex items-center p-8 sm:p-12 lg:p-20 overflow-hidden"
         style={{ backgroundImage: "url('/aset/dokumentasi1.webp')" }}
       >
-        <div className="absolute inset-0 bg-[#1e1742] opacity-85"></div>
-        <div className="absolute inset-0 bg-linear-to-t from-[#1b1037] via-[#1e1742]/70 to-transparent"></div>
+        <div className="absolute inset-0 bg-plum opacity-85"></div>
+        <div className="absolute inset-0 bg-linear-to-t from-plum via-plum/70 to-transparent"></div>
 
         <div className="relative z-10 max-w-lg text-white space-y-3">
-          <p className="text-[#e05638] font-bold text-xs sm:text-sm tracking-widest uppercase">
+          <p className="text-jingga font-semibold text-xs sm:text-sm tracking-widest uppercase">
             SELAMAT DATANG
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-white tracking-wide">
@@ -133,22 +133,22 @@ export default function RegisterPage() {
       <div className="flex items-center justify-center p-8 sm:p-12 lg:p-16 bg-white">
         <div className="w-full max-w-md space-y-6">
           <div>
-            <span className="text-[#9e1c4e] font-bold text-xs tracking-widest uppercase block mb-1">
+            <span className="text-magenta font-semibold text-xs tracking-widest uppercase block mb-1">
               DAFTAR
             </span>
-            <h2 className="font-serif text-3xl font-bold text-[#1a1333] tracking-tight">
+            <h2 className="font-serif text-3xl font-semibold text-plum tracking-tight">
               Buat Akun
             </h2>
           </div>
 
           {error && (
-            <div className="px-3.5 py-2.5 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+            <div className="min-h-12 px-3.5 py-2.5 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
               {error}
             </div>
           )}
 
           {info && (
-            <div className="px-3.5 py-2.5 rounded-md bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-semibold">
+            <div className="min-h-12 px-3.5 py-2.5 rounded-none bg-sukses/10 border border-sukses text-sukses text-xs font-semibold">
               {info}
             </div>
           )}
@@ -157,7 +157,7 @@ export default function RegisterPage() {
             <div className="space-y-1">
               <label
                 htmlFor="fullname"
-                className="block text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                className="block text-xs font-semibold text-muted uppercase tracking-wider"
               >
                 Nama Lengkap
               </label>
@@ -168,14 +168,14 @@ export default function RegisterPage() {
                 placeholder="Masukkan Nama Lengkap..."
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-sm text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:border-[#1a1333] transition-all"
+                className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs text-plum placeholder:text-muted focus:outline-none focus:border-jingga transition-all"
               />
             </div>
 
             <div className="space-y-1">
               <label
                 htmlFor="email"
-                className="block text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                className="block text-xs font-semibold text-muted uppercase tracking-wider"
               >
                 Email
               </label>
@@ -190,13 +190,13 @@ export default function RegisterPage() {
                     setForm({ ...form, email: e.target.value });
                     if (otpSent) setOtpSent(false);
                   }}
-                  className="grow min-w-0 px-3.5 py-2.5 border border-gray-300 rounded-sm text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:border-[#1a1333] transition-all"
+                  className="min-h-12 grow min-w-0 px-3.5 py-2.5 border border-garis rounded-none text-xs text-plum placeholder:text-muted focus:outline-none focus:border-jingga transition-all"
                 />
                 <button
                   type="button"
                   disabled={sendingOtp || cooldown > 0 || !form.email.trim()}
                   onClick={handleSendOtp}
-                  className="shrink-0 px-3.5 py-2.5 bg-[#9e1c4e] hover:bg-[#831640] disabled:opacity-45 text-white text-[11px] font-bold tracking-wider uppercase rounded-sm transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center shrink-0 px-3.5 py-2.5 bg-magenta hover:bg-plum disabled:opacity-45 text-white text-[11px] font-semibold tracking-wider uppercase rounded-none transition-all cursor-pointer min-h-12"
                 >
                   {sendingOtp
                     ? 'MENGIRIM...'
@@ -213,7 +213,7 @@ export default function RegisterPage() {
               <div className="space-y-1">
                 <label
                   htmlFor="otp"
-                  className="block text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                  className="block text-xs font-semibold text-muted uppercase tracking-wider"
                 >
                   Kode OTP
                 </label>
@@ -228,14 +228,14 @@ export default function RegisterPage() {
                   onChange={(e) =>
                     setForm({ ...form, otp: e.target.value.replace(/\D/g, '').slice(0, 6) })
                   }
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-sm text-xs font-bold tracking-[0.25em] text-gray-700 placeholder:font-normal placeholder:tracking-normal placeholder-gray-300 focus:outline-none focus:border-[#1a1333] transition-all"
+                  className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs font-semibold tracking-[0.25em] text-plum placeholder:font-normal placeholder:tracking-normal placeholder:text-muted focus:outline-none focus:border-jingga transition-all"
                 />
               </div>
 
               <div className="space-y-1">
                 <label
                   htmlFor="phone"
-                  className="block text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                  className="block text-xs font-semibold text-muted uppercase tracking-wider"
                 >
                   No. HP / WA
                 </label>
@@ -249,7 +249,7 @@ export default function RegisterPage() {
                   onChange={(e) =>
                     setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 15) })
                   }
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-sm text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:border-[#1a1333] transition-all"
+                  className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs text-plum placeholder:text-muted focus:outline-none focus:border-jingga transition-all"
                 />
               </div>
             </div>
@@ -258,7 +258,7 @@ export default function RegisterPage() {
               <div className="space-y-1">
                 <label
                   htmlFor="password"
-                  className="block text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                  className="block text-xs font-semibold text-muted uppercase tracking-wider"
                 >
                   Kata Sandi
                 </label>
@@ -270,14 +270,14 @@ export default function RegisterPage() {
                   placeholder="Masukkan Kata Sandi..."
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-sm text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:border-[#1a1333] transition-all"
+                  className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs text-plum placeholder:text-muted focus:outline-none focus:border-jingga transition-all"
                 />
               </div>
 
               <div className="space-y-1">
                 <label
                   htmlFor="confirm-password"
-                  className="block text-xs font-semibold text-gray-500 uppercase tracking-wider"
+                  className="block text-xs font-semibold text-muted uppercase tracking-wider"
                 >
                   Konfirmasi Kata Sandi
                 </label>
@@ -289,7 +289,7 @@ export default function RegisterPage() {
                   placeholder="Konfirmasi Kata Sandi..."
                   value={form.password_confirmation}
                   onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-sm text-xs text-gray-700 placeholder-gray-300 focus:outline-none focus:border-[#1a1333] transition-all"
+                  className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs text-plum placeholder:text-muted focus:outline-none focus:border-jingga transition-all"
                 />
               </div>
             </div>
@@ -297,15 +297,15 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading || form.otp.length !== 6}
-              className="w-full py-3 mt-4 bg-[#1c1236] hover:bg-[#2a1c50] text-white text-xs font-bold tracking-widest uppercase hover:shadow-lg rounded-sm transition-all disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center justify-center w-full py-3 mt-4 bg-plum hover:bg-magenta text-white text-xs font-semibold tracking-widest uppercase hover:shadow-lg rounded-none transition-all disabled:opacity-50 cursor-pointer min-h-12"
             >
               {loading ? 'MEMPROSES...' : 'DAFTAR'}
             </button>
           </form>
 
-          <div className="text-xs text-gray-400 pt-1">
+          <div className="text-xs text-muted pt-1">
             <span>Sudah punya akun? </span>
-            <Link href="/auth/login" className="text-[#9e1c4e] font-bold hover:underline transition">
+            <Link href="/auth/login" className="text-magenta font-semibold hover:underline transition">
               Masuk
             </Link>
           </div>

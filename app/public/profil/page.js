@@ -259,20 +259,20 @@ export default function ProfilAkunPage() {
   }
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
-          <span className="text-[#db2777] text-xs font-bold uppercase tracking-wider block mb-1">
+          <span className="text-magenta text-xs font-semibold uppercase tracking-wider block mb-1">
             AKUN SAYA
           </span>
-          <h1 className="text-[2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px]">
+          <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px]">
             Dashboard Peserta
           </h1>
         </div>
       </div>
 
       {/* Tab Navigasi */}
-      <div className="flex flex-wrap gap-2 border-b border-[#e5e7eb] pb-4 mb-8">
+      <div className="flex flex-wrap gap-2 border-b border-garis pb-4 mb-8">
         {[
           { key: 'profil', label: 'Data Diri' },
           { key: 'event', label: `Event Saya (${registrations.length})` },
@@ -286,11 +286,11 @@ export default function ProfilAkunPage() {
               setTab(t.key);
               setFeedback({ type: '', text: '' });
             }}
-            className={`px-4 py-2 rounded-md text-xs font-bold transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center px-4 py-2 rounded-none text-xs font-semibold transition-colors cursor-pointer ${
               tab === t.key
-                ? 'bg-[#24143a] text-white'
-                : 'bg-[#f3f4f6] text-[#374151] hover:bg-gray-200'
-            }`}
+                ? 'bg-plum text-white'
+                : 'bg-gading text-muted hover:bg-garis'
+            } min-h-12`}
           >
             {t.label}
           </button>
@@ -299,10 +299,10 @@ export default function ProfilAkunPage() {
 
       {feedback.text && (
         <div
-          className={`mb-6 px-4 py-3 rounded-md text-xs font-semibold border ${
+          className={`min-h-12 mb-6 px-4 py-3 rounded-none text-xs font-semibold border ${
             feedback.type === 'success'
-              ? 'bg-[#f0fdf4] border-[#10b981] text-[#065f46]'
-              : 'bg-red-50 border-red-300 text-red-700'
+              ? 'bg-sukses/10 border-sukses text-sukses'
+              : 'bg-error/10 border-error text-error'
           }`}
         >
           {feedback.text}
@@ -310,50 +310,50 @@ export default function ProfilAkunPage() {
       )}
 
       {loading ? (
-        <p className="text-sm text-[#6b7280]">Memuat data akun...</p>
+        <p className="text-sm text-muted">Memuat data akun...</p>
       ) : (
         <>
           {/* TAB 1: DATA DIRI */}
           {tab === 'profil' && (
-            <div className="max-w-150 border border-[#e5e7eb] rounded-lg p-6 sm:p-8 bg-white">
-              <h2 className="text-lg font-extrabold text-[#2b0c3d] mb-5">Informasi Akun</h2>
+            <div className="max-w-150 border border-garis rounded-none p-7 bg-white">
+              <h2 className="text-lg font-semibold text-plum mb-5">Informasi Akun</h2>
               <form onSubmit={handleUpdateProfile} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Nama Lengkap</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Nama Lengkap</label>
                   <input
                     type="text"
                     required
                     value={profileForm.name}
                     onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-xs"
+                    className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Email</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Email</label>
                   <input
                     type="email"
                     required
                     value={profileForm.email}
                     onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-xs"
+                    className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">
+                  <label className="block text-xs font-semibold text-muted mb-1">
                     No. Handphone / WhatsApp
                   </label>
                   <input
                     type="text"
                     value={profileForm.phone}
                     onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-[#d1d5db] rounded-md text-xs"
+                    className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="bg-[#24143a] hover:bg-[#331b57] text-white px-6 py-3 rounded-md text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                  className="inline-flex items-center justify-center bg-plum hover:bg-magenta text-white px-6 py-3 rounded-none text-xs font-semibold uppercase tracking-wider cursor-pointer min-h-12"
                 >
                   {savingProfile ? 'MENYIMPAN...' : 'SIMPAN PERUBAHAN'}
                 </button>
@@ -365,24 +365,24 @@ export default function ProfilAkunPage() {
           {tab === 'event' && (
             <div className="space-y-4">
               {registrations.length === 0 ? (
-                <div className="border border-[#e5e7eb] rounded-lg p-10 text-center text-sm text-[#6b7280] bg-white">
+                <div className="border border-garis rounded-none p-10 text-center text-sm text-muted bg-white">
                   Kamu belum mendaftar event apa pun.
                 </div>
               ) : (
                 registrations.map((reg) => (
                   <div
                     key={reg.id}
-                    className="border border-[#e5e7eb] rounded-lg p-5 bg-white flex flex-wrap items-center justify-between gap-4"
+                    className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
                   >
                     <div>
-                      <span className="text-xs font-extrabold text-[#db2777] uppercase">
+                      <span className="text-xs font-semibold text-magenta uppercase">
                         {reg.kode} · {reg.status}
                       </span>
-                      <h3 className="text-base font-bold text-[#2b0c3d] mt-0.5">
+                      <h3 className="text-base font-semibold text-plum mt-0.5">
                         {reg.event?.judul || 'Kompetisi'}
                       </h3>
-                      <p className="text-xs text-[#6b7280] mt-1">
-                        Peserta: <strong className="text-[#111827]">{reg.nama_lengkap}</strong> ·{' '}
+                      <p className="text-xs text-muted mt-1">
+                        Peserta: <strong className="text-plum">{reg.nama_lengkap}</strong> ·{' '}
                         {reg.subject?.nama || '-'} ({reg.jenjang})
                       </p>
                     </div>
@@ -390,7 +390,7 @@ export default function ProfilAkunPage() {
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/public/pendaftaran/${reg.id}`}
-                        className="border border-[#d1d5db] hover:bg-gray-50 px-4 py-2 rounded-md text-xs font-bold uppercase text-[#374151]"
+                        className="inline-flex items-center justify-center border border-garis hover:bg-gading px-4 py-2 rounded-none text-xs font-semibold uppercase text-muted min-h-12"
                       >
                         {reg.status === 'menunggu_bayar' ? 'Bayar Sekarang' : 'Detail / Kartu'}
                       </Link>
@@ -400,7 +400,7 @@ export default function ProfilAkunPage() {
                           type="button"
                           disabled={downloadingCertId === reg.id}
                           onClick={() => handleDownloadCertificate(reg)}
-                          className="bg-[#f97316] hover:bg-[#ea580c] text-white px-4 py-2 rounded-md text-xs font-bold uppercase cursor-pointer"
+                          className="inline-flex items-center justify-center bg-jingga hover:bg-jingga text-white px-4 py-2 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
                         >
                           {downloadingCertId === reg.id ? 'Mengunduh...' : 'Unduh Sertifikat'}
                         </button>
@@ -416,33 +416,33 @@ export default function ProfilAkunPage() {
           {tab === 'pesanan' && (
             <div className="space-y-4">
               {orders.length === 0 ? (
-                <div className="border border-[#e5e7eb] rounded-lg p-10 text-center text-sm text-[#6b7280] bg-white">
+                <div className="border border-garis rounded-none p-10 text-center text-sm text-muted bg-white">
                   Belum ada riwayat pesanan buku.
                 </div>
               ) : (
                 orders.map((ord) => (
                   <div
                     key={ord.id}
-                    className="border border-[#e5e7eb] rounded-lg p-5 bg-white flex flex-wrap items-center justify-between gap-4"
+                    className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
                   >
                     <div>
-                      <span className="text-xs font-extrabold text-[#db2777] uppercase">
+                      <span className="text-xs font-semibold text-magenta uppercase">
                         {ord.kode} · {ord.status}
                       </span>
-                      <div className="text-sm font-bold text-[#111827] mt-1">
+                      <div className="text-sm font-semibold text-plum mt-1">
                         {(ord.items || [])
                           .map((it) => `${it.book?.judul || 'Buku'} (${it.qty}x)`)
                           .join(', ')}
                       </div>
-                      <div className="text-xs text-[#6b7280] mt-1">
+                      <div className="text-xs text-muted mt-1">
                         Total:{' '}
-                        <strong className="text-[#111827]">{formatRupiah(ord.total_harga)}</strong>
+                        <strong className="text-plum">{formatRupiah(ord.total_harga)}</strong>
                       </div>
                     </div>
 
                     <Link
                       href={`/public/pesanan/${ord.id}`}
-                      className="bg-[#24143a] hover:bg-[#331b57] text-white px-4 py-2 rounded-md text-xs font-bold uppercase"
+                      className="inline-flex items-center justify-center bg-plum hover:bg-magenta text-white px-4 py-2 rounded-none text-xs font-semibold uppercase min-h-12"
                     >
                       Lihat Status
                     </Link>
@@ -459,7 +459,7 @@ export default function ProfilAkunPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddrForm(!showAddrForm)}
-                  className="bg-[#24143a] text-white px-5 py-2.5 rounded-md text-xs font-bold uppercase cursor-pointer"
+                  className="inline-flex items-center justify-center bg-plum text-white px-5 py-2.5 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
                 >
                   {showAddrForm ? 'Tutup Form' : '+ Tambah Alamat'}
                 </button>
@@ -468,7 +468,7 @@ export default function ProfilAkunPage() {
               {showAddrForm && (
                 <form
                   onSubmit={handleAddAddress}
-                  className="border border-[#e5e7eb] rounded-lg p-6 bg-white mb-6 space-y-3 max-w-162.5"
+                  className="border border-garis rounded-none p-7 bg-white mb-6 space-y-3 max-w-162.5"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -479,7 +479,7 @@ export default function ProfilAkunPage() {
                       onChange={(e) =>
                         setAddrForm({ ...addrForm, penerima: sanitizeLetters(e.target.value) })
                       }
-                      className="px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
                     />
                     <input
                       type="tel"
@@ -491,7 +491,7 @@ export default function ProfilAkunPage() {
                       onChange={(e) =>
                         setAddrForm({ ...addrForm, no_hp: sanitizeDigits(e.target.value, 15) })
                       }
-                      className="px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -503,7 +503,7 @@ export default function ProfilAkunPage() {
                       onChange={(e) =>
                         setAddrForm({ ...addrForm, provinsi: sanitizeLetters(e.target.value) })
                       }
-                      className="px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
                     />
                     <input
                       type="text"
@@ -513,7 +513,7 @@ export default function ProfilAkunPage() {
                       onChange={(e) =>
                         setAddrForm({ ...addrForm, kota: sanitizeLetters(e.target.value) })
                       }
-                      className="px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -525,7 +525,7 @@ export default function ProfilAkunPage() {
                       onChange={(e) =>
                         setAddrForm({ ...addrForm, kecamatan: sanitizeLetters(e.target.value) })
                       }
-                      className="px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
                     />
                     <input
                       type="text"
@@ -537,7 +537,7 @@ export default function ProfilAkunPage() {
                       onChange={(e) =>
                         setAddrForm({ ...addrForm, kode_pos: sanitizeDigits(e.target.value, 5) })
                       }
-                      className="px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
                     />
                   </div>
                   <textarea
@@ -546,12 +546,12 @@ export default function ProfilAkunPage() {
                     placeholder="Alamat Lengkap (Jalan, RT/RW, Nomor Rumah) *"
                     value={addrForm.alamat_lengkap}
                     onChange={(e) => setAddrForm({ ...addrForm, alamat_lengkap: e.target.value })}
-                    className="w-full px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2 border border-garis rounded-none text-xs"
                   />
                   <button
                     type="submit"
                     disabled={savingAddr}
-                    className="bg-[#f97316] text-white px-5 py-2.5 rounded-md text-xs font-bold uppercase cursor-pointer"
+                    className="inline-flex items-center justify-center bg-jingga text-white px-5 py-2.5 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
                   >
                     {savingAddr ? 'Menyimpan...' : 'Simpan Alamat'}
                   </button>
@@ -559,7 +559,7 @@ export default function ProfilAkunPage() {
               )}
 
               {addresses.length === 0 && !showAddrForm ? (
-                <div className="border border-[#e5e7eb] rounded-lg p-10 text-center text-sm text-[#6b7280] bg-white">
+                <div className="border border-garis rounded-none p-10 text-center text-sm text-muted bg-white">
                   Belum ada alamat pengiriman tersimpan.
                 </div>
               ) : (
@@ -567,19 +567,19 @@ export default function ProfilAkunPage() {
                   {addresses.map((addr) => (
                     <div
                       key={addr.id}
-                      className="border border-[#e5e7eb] rounded-lg p-5 bg-white flex flex-wrap items-center justify-between gap-4"
+                      className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <strong className="text-sm text-[#111827]">{addr.penerima}</strong>
-                          <span className="text-xs text-[#6b7280]">({addr.no_hp})</span>
+                          <strong className="text-sm text-plum">{addr.penerima}</strong>
+                          <span className="text-xs text-muted">({addr.no_hp})</span>
                           {addr.is_default && (
-                            <span className="bg-[#a7f3d0] text-[#065f46] text-[0.68rem] font-bold px-2 py-0.5 rounded-sm">
+                            <span className="bg-sukses/20 text-sukses text-[0.68rem] font-semibold px-2 py-0.5 rounded-full">
                               Utama
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#6b7280] mt-1">
+                        <p className="text-xs text-muted mt-1">
                           {addr.alamat_lengkap}, {addr.kecamatan}, {addr.kota}, {addr.provinsi}{' '}
                           {addr.kode_pos}
                         </p>
@@ -590,7 +590,7 @@ export default function ProfilAkunPage() {
                           <button
                             type="button"
                             onClick={() => handleSetDefaultAddress(addr.id)}
-                            className="border border-[#d1d5db] px-3 py-1.5 rounded-sm text-xs font-bold text-[#374151] cursor-pointer"
+                            className="inline-flex items-center justify-center border border-garis px-3 py-1.5 rounded-none text-xs font-semibold text-muted cursor-pointer min-h-12"
                           >
                             Jadikan Utama
                           </button>
@@ -598,7 +598,7 @@ export default function ProfilAkunPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteAddress(addr.id)}
-                          className="border border-red-200 text-red-600 px-3 py-1.5 rounded-sm text-xs font-bold cursor-pointer"
+                          className="inline-flex items-center justify-center border border-error text-error px-3 py-1.5 rounded-none text-xs font-semibold cursor-pointer min-h-12"
                         >
                           Hapus
                         </button>

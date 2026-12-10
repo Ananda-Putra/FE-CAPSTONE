@@ -63,20 +63,20 @@ export default function UserDetailModal({ userId, onClose }) {
       onClick={onClose}
     >
       <div
-        className="bg-white border border-border rounded-[3px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg"
+        className="bg-white border border-border rounded-[3px] w-full max-w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-bold text-pink uppercase">Detail Pengguna</p>
-            <h2 className="font-lora text-lg font-semibold">{user ? user.name : `User #${userId}`}</h2>
+            <h2 className="font-serif-custom text-lg font-semibold break-words">{user ? user.name : `User #${userId}`}</h2>
           </div>
 
           <div className="flex items-center gap-3">
             {user?.role && (
               <span
-                className={`px-2.5 py-0.5 rounded-[3px] text-[11px] font-baloo font-semibold uppercase ${
+                className={`px-2.5 py-0.5 rounded-[3px] text-[11px] font-body font-semibold uppercase ${
                   user.role === 'admin'
                     ? 'bg-sidebarActive text-purpleDark'
                     : 'bg-[#f3f4f6] text-textGray'
@@ -88,7 +88,7 @@ export default function UserDetailModal({ userId, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-2.5 py-1 rounded-[3px] border border-border text-xs font-baloo text-textGray hover:bg-[#fafafa] cursor-pointer"
+              className="px-2.5 py-1 rounded-[3px] border border-border text-xs font-body text-textGray hover:bg-[#fafafa] cursor-pointer"
             >
               Tutup
             </button>
@@ -96,7 +96,7 @@ export default function UserDetailModal({ userId, onClose }) {
         </div>
 
         {/* Body */}
-        <div className="p-5 font-baloo text-sm space-y-5">
+        <div className="p-5 font-body text-sm space-y-5">
           {loading ? (
             <p className="text-textGray">Memuat detail pengguna...</p>
           ) : error ? (

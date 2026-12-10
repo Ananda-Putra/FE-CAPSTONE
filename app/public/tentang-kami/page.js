@@ -77,16 +77,33 @@ export default function TentangKamiPage() {
 
   return (
     <>
-      {/* Hero Section */}
-      <section className="bg-[#f3e8ff] py-15 px-5">
-        <div className="max-w-285 mx-auto">
-          <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[0.5px] block mb-2">
-            Tentang kami
-          </span>
-          <h1 className="text-[2rem] sm:text-[2.5rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] mb-4 leading-[1.2] max-w-150">
-            Bersama tumbuh, berani berprestasi.
+      {/* Page Header */}
+      <section className="bg-white border-b border-garis">
+        <div className="max-w-[1200px] mx-auto px-5 py-10 text-center">
+          <h1 className="font-serif-custom text-[22px] sm:text-[26px] font-semibold text-plum tracking-[-0.01em] mb-3">
+            Tentang Kami
           </h1>
-          <p className="text-[#6b7280] text-[0.9rem] leading-[1.6] max-w-135">
+          <div className="w-52 h-px bg-plum mx-auto mb-4" />
+          <p className="text-[12px] text-muted leading-[1.7] max-w-[1060px] mx-auto">
+            Mengenal lebih dekat{' '}
+            <span className="font-semibold text-plum">YAYASAN INTAN MUTIA</span> sebagai wadah
+            pendidikan dan kompetisi untuk mendukung potensi serta prestasi generasi muda Indonesia.
+          </p>
+        </div>
+      </section>
+
+      {/* Hero Section */}
+      <section className="bg-magenta/10 py-16 px-5">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="flex items-start justify-between gap-6 mb-3">
+            <span className="font-serif-custom italic text-magenta text-[18px] leading-none">
+              Tentang Kami
+            </span>
+          </div>
+          <h2 className="font-serif-custom text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-plum tracking-[-0.01em] mb-5 leading-[1.08] max-w-[470px]">
+            Bersama tumbuh, berani berprestasi.
+          </h2>
+          <p className="text-muted text-[14px] leading-[1.75] max-w-[470px]">
             Yayasan Intan Mutia lahir dari keyakinan sederhana: setiap anak punya potensi yang
             layak diberi panggung. Kami menghadirkan kompetisi yang adil, buku yang mendidik, dan
             apresiasi yang tulus bagi para juara.
@@ -95,37 +112,39 @@ export default function TentangKamiPage() {
       </section>
 
       {/* Main Content */}
-      <div className="max-w-285 mx-auto px-5 pt-15 pb-24 space-y-15">
+      <div className="max-w-[1200px] mx-auto px-5 pt-15 pb-24 space-y-15">
         {/* Statistik (4 Kolom) */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
           {STATS.map((item) => (
             <div
               key={item.label + item.value}
-              className="border border-[#e5e7eb] rounded-lg py-6 px-5 bg-white"
+              className="border border-garis rounded-none py-7 px-7 bg-white"
             >
-              <span className="text-[0.72rem] text-[#6b7280] block mb-2">{item.label}</span>
-              <div className="text-[1.8rem] font-extrabold text-[#db2777]">{item.value}</div>
+              <span className="text-[12px] text-muted block mb-3">{item.label}</span>
+              <div className="font-serif-custom text-[34px] font-semibold text-magenta leading-none">
+                {item.value}
+              </div>
             </div>
           ))}
         </section>
 
         {/* Visi & Misi (2 Kolom) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="border border-[#e5e7eb] rounded-lg p-8 bg-white">
-            <h2 className="text-[1.1rem] font-extrabold text-[#db2777] mb-3">Visi</h2>
-            <p className="text-[0.85rem] text-[#4b5563] leading-[1.6]">
+        <section id="visi-misi" className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-7">
+          <div className="border border-garis rounded-none p-8 bg-white">
+            <h2 className="font-serif-custom text-[22px] font-semibold text-magenta mb-3">Visi</h2>
+            <p className="text-[0.85rem] text-muted leading-[1.6]">
               Yayasan Pendidikan Intan Mutia akan menjadi Lembaga Pelaksana Olimpiade Pendidikan
               untuk Memajukan Prestasi Pendidikan Anak-Anak Indonesia Baik Kancah Nasional maupun
               Internasional.
             </p>
           </div>
 
-          <div className="border border-[#e5e7eb] rounded-lg p-8 bg-white">
-            <h2 className="text-[1.1rem] font-extrabold text-[#db2777] mb-3">Misi</h2>
-            <ol className="space-y-2.5 text-[0.85rem] text-[#4b5563] leading-normal">
+          <div className="border border-garis rounded-none p-8 bg-white">
+            <h2 className="font-serif-custom text-[22px] font-semibold text-magenta mb-3">Misi</h2>
+            <ol className="space-y-2.5 text-[0.85rem] text-muted leading-normal">
               {MISI_LIST.map((misi, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="font-bold text-[#374151] shrink-0">{idx + 1}.</span>
+                  <span className="font-semibold text-muted shrink-0">{idx + 1}.</span>
                   <span>{misi}</span>
                 </li>
               ))}
@@ -135,22 +154,22 @@ export default function TentangKamiPage() {
 
         {/* Nilai Kami (3 Kolom) */}
         <section>
-          <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[0.5px] block mb-2">
+          <span className="font-serif-custom italic text-magenta text-[18px] block mb-1.5">
             Nilai Kami
           </span>
-          <h2 className="text-[1.8rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] mb-6">
+          <h2 className="font-serif-custom text-[28px] sm:text-[32px] font-semibold text-plum tracking-[-0.01em] mb-6">
             Nilai yang kami pegang
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {NILAI_LIST.map((nilai) => (
               <div
                 key={nilai.num}
-                className="border border-[#e5e7eb] rounded-lg py-7 px-6 bg-white"
+                className="border border-garis rounded-none py-7 px-7 bg-white"
               >
-                <div className="text-[1.5rem] font-extrabold text-[#f97316] mb-2">{nilai.num}</div>
-                <h3 className="text-[1.1rem] font-extrabold text-[#2b0c3d] mb-2">{nilai.title}</h3>
-                <p className="text-[0.82rem] text-[#6b7280] leading-normal">{nilai.desc}</p>
+                <div className="text-[1.5rem] font-semibold text-jingga mb-2">{nilai.num}</div>
+                <h3 className="text-[1.1rem] font-semibold text-plum mb-2">{nilai.title}</h3>
+                <p className="text-[0.82rem] text-muted leading-normal">{nilai.desc}</p>
               </div>
             ))}
           </div>
@@ -158,10 +177,10 @@ export default function TentangKamiPage() {
 
         {/* Prestasi dan Kerja Sama (3 Kolom Ungu Tua) */}
         <section>
-          <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[0.5px] block mb-2">
+          <span className="font-serif-custom italic text-magenta text-[18px] block mb-1.5">
             Prestasi
           </span>
-          <h2 className="text-[1.8rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] mb-6">
+          <h2 className="font-serif-custom text-[28px] sm:text-[32px] font-semibold text-plum tracking-[-0.01em] mb-6">
             Prestasi dan kerja sama yayasan intan mutia
           </h2>
 
@@ -169,7 +188,7 @@ export default function TentangKamiPage() {
             {PRESTASI_LIST.map((teks, idx) => (
               <div
                 key={idx}
-                className="bg-[#24143a] text-white rounded-lg p-6 text-[0.82rem] leading-normal"
+                className="bg-plum text-white rounded-none p-6 text-[0.82rem] leading-normal"
               >
                 {teks}
               </div>
@@ -179,18 +198,18 @@ export default function TentangKamiPage() {
 
         {/* Galeri */}
         <section>
-          <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[0.5px] block mb-2">
+          <span className="font-serif-custom italic text-magenta text-[18px] block mb-1.5">
             Galeri
           </span>
-          <h2 className="text-[1.8rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] mb-6">
+          <h2 className="font-serif-custom text-[28px] sm:text-[32px] font-semibold text-plum tracking-[-0.01em] mb-6">
             Momen bersama yayasan intan mutia
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {galleries.map((item) => (
               <div
                 key={item.id}
-                className="h-80 rounded-lg overflow-hidden bg-[#f3f4f6]"
+                className="h-80 rounded-none overflow-hidden bg-gading"
               >
                 <img
                   src={item.gambar_url}

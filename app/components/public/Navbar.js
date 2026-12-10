@@ -13,6 +13,20 @@ const NAV_LINKS = [
   { label: 'TENTANG KAMI', href: '/public/tentang-kami' },
 ];
 
+// Inisial avatar: huruf pertama kata pertama + huruf pertama kata terakhir
+// "John Roland Sabat" -> "JS", "Admin" -> "AD", kosong -> "AK"
+function getInitials(name) {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (parts.length === 0) return 'AK';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -21,8 +35,25 @@ export default function Navbar() {
   const [cartCount, setCartCount] = useState(0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
 
   const dropdownRef = useRef(null);
+  const navRef = useRef(null);
+
+  // Geser garis indikator nav ke link yang aktif
+  useEffect(() => {
+    function measure() {
+      const nav = navRef.current;
+      if (!nav) return;
+      const active = nav.querySelector('[data-active="true"]');
+      if (!active) return;
+      setIndicator({ left: active.offsetLeft, width: active.offsetWidth, ready: true });
+    }
+
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [pathname]);
 
   useEffect(() => {
     function syncAuthAndCart() {
@@ -88,6 +119,26 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Tutup menu mobile saat tekan Escape atau layar melebar ke desktop
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setDropdownOpen(false);
+      }
+    }
+    function handleResize() {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
   async function handleLogout() {
     setDropdownOpen(false);
     try {
@@ -112,6 +163,7 @@ export default function Navbar() {
   );
 
   const displayName = (user?.name || user?.nama || 'AKUN').trim();
+  const initials = getInitials(displayName);
 
   function isLinkActive(item) {
     if (item.exact) return pathname === item.href;
@@ -119,53 +171,59 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#E5DFEA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-white border-b border-garis">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Kiri: Logo */}
-        <Link href="/public" className="inline-flex items-center gap-2.5 shrink-0">
+        <Link
+          href="/public"
+          className="inline-flex items-center gap-2.5 shrink-0 min-h-12"
+        >
           <img
-            src="/Aset/footer1.png"
+            src="/aset/logo-intan-mutia.png"
             alt="Logo Yayasan Intan Mutia"
-            className="h-9 w-auto object-contain"
+            className="h-6 sm:h-8 w-auto max-w-[140px] sm:max-w-none object-contain"
           />
-          <div className="leading-tight">
-            <span className="block text-[10px] font-extrabold tracking-[0.14em] text-[#9C1C4E] uppercase">
-              YAYASAN
-            </span>
-            <span className="block text-[11px] font-extrabold tracking-[0.14em] text-[#1D1135] uppercase">
-              INTAN MUTIA
-            </span>
-          </div>
         </Link>
 
         {/* Tengah: Navigasi Desktop */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav ref={navRef} className="hidden lg:flex items-center gap-5 xl:gap-7 relative">
           {NAV_LINKS.map((item) => {
             const active = isLinkActive(item);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[11px] font-bold tracking-[0.12em] uppercase py-1 border-b-2 transition-colors ${
-                  active
-                    ? 'text-[#9C1C4E] border-[#9C1C4E]'
-                    : 'text-[#6E687A] border-transparent hover:text-[#1D1135]'
-                }`}
+                data-active={active ? 'true' : 'false'}
+                className={`inline-flex items-center justify-center text-[11px] font-semibold tracking-[0.12em] uppercase py-1 border-b-2 border-transparent transition-colors ${
+                  active ? 'text-magenta' : 'text-muted hover:text-plum'
+                } min-h-12`}
               >
                 {item.label}
               </Link>
             );
           })}
+
+          {/* Garis indikator yang menggeser mengikuti menu aktif */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 h-0.5 bg-magenta transition-[left,width,opacity] duration-300 ease-out motion-reduce:transition-none"
+            style={{
+              left: indicator.left,
+              width: indicator.width,
+              opacity: indicator.ready ? 1 : 0,
+            }}
+          />
         </nav>
 
         {/* Kanan: Keranjang & Dropdown Akun */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
           {user ? (
             <>
               <Link
                 href="/public/keranjang"
                 title="Keranjang Belanja"
-                className="relative p-1.5 text-[#1D1135] hover:text-[#9C1C4E] transition-colors"
+                aria-label={cartCount > 0 ? `Keranjang Belanja, ${cartCount} item` : 'Keranjang Belanja'}
+                className="relative inline-flex items-center justify-center w-9 sm:w-12 h-12 text-plum hover:text-magenta transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -176,7 +234,7 @@ export default function Navbar() {
                   />
                 </svg>
                 {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-1 min-w-4.5 h-4.5 px-1 rounded-full bg-[#9C1C4E] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                  <span className="absolute -top-0.5 -right-1 min-w-4.5 h-4.5 px-1 rounded-full bg-magenta text-white text-[10px] font-semibold flex items-center justify-center leading-none">
                     {cartCount}
                   </span>
                 )}
@@ -188,11 +246,19 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setDropdownOpen((prev) => !prev)}
                   aria-expanded={dropdownOpen}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase text-[#1D1135] hover:text-[#9C1C4E] cursor-pointer transition-colors"
+                  aria-label={`Menu akun ${displayName}`}
+                  className="inline-flex items-center gap-1.5 px-1.5 sm:px-2.5 py-1.5 text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] uppercase text-plum hover:text-magenta cursor-pointer transition-colors min-h-12"
                 >
-                  <span className="max-w-35 truncate">{displayName}</span>
+                  {/* Mobile: avatar bulat berisi inisial nama */}
+                  <span
+                    aria-hidden="true"
+                    className="sm:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-plum text-white text-[11px] font-semibold tracking-normal leading-none shrink-0"
+                  >
+                    {initials}
+                  </span>
+                  <span className="hidden sm:inline max-w-35 truncate">{displayName}</span>
                   <svg
-                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    className={`hidden sm:block w-3.5 h-3.5 transition-transform duration-150 ${
                       dropdownOpen ? 'rotate-180' : ''
                     }`}
                     fill="none"
@@ -208,12 +274,18 @@ export default function Navbar() {
                   </svg>
                 </button>
 
-                {dropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white border border-[#E5DFEA] shadow-md py-1.5 z-50">
+                <div
+                  aria-hidden={!dropdownOpen}
+                  className={`absolute right-0 mt-2 w-48 bg-white border border-garis shadow-md py-1.5 z-50 origin-top-right transition-[opacity,scale,translate,visibility] duration-200 ease-out motion-reduce:transition-none ${
+                    dropdownOpen
+                      ? 'opacity-100 translate-y-0 scale-100 visible'
+                      : 'opacity-0 -translate-y-1 scale-95 invisible pointer-events-none'
+                  }`}
+                >
                       <Link
                         href="/public/profil"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2.5 text-[11px] font-bold tracking-widest uppercase text-[#1D1135] hover:bg-[#F7F4FA] hover:text-[#9C1C4E] transition-colors"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-[11px] font-semibold tracking-widest uppercase text-plum hover:bg-gading hover:text-magenta transition-colors min-h-12"
                       >
                         <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path
@@ -230,7 +302,7 @@ export default function Navbar() {
                         <Link
                           href="/admin/dashboard"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2.5 text-[11px] font-bold tracking-widest uppercase text-[#1D1135] hover:bg-[#F7F4FA] hover:text-[#9C1C4E] transition-colors"
+                          className="flex items-center gap-2.5 px-4 py-2.5 text-[11px] font-semibold tracking-widest uppercase text-plum hover:bg-gading hover:text-magenta transition-colors min-h-12"
                         >
                           <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path
@@ -244,12 +316,12 @@ export default function Navbar() {
                         </Link>
                       )}
 
-                    <div className="my-1 border-t border-[#EEE8F2]" />
+                    <div className="my-1 border-t border-garis" />
 
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-[11px] font-bold tracking-widest uppercase text-[#9C1C4E] hover:bg-red-50 cursor-pointer transition-colors"
+                      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left text-[11px] font-semibold tracking-widest uppercase text-magenta hover:bg-error/10 cursor-pointer transition-colors min-h-12"
                     >
                       <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
@@ -261,14 +333,13 @@ export default function Navbar() {
                       </svg>
                       <span>Keluar</span>
                     </button>
-                  </div>
-                )}
+                </div>
               </div>
             </>
           ) : (
             <Link
               href="/auth/login"
-              className="px-5 py-2.5 bg-[#1D1135] text-white text-[11px] font-bold tracking-[0.14em] uppercase hover:bg-[#2F1D52] transition-colors"
+              className="inline-flex items-center justify-center px-3.5 sm:px-5 py-2.5 bg-plum text-white text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] sm:tracking-[0.14em] uppercase hover:bg-magenta transition-colors min-h-12"
             >
               MASUK
             </Link>
@@ -278,7 +349,10 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-1.5 text-[#1D1135]"
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
+            className="lg:hidden inline-flex items-center justify-center w-10 sm:w-12 h-12 -mr-1 sm:-mr-2 text-plum cursor-pointer"
             aria-label="Toggle menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -293,25 +367,31 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Navigasi Mobile */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E5DFEA] bg-white px-4 py-3 space-y-1">
+      {/* Navigasi Mobile (animasi buka/tutup) */}
+      <div
+        id="mobile-nav"
+        aria-hidden={!mobileMenuOpen}
+        className={`lg:hidden overflow-hidden bg-white transition-[max-height,opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
+          mobileMenuOpen ? 'max-h-[75vh] opacity-100 visible' : 'max-h-0 opacity-0 invisible'
+        }`}
+      >
+        <div className="border-t border-garis px-4 py-3 space-y-1 max-h-[75vh] overflow-y-auto">
           {NAV_LINKS.map((item) => {
             const active = isLinkActive(item);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`block py-2 text-[11px] font-bold tracking-[0.12em] uppercase ${
-                  active ? 'text-[#9C1C4E]' : 'text-[#6E687A]'
-                }`}
+                className={`flex items-center py-2 text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                  active ? 'text-magenta' : 'text-muted'
+                } min-h-12`}
               >
                 {item.label}
               </Link>
             );
           })}
         </div>
-      )}
+      </div>
     </header>
   );
 }

@@ -4,12 +4,14 @@ import Footer from '@/app/components/public/Footer';
 
 export default function PublicLayout({ children }) {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827] font-(family-name:--font-jakarta)">
+    <div className="min-h-screen flex flex-col bg-gading text-plum font-body">
       <Suspense fallback={<div className="h-20 w-full bg-white" />}>
         <Navbar />
       </Suspense>
       <main className="grow">{children}</main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

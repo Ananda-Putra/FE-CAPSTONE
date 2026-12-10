@@ -128,7 +128,7 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
       <div className="bg-white border border-border rounded-[3px] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-baloo">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-body">
               Mata Pelajaran
             </label>
             <select
@@ -139,7 +139,7 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
                 setSuccess('');
                 setError('');
               }}
-              className="w-64 border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark"
+              className="w-64 border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark"
             >
               {subjects.length === 0 && <option value="">Belum ada mata pelajaran</option>}
               {subjects.map((sub) => (
@@ -151,7 +151,7 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
           </div>
 
           {totalLunas > 0 && (
-            <div className="pt-4 text-xs font-baloo text-textGray">
+            <div className="pt-4 text-xs font-body text-textGray">
               Progress Penilaian:{' '}
               <span className={`font-semibold ${semuaDinilai ? 'text-teal' : 'text-orange'}`}>
                 {sudahDinilai} / {totalLunas} peserta lunas
@@ -165,17 +165,17 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
           disabled={rankingLoading || !semuaDinilai}
           onClick={handleHitungRanking}
           title={!semuaDinilai ? 'Semua peserta lunas harus memiliki nilai terlebih dahulu' : 'Hitung ulang ranking'}
-          className="px-4 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-baloo font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
+          className="px-4 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-body font-semibold hover:opacity-90 disabled:opacity-40 cursor-pointer"
         >
           {rankingLoading ? 'Menghitung...' : 'Hitung Ranking'}
         </button>
       </div>
 
       {error && (
-        <div className="p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
       {success && (
-        <div className="p-3 rounded-[3px] bg-[#e6f6ee] border border-teal/30 text-teal text-xs font-baloo">
+        <div className="p-3 rounded-[3px] bg-[#e6f6ee] border border-teal/30 text-teal text-xs font-body">
           {success}
         </div>
       )}
@@ -183,17 +183,17 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
       {/* Tabel Input Nilai */}
       <div className="bg-white border border-border rounded-[3px] overflow-x-auto">
         {loading ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Memuat daftar peserta lunas...</p>
+          <p className="p-6 text-sm text-textGray font-body">Memuat daftar peserta lunas...</p>
         ) : !selectedSubjectId ? (
-          <p className="p-6 text-sm text-textGray font-baloo">
+          <p className="p-6 text-sm text-textGray font-body">
             Tambahkan mata pelajaran terlebih dahulu pada tab 1.
           </p>
         ) : rows.length === 0 ? (
-          <p className="p-6 text-sm text-textGray font-baloo">
+          <p className="p-6 text-sm text-textGray font-body">
             Belum ada peserta berstatus <strong>Lunas</strong> pada mata pelajaran ini.
           </p>
         ) : (
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[760px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode</th>
@@ -203,7 +203,7 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
                 <th className="py-3 px-4 font-semibold">Ranking</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee] text-sm font-baloo">
+            <tbody className="divide-y divide-[#eee] text-sm font-body">
               {rows.map((item) => {
                 const isSaving = savingRegId === item.registration_id;
                 const currentInput = scoreInputs[item.registration_id] ?? '';
@@ -242,7 +242,7 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
                             }
                           }}
                           placeholder="0 - 100"
-                          className="w-28 border border-border rounded-[3px] px-2.5 py-1.5 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark"
+                          className="w-28 border border-border rounded-[3px] px-2.5 py-1.5 text-sm font-body bg-white focus:outline-none focus:border-purpleDark"
                         />
                         <button
                           type="button"

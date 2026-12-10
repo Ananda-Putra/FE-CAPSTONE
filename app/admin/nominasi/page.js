@@ -83,19 +83,19 @@ function NominasiContent() {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-bold text-pink mb-1">Manajemen</p>
-          <h1 className="font-lora text-2xl font-semibold">Nominasi & Sertifikat</h1>
+          <h1 className="font-serif-custom text-2xl font-semibold">Nominasi & Sertifikat</h1>
         </div>
 
         {/* Pemilih Event */}
         <div className="w-full sm:w-80">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-baloo">
+          <label className="block text-[11px] font-semibold uppercase tracking-wider text-textGray mb-1 font-body">
             Pilih Event
           </label>
           <select
             value={selectedEventId}
             disabled={loadingEvents || events.length === 0}
             onChange={(e) => setSelectedEventId(e.target.value)}
-            className="w-full border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark"
+            className="w-full border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark"
           >
             {loadingEvents && <option value="">Memuat event...</option>}
             {!loadingEvents && events.length === 0 && <option value="">Belum ada event</option>}
@@ -109,7 +109,7 @@ function NominasiContent() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
 
       {/* Navigasi Tab */}
@@ -121,7 +121,7 @@ function NominasiContent() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 rounded-[3px] text-xs font-baloo font-semibold border cursor-pointer ${
+              className={`px-4 py-2 rounded-[3px] text-xs font-body font-semibold border cursor-pointer ${
                 active
                   ? 'bg-purpleDark text-white border-purpleDark'
                   : 'bg-white text-textGray border-border hover:bg-[#fafafa]'
@@ -143,7 +143,7 @@ function NominasiContent() {
       </div>
 
       {!selectedEventId ? (
-        <div className="bg-white border border-border rounded-[3px] p-6 text-sm text-textGray font-baloo">
+        <div className="bg-white border border-border rounded-[3px] p-6 text-sm text-textGray font-body">
           Silakan pilih event terlebih dahulu.
         </div>
       ) : (
@@ -172,7 +172,7 @@ function NominasiContent() {
 
 export default function NominasiPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-textGray font-baloo">Memuat halaman nominasi...</p>}>
+    <Suspense fallback={<p className="text-sm text-textGray font-body">Memuat halaman nominasi...</p>}>
       <NominasiContent />
     </Suspense>
   );

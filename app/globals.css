@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* Palet admin (tidak diubah) */
   --color-border: #c9c3d2;
   --color-sidebarActive: #eadce4;
   --color-tableHead: #eadce4;
@@ -24,36 +25,32 @@
   --color-badgeMuteBg: #e3e3e3;
   --color-badgeMuteText: #6e6e6e;
   --color-badgeMuteBorder: #c4c4c4;
+
+  /* Palet Figma (sisi publik) */
+  --color-plum: #2b1245;
+  --color-magenta: #a3175f;
+  --color-jingga: #e8892b;
+  --color-violet: #5b2ab6;
+  --color-gading: #faf5f7;
+  --color-garis: #eadce4;
+  --color-muted: #584a66;
+  --color-sukses: #1f7a4d;
+  --color-error: #b3261e;
+  --color-disabled: #ede7f2;
 }
 
 @theme inline {
-  --font-lora: var(--font-lora), serif;
-  --font-baloo: var(--font-baloo), sans-serif;
-  --font-poppins: var(--font-poppins), sans-serif;
+  --font-sans: var(--font-poppins-body-src), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-ebgaramond-src), Georgia, serif;
+  --font-body: var(--font-poppins-body-src), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Font dasar aplikasi: Poppins (judul pakai .font-serif-custom / EB Garamond) */
 body {
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-poppins-body-src), sans-serif;
 }
 
+/* Heading serif: EB Garamond */
 .font-serif-custom {
-  font-family: var(--font-playfair), Georgia, serif;
-}
-
-@theme inline {
-  --font-sans: var(--font-jakarta), sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-lora: var(--font-lora), serif;
-  --font-baloo: var(--font-baloo), sans-serif;
-  --font-poppins: var(--font-poppins), sans-serif;
-}
-
-@layer base {
-  body {
-    font-family: var(--font-jakarta), sans-serif;
-  }
-}
-
-.font-serif-custom {
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-ebgaramond-src), Georgia, serif;
 }

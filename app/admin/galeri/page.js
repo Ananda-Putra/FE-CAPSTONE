@@ -132,14 +132,12 @@ export default function AdminGaleriPage() {
   }
 
   return (
-    <div className="p-6 max-w-300 mx-auto">
+    <div className="max-w-300 mx-auto">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <span className="text-[#db2777] text-xs font-bold uppercase tracking-wider block mb-1">
-            KONTEN PUBLIK
-          </span>
-          <h1 className="text-2xl font-extrabold text-[#2b0c3d]">Kelola Galeri</h1>
+          <p className="text-xs font-bold text-pink mb-1">Konten Publik</p>
+          <h1 className="font-serif-custom text-2xl font-semibold">Kelola Galeri</h1>
           <p className="text-xs text-[#6b7280] mt-0.5">
             Foto yang diunggah akan tampil di halaman Tentang Kami
           </p>
@@ -148,7 +146,7 @@ export default function AdminGaleriPage() {
         <button
           type="button"
           onClick={openModal}
-          className="bg-[#24143a] hover:bg-[#331b57] text-white px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider cursor-pointer"
+          className="inline-flex items-center justify-center w-full sm:w-auto bg-[#24143a] hover:bg-[#331b57] text-white px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider cursor-pointer"
         >
           + Tambah Foto
         </button>
@@ -239,10 +237,10 @@ export default function AdminGaleriPage() {
           onClick={() => !submitting && setShowModal(false)}
         >
           <div
-            className="bg-white rounded-lg p-6 sm:p-7 w-full max-w-125 max-h-[90vh] overflow-y-auto shadow-xl"
+            className="bg-white rounded-lg p-5 sm:p-7 w-full max-w-125 max-h-[90vh] overflow-y-auto shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-xl font-extrabold text-[#2b0c3d] mb-5">
+            <h2 className="font-serif-custom text-xl font-semibold text-[#2b0c3d] mb-5">
               Tambah Foto Galeri
             </h2>
 
@@ -282,7 +280,7 @@ export default function AdminGaleriPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 <div>
                   <label className="block text-xs font-bold text-[#374151] mb-1">
                     Urutan Tampil
@@ -296,7 +294,7 @@ export default function AdminGaleriPage() {
                   />
                 </div>
 
-                <label className="flex items-center gap-2 text-xs font-semibold text-[#374151] pt-5 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-[#374151] sm:pt-5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isActive}

@@ -96,13 +96,13 @@ export default function EventForm({ initialData = null }) {
   }
 
   const inputClass =
-    'w-full border border-border rounded-[3px] px-3 py-2 text-sm font-baloo bg-white focus:outline-none focus:border-purpleDark';
-  const labelClass = 'block text-xs font-semibold text-textGray mb-1.5 font-baloo';
+    'w-full border border-border rounded-[3px] px-3 py-2 text-sm font-body bg-white focus:outline-none focus:border-purpleDark';
+  const labelClass = 'block text-xs font-semibold text-textGray mb-1.5 font-body';
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-border rounded-[3px] p-6 max-w-3xl space-y-5">
+    <form onSubmit={handleSubmit} className="bg-white border border-border rounded-[3px] p-4 sm:p-6 max-w-3xl space-y-5">
       {error && (
-        <div className="p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
 
       <div>
@@ -240,7 +240,7 @@ export default function EventForm({ initialData = null }) {
             type="file"
             accept="image/*"
             onChange={handleFileChange}
-            className="block w-full text-xs text-textGray font-baloo file:mr-3 file:py-2 file:px-3 file:rounded-[3px] file:border-0 file:text-xs file:font-semibold file:bg-sidebarActive file:text-purpleDark cursor-pointer"
+            className="block w-full text-xs text-textGray font-body file:mr-3 file:py-2 file:px-3 file:rounded-[3px] file:border-0 file:text-xs file:font-semibold file:bg-sidebarActive file:text-purpleDark cursor-pointer"
           />
           {fieldErrors.poster && <p className="text-xs text-red mt-1">{fieldErrors.poster[0]}</p>}
           {previewUrl && (
@@ -257,13 +257,13 @@ export default function EventForm({ initialData = null }) {
         <button
           type="submit"
           disabled={loading}
-          className="px-5 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-baloo font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer"
+          className="px-5 py-2 rounded-[3px] bg-purpleDark text-white text-sm font-body font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer"
         >
           {loading ? 'Menyimpan...' : isEdit ? 'Simpan Perubahan' : 'Simpan Event'}
         </button>
         <Link
           href="/admin/event"
-          className="px-4 py-2 rounded-[3px] border border-border text-textGray text-sm font-baloo font-semibold hover:bg-[#fafafa]"
+          className="px-4 py-2 rounded-[3px] border border-border text-textGray text-sm font-body font-semibold hover:bg-[#fafafa]"
         >
           Batal
         </Link>

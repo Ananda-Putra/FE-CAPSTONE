@@ -25,33 +25,33 @@ function getStatusBadge(status) {
     case 'menunggu_bayar':
       return {
         label: 'Menunggu Bayar',
-        cls: 'border-[#fde68a] bg-[#fffbeb] text-[#d97706]',
+        cls: 'border-jingga/40 bg-jingga/10 text-plum',
       };
     case 'dibayar':
     case 'diproses':
     case 'lunas':
       return {
         label: 'Dibayar / Diproses',
-        cls: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        cls: 'border-sukses bg-sukses/10 text-sukses',
       };
     case 'dikirim':
       return {
         label: 'Sedang Dikirim',
-        cls: 'border-blue-200 bg-blue-50 text-blue-700',
+        cls: 'border-violet bg-violet/10 text-violet',
       };
     case 'selesai':
       return {
         label: 'Selesai',
-        cls: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        cls: 'border-sukses bg-sukses/10 text-sukses',
       };
     case 'batal':
     case 'kadaluarsa':
       return {
         label: status === 'batal' ? 'Dibatalkan' : 'Kadaluarsa',
-        cls: 'border-red-200 bg-red-50 text-red-700',
+        cls: 'border-error bg-error/10 text-error',
       };
     default:
-      return { label: status || '-', cls: 'border-gray-200 bg-gray-50 text-gray-700' };
+      return { label: status || '-', cls: 'border-garis bg-gading text-plum' };
   }
 }
 
@@ -211,35 +211,35 @@ function DetailPesananContent() {
   const isShippedOrMore = order && ['dikirim', 'selesai'].includes(order.status);
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       {error && (
-        <div className="mb-6 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+        <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
         </div>
       )}
       {info && (
-        <div className="mb-6 px-4 py-3 rounded-md bg-[#f0fdf4] border border-[#10b981] text-[#065f46] text-xs font-semibold">
+        <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-sukses/10 border border-sukses text-sukses text-xs font-semibold">
           {info}
         </div>
       )}
 
       {loading ? (
-        <p className="text-sm text-[#6b7280]">Memuat status pesanan...</p>
+        <p className="text-sm text-muted">Memuat status pesanan...</p>
       ) : !order ? null : (
         <>
           <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
             <div>
-              <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[1px] uppercase block mb-1">
+              <span className="text-magenta text-[0.85rem] font-semibold tracking-[1px] uppercase block mb-1">
                 PESANAN BUKU
               </span>
-              <h1 className="text-[2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px]">
+              <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px]">
                 {order.kode}
               </h1>
             </div>
 
             {badge && (
               <span
-                className={`border px-3 py-1 text-[0.72rem] font-bold rounded-sm ${badge.cls}`}
+                className={`border px-3 py-1 text-[0.72rem] font-semibold rounded-full ${badge.cls}`}
               >
                 {badge.label}
               </span>
@@ -249,15 +249,15 @@ function DetailPesananContent() {
           <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
             {/* Timeline & Alamat */}
             <div className="space-y-5">
-              <div className="border border-[#e5e7eb] rounded-lg p-8 bg-white">
+              <div className="border border-garis rounded-none p-8 bg-white">
                 <div className="space-y-7">
                   <div className="flex gap-4 relative">
-                    <div className="w-4 h-4 rounded-full bg-[#059669] shrink-0 mt-0.5" />
+                    <div className="w-4 h-4 rounded-full bg-sukses shrink-0 mt-0.5" />
                     <div>
-                      <strong className="block text-[0.85rem] text-[#111827]">
+                      <strong className="block text-[0.85rem] text-plum">
                         Pesanan dibuat
                       </strong>
-                      <span className="text-[0.75rem] text-[#9ca3af]">
+                      <span className="text-[0.75rem] text-muted">
                         {formatWaktu(order.created_at)}
                       </span>
                     </div>
@@ -266,19 +266,19 @@ function DetailPesananContent() {
                   <div className="flex gap-4 relative">
                     <div
                       className={`w-4 h-4 rounded-full shrink-0 mt-0.5 ${
-                        isPaidOrMore ? 'bg-[#059669]' : 'bg-[#9ca3af]'
+                        isPaidOrMore ? 'bg-sukses' : 'bg-muted/40'
                       }`}
                     />
                     <div>
                       <strong
                         className={`block text-[0.85rem] ${
-                          isPaidOrMore ? 'text-[#111827]' : 'text-[#6b7280]'
+                          isPaidOrMore ? 'text-plum' : 'text-muted'
                         }`}
                       >
                         Pembayaran diterima
                       </strong>
                       {order.paid_at && (
-                        <span className="text-[0.75rem] text-[#9ca3af]">
+                        <span className="text-[0.75rem] text-muted">
                           {formatWaktu(order.paid_at)}
                         </span>
                       )}
@@ -288,19 +288,19 @@ function DetailPesananContent() {
                   <div className="flex gap-4 relative">
                     <div
                       className={`w-4 h-4 rounded-full shrink-0 mt-0.5 ${
-                        isShippedOrMore ? 'bg-[#059669]' : 'bg-[#9ca3af]'
+                        isShippedOrMore ? 'bg-sukses' : 'bg-muted/40'
                       }`}
                     />
                     <div>
                       <strong
                         className={`block text-[0.85rem] ${
-                          isShippedOrMore ? 'text-[#111827]' : 'text-[#6b7280]'
+                          isShippedOrMore ? 'text-plum' : 'text-muted'
                         }`}
                       >
                         Pesanan dikirim
                       </strong>
                       {order.resi && (
-                        <span className="text-[0.75rem] text-[#374151] font-semibold">
+                        <span className="text-[0.75rem] text-muted font-semibold">
                           No. Resi: {order.resi}
                         </span>
                       )}
@@ -308,17 +308,17 @@ function DetailPesananContent() {
                   </div>
                 </div>
 
-                <div className="mt-10 pt-4 border-t border-[#f3f4f6] space-y-2">
+                <div className="mt-10 pt-4 border-t border-garis space-y-2">
                   <div>
-                    <span className="text-[0.72rem] text-[#9ca3af] block">Alamat Pengiriman</span>
-                    <span className="text-[0.8rem] text-[#374151] font-semibold">
+                    <span className="text-[0.72rem] text-muted block">Alamat Pengiriman</span>
+                    <span className="text-[0.8rem] text-muted font-semibold">
                       {order.penerima} ({order.no_hp}) — {order.alamat_lengkap}
                     </span>
                   </div>
                   {order.status === 'menunggu_bayar' && order.expired_at && (
                     <div>
-                      <span className="text-[0.72rem] text-[#9ca3af] block">Batas Pembayaran</span>
-                      <span className="text-[0.78rem] text-[#374151] font-semibold">
+                      <span className="text-[0.72rem] text-muted block">Batas Pembayaran</span>
+                      <span className="text-[0.78rem] text-muted font-semibold">
                         {formatWaktu(order.expired_at)}
                       </span>
                     </div>
@@ -332,7 +332,7 @@ function DetailPesananContent() {
                     type="button"
                     disabled={actionLoading}
                     onClick={handleCancelOrder}
-                    className="border border-[#d1d5db] bg-white text-[#374151] px-6 py-3 rounded-md text-xs font-extrabold uppercase hover:bg-gray-50 cursor-pointer"
+                    className="inline-flex items-center justify-center border border-garis bg-white text-muted px-6 py-3 rounded-none text-xs font-semibold uppercase hover:bg-gading cursor-pointer min-h-12"
                   >
                     BATALKAN
                   </button>
@@ -343,7 +343,7 @@ function DetailPesananContent() {
                     type="button"
                     disabled={actionLoading}
                     onClick={handleCompleteOrder}
-                    className="bg-[#059669] text-white px-6 py-3 rounded-md text-xs font-extrabold uppercase hover:opacity-90 cursor-pointer"
+                    className="inline-flex items-center justify-center bg-sukses text-white px-6 py-3 rounded-none text-xs font-semibold uppercase hover:opacity-90 cursor-pointer min-h-12"
                   >
                     PESANAN DITERIMA
                   </button>
@@ -351,7 +351,7 @@ function DetailPesananContent() {
 
                 <Link
                   href="/public/buku"
-                  className="border border-[#d1d5db] bg-white text-[#374151] px-6 py-3 rounded-md text-xs font-extrabold uppercase hover:bg-gray-50"
+                  className="inline-flex items-center justify-center border border-garis bg-white text-muted px-6 py-3 rounded-none text-xs font-semibold uppercase hover:bg-gading min-h-12"
                 >
                   KEMBALI KE KATALOG
                 </Link>
@@ -360,22 +360,22 @@ function DetailPesananContent() {
 
             {/* Ringkasan & Tombol Bayar Midtrans */}
             <div>
-              <div className="border border-[#e5e7eb] rounded-lg p-6 bg-white">
-                <h2 className="text-2xl font-extrabold text-[#2b0c3d] mb-5">Ringkasan</h2>
+              <div className="border border-garis rounded-none p-7 bg-white">
+                <h2 className="text-2xl font-semibold text-plum mb-5">Ringkasan</h2>
                 {(order.items || []).map((it) => (
                   <div
                     key={it.id}
-                    className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.82rem] text-[#6b7280] gap-3"
+                    className="flex justify-between py-2.5 border-b border-garis text-[0.82rem] text-muted gap-3"
                   >
                     <span>
                       {it.book?.judul || 'Buku'} X {it.qty}
                     </span>
-                    <strong className="text-[#111827] shrink-0">
+                    <strong className="text-plum shrink-0">
                       {formatRupiah(it.subtotal ?? it.harga_satuan * it.qty)}
                     </strong>
                   </div>
                 ))}
-                <div className="flex justify-between pt-4 text-[0.95rem] font-extrabold text-[#db2777]">
+                <div className="flex justify-between pt-4 text-[0.95rem] font-semibold text-magenta">
                   <span>Total</span>
                   <strong>{formatRupiah(order.total_harga)}</strong>
                 </div>
@@ -386,7 +386,7 @@ function DetailPesananContent() {
                       type="button"
                       disabled={paying}
                       onClick={handlePayNow}
-                      className="w-full bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                      className="inline-flex items-center justify-center w-full bg-jingga hover:bg-jingga disabled:opacity-50 text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                     >
                       {paying ? 'MEMBUKA PEMBAYARAN...' : 'BAYAR SEKARANG (MIDTRANS)'}
                     </button>
@@ -394,7 +394,7 @@ function DetailPesananContent() {
                       type="button"
                       disabled={syncing}
                       onClick={() => syncPaymentStatus(false)}
-                      className="w-full border border-[#d1d5db] hover:bg-gray-50 disabled:opacity-50 text-[#374151] py-2.5 rounded-md text-[0.75rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                      className="inline-flex items-center justify-center w-full border border-garis hover:bg-gading disabled:opacity-50 text-muted py-2.5 rounded-none text-[0.75rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                     >
                       {syncing ? 'MEMERIKSA STATUS...' : 'CEK STATUS PEMBAYARAN'}
                     </button>
@@ -413,8 +413,8 @@ export default function DetailPesananPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
-          <p className="text-sm text-[#6b7280]">Memuat status pesanan...</p>
+        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+          <p className="text-sm text-muted">Memuat status pesanan...</p>
         </div>
       }
     >

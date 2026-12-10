@@ -145,10 +145,10 @@ export default function PesananPage() {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-bold text-pink mb-1">Manajemen</p>
-          <h1 className="font-lora text-2xl font-semibold">Pesanan Buku</h1>
+          <h1 className="font-serif-custom text-2xl font-semibold">Pesanan Buku</h1>
         </div>
 
-        <span className="text-xs text-textGray font-baloo">Total: {meta.total} pesanan</span>
+        <span className="text-xs text-textGray font-body">Total: {meta.total} pesanan</span>
       </div>
 
       {/* Filter Status & Pencarian */}
@@ -165,7 +165,7 @@ export default function PesananPage() {
                   setPage(1);
                   setSuccess('');
                 }}
-                className={`px-3.5 py-1.5 rounded-[3px] text-xs font-baloo font-semibold border cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-[3px] text-xs font-body font-semibold border cursor-pointer ${
                   active
                     ? 'bg-purpleDark text-white border-purpleDark'
                     : 'bg-white text-textGray border-border hover:bg-[#fafafa]'
@@ -183,11 +183,11 @@ export default function PesananPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Cari kode pesanan atau penerima..."
-            className="w-full md:w-64 border border-border rounded-[3px] px-3 py-1.5 text-xs font-baloo bg-white focus:outline-none focus:border-purpleDark"
+            className="w-full md:w-64 border border-border rounded-[3px] px-3 py-1.5 text-xs font-body bg-white focus:outline-none focus:border-purpleDark"
           />
           <button
             type="submit"
-            className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-baloo font-semibold hover:opacity-90 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-[3px] bg-purpleDark text-white text-xs font-body font-semibold hover:opacity-90 cursor-pointer"
           >
             Cari
           </button>
@@ -195,7 +195,7 @@ export default function PesananPage() {
             <button
               type="button"
               onClick={handleResetSearch}
-              className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-baloo text-textGray hover:bg-[#fafafa] cursor-pointer"
+              className="px-2.5 py-1.5 rounded-[3px] border border-border bg-white text-xs font-body text-textGray hover:bg-[#fafafa] cursor-pointer"
             >
               Reset
             </button>
@@ -204,10 +204,10 @@ export default function PesananPage() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-baloo">{error}</div>
+        <div className="mb-4 p-3 rounded-[3px] bg-red/10 border border-red text-red text-xs font-body">{error}</div>
       )}
       {success && (
-        <div className="mb-4 p-3 rounded-[3px] bg-[#e6f6ee] border border-teal/30 text-teal text-xs font-baloo">
+        <div className="mb-4 p-3 rounded-[3px] bg-[#e6f6ee] border border-teal/30 text-teal text-xs font-body">
           {success}
         </div>
       )}
@@ -215,11 +215,11 @@ export default function PesananPage() {
       {/* Tabel Pesanan */}
       <div className="bg-white border border-border rounded-[3px] overflow-x-auto">
         {loading ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Memuat daftar pesanan...</p>
+          <p className="p-6 text-sm text-textGray font-body">Memuat daftar pesanan...</p>
         ) : orders.length === 0 ? (
-          <p className="p-6 text-sm text-textGray font-baloo">Belum ada pesanan pada filter yang dipilih.</p>
+          <p className="p-6 text-sm text-textGray font-body">Belum ada pesanan pada filter yang dipilih.</p>
         ) : (
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[900px] text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode Order</th>
@@ -230,7 +230,7 @@ export default function PesananPage() {
                 <th className="py-3 px-4 font-semibold text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eee] text-sm font-baloo">
+            <tbody className="divide-y divide-[#eee] text-sm font-body">
               {orders.map((order) => {
                 const statusInfo = STATUS_STYLE[order.status] || {
                   label: order.status,
@@ -320,7 +320,7 @@ export default function PesananPage() {
 
       {/* Pagination */}
       {meta.last_page > 1 && (
-        <div className="flex items-center justify-between mt-4 text-xs font-baloo text-textGray">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-xs font-body text-textGray">
           <span>
             Halaman {meta.current_page} dari {meta.last_page} (Total {meta.total} pesanan)
           </span>

@@ -92,14 +92,14 @@ export default function KoleksiBukuPage() {
   }
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       {/* Header & Pencarian */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-9">
         <div>
-          <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[1px] block mb-1.5">
+          <span className="font-serif-custom italic text-magenta text-[18px] leading-none block mb-2">
             Buku
           </span>
-          <h1 className="text-[2.2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px]">
+          <h1 className="font-serif-custom text-[32px] sm:text-[44px] font-semibold text-plum tracking-[-0.01em] leading-[1.08]">
             Koleksi Buku
           </h1>
         </div>
@@ -110,11 +110,11 @@ export default function KoleksiBukuPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Cari judul atau penulis..."
-            className="w-full sm:w-64 border border-[#d1d5db] rounded-md px-3.5 py-2 text-xs focus:outline-none focus:border-[#24143a]"
+            className="min-h-12 w-full sm:w-64 border border-garis rounded-none px-3.5 py-2 text-xs focus:outline-none focus:border-jingga"
           />
           <button
             type="submit"
-            className="bg-[#24143a] text-white px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider hover:bg-[#331b57] cursor-pointer"
+            className="inline-flex items-center justify-center bg-plum text-white px-4 py-2 rounded-none text-xs font-semibold uppercase tracking-wider hover:bg-magenta cursor-pointer min-h-12"
           >
             Cari
           </button>
@@ -126,7 +126,7 @@ export default function KoleksiBukuPage() {
                 setSearchQuery('');
                 setPage(1);
               }}
-              className="border border-[#d1d5db] text-[#374151] px-3 py-2 rounded-md text-xs font-bold hover:bg-gray-50 cursor-pointer"
+              className="inline-flex items-center justify-center border border-garis text-muted px-3 py-2 rounded-none text-xs font-semibold hover:bg-gading cursor-pointer min-h-12"
             >
               Reset
             </button>
@@ -137,15 +137,15 @@ export default function KoleksiBukuPage() {
       {/* Notifikasi */}
       {feedback.text && (
         <div
-          className={`mb-6 px-4 py-3 rounded-md text-xs font-semibold flex items-center justify-between border ${
+          className={`min-h-12 mb-6 px-4 py-3 rounded-none text-xs font-semibold flex items-center justify-between border ${
             feedback.type === 'success'
-              ? 'bg-[#f0fdf4] border-[#10b981] text-[#065f46]'
-              : 'bg-red-50 border-red-300 text-red-700'
+              ? 'bg-sukses/10 border-sukses text-sukses'
+              : 'bg-error/10 border-error text-error'
           }`}
         >
           <span>{feedback.text}</span>
           {feedback.type === 'success' && (
-            <Link href="/public/keranjang" className="underline font-bold ml-4">
+            <Link href="/public/keranjang" className="underline font-semibold ml-4">
               Lihat Keranjang &rarr;
             </Link>
           )}
@@ -154,19 +154,19 @@ export default function KoleksiBukuPage() {
 
       {/* Grid Buku */}
       {loading ? (
-        <p className="text-sm text-[#6b7280]">Memuat koleksi buku...</p>
+        <p className="text-sm text-muted">Memuat koleksi buku...</p>
       ) : books.length === 0 ? (
-        <div className="border border-[#e5e7eb] rounded-lg p-12 text-center text-sm text-[#6b7280]">
+        <div className="border border-garis rounded-none p-12 text-center text-sm text-muted">
           Buku tidak ditemukan.
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
           {books.map((book) => {
             const outOfStock = Number(book.stok) <= 0;
             return (
               <div
                 key={book.id}
-                className="bg-white rounded-lg border border-[#e5e7eb] p-4 flex flex-col shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:shadow-md transition-shadow"
+                className="bg-white rounded-none border border-garis p-7 flex flex-col shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:shadow-md transition-shadow"
               >
                 <Link
                   href={`/public/buku/${book.slug}`}
@@ -179,30 +179,30 @@ export default function KoleksiBukuPage() {
                       className="max-h-full max-w-full object-contain shadow-[0_4px_8px_rgba(0,0,0,0.1)]"
                     />
                   ) : (
-                    <div className="w-35 h-47.5 bg-[#f3e8ff] text-[#2b0c3d] rounded flex items-center justify-center text-center p-3 text-xs font-bold">
+                    <div className="w-35 h-47.5 bg-violet/10 text-plum rounded-none flex items-center justify-center text-center p-3 font-serif-custom text-[14px] font-semibold">
                       {book.judul}
                     </div>
                   )}
                 </Link>
 
-                <span className="self-start px-2.5 py-1 text-[0.65rem] font-extrabold text-white bg-[#3b0764] rounded-sm uppercase mb-2">
+                <span className="self-start px-2.5 py-1 text-[0.65rem] font-semibold text-white bg-plum rounded-full uppercase mb-2">
                   {book.kategori || book.mapel || 'BUKU OLIMPIADE'}
                 </span>
 
                 <Link href={`/public/buku/${book.slug}`}>
-                  <h3 className="text-[0.82rem] font-bold text-[#111827] mb-1.5 leading-[1.35] line-clamp-2 hover:text-[#db2777]">
+                  <h3 className="font-serif-custom text-[17px] font-semibold text-plum mb-1.5 leading-[1.3] line-clamp-2 hover:text-magenta">
                     {book.judul}
                   </h3>
                 </Link>
 
-                <div className="text-[0.88rem] font-extrabold text-[#db2777] mb-3.5">
+                <div className="text-[0.88rem] font-semibold text-magenta mb-3.5">
                   {formatRupiah(book.harga)}
                 </div>
 
                 <div className="flex gap-2 mt-auto">
                   <Link
                     href={`/public/buku/${book.slug}`}
-                    className="grow border border-[#d1d5db] hover:bg-gray-50 py-2 rounded-sm text-[0.72rem] font-bold uppercase text-center text-[#111827] transition-colors"
+                    className="inline-flex items-center justify-center grow border border-garis hover:bg-gading py-2 rounded-none text-[0.72rem] font-semibold uppercase text-center text-plum transition-colors min-h-12"
                   >
                     BELI BUKU
                   </Link>
@@ -211,7 +211,7 @@ export default function KoleksiBukuPage() {
                     disabled={outOfStock || addingId === book.id}
                     onClick={() => handleQuickAddCart(book)}
                     title={outOfStock ? 'Stok habis' : 'Tambah ke keranjang'}
-                    className="bg-[#24143a] hover:bg-[#331b57] disabled:opacity-40 text-white w-8.5 h-8.5 rounded-sm flex items-center justify-center shrink-0 cursor-pointer"
+                    className="bg-plum hover:bg-magenta disabled:opacity-40 text-white w-12.5 h-12.5 rounded-none flex items-center justify-center shrink-0 cursor-pointer"
                   >
                     {addingId === book.id ? (
                       <span className="text-[10px]">...</span>
@@ -241,7 +241,7 @@ export default function KoleksiBukuPage() {
 
       {/* Pagination */}
       {meta.last_page > 1 && (
-        <div className="flex items-center justify-between mt-8 text-xs text-[#6b7280]">
+        <div className="flex items-center justify-between mt-8 text-xs text-muted">
           <span>
             Halaman {meta.current_page} dari {meta.last_page}
           </span>
@@ -250,7 +250,7 @@ export default function KoleksiBukuPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="px-3.5 py-2 border border-[#d1d5db] rounded-sm font-bold disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-12 px-3.5 py-2 border border-garis rounded-none font-semibold disabled:opacity-40 cursor-pointer"
             >
               Sebelumnya
             </button>
@@ -258,7 +258,7 @@ export default function KoleksiBukuPage() {
               type="button"
               disabled={page >= meta.last_page}
               onClick={() => setPage((p) => p + 1)}
-              className="px-3.5 py-2 border border-[#d1d5db] rounded-sm font-bold disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center justify-center px-3.5 py-2 border border-garis rounded-none font-semibold disabled:opacity-40 cursor-pointer min-h-12"
             >
               Berikutnya
             </button>

@@ -409,34 +409,34 @@ function KeranjangCheckoutContent() {
   const selectedAddress = addresses.find((a) => a.id === selectedAddressId);
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       {/* Stepper Bar (Untuk Alamat & Tinjau Pesanan) */}
       {(step === 'address' || step === 'review') && (
         <div className="mb-8">
           <button
             type="button"
             onClick={handleBackFromStepper}
-            className="w-8 h-8 rounded-full bg-[#e5e7eb] hover:bg-gray-300 flex items-center justify-center mb-6 text-[#374151] cursor-pointer"
+            className="w-12 h-12 rounded-full bg-garis hover:bg-garis flex items-center justify-center mb-6 text-muted cursor-pointer"
           >
             &#x2190;
           </button>
 
           <div className="max-w-175 mx-auto mb-10 flex justify-around relative">
-            <div className="absolute top-1/2 left-0 right-0 h-0.75 bg-[#e5e7eb] -translate-y-1/2 z-1" />
+            <div className="absolute top-1/2 left-0 right-0 h-0.75 bg-garis -translate-y-1/2 z-1" />
             <div
-              className="absolute top-1/2 left-0 h-0.75 bg-[#10b981] -translate-y-1/2 z-1 transition-all duration-300"
+              className="absolute top-1/2 left-0 h-0.75 bg-sukses -translate-y-1/2 z-1 transition-all duration-300"
               style={{ width: step === 'review' ? '100%' : '0%' }}
             />
             <span
-              className={`relative z-2 bg-white px-2 text-xs font-bold ${
-                step === 'address' ? 'text-[#db2777]' : 'text-[#10b981]'
+              className={`relative z-2 bg-white px-2 text-xs font-semibold ${
+                step === 'address' ? 'text-magenta' : 'text-sukses'
               }`}
             >
               1. Alamat
             </span>
             <span
-              className={`relative z-2 bg-white px-2 text-xs font-bold ${
-                step === 'review' ? 'text-[#db2777]' : 'text-[#9ca3af]'
+              className={`relative z-2 bg-white px-2 text-xs font-semibold ${
+                step === 'review' ? 'text-magenta' : 'text-muted'
               }`}
             >
               02. Tinjau Pesanan
@@ -446,7 +446,7 @@ function KeranjangCheckoutContent() {
       )}
 
       {error && (
-        <div className="mb-6 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+        <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
         </div>
       )}
@@ -455,22 +455,22 @@ function KeranjangCheckoutContent() {
       {step === 'cart' && !isDirectMode && (
         <>
           <div className="mb-9">
-            <span className="text-[#db2777] text-[0.85rem] font-bold tracking-[1px] block mb-1.5">
+            <span className="text-magenta text-[0.85rem] font-semibold tracking-[1px] block mb-1.5">
               Keranjang
             </span>
-            <h1 className="text-[2.2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px]">
+            <h1 className="text-[2.2rem] font-semibold text-plum tracking-[-0.5px]">
               Keranjang Buku
             </h1>
           </div>
 
           {loading ? (
-            <p className="text-sm text-[#6b7280]">Memuat keranjang...</p>
+            <p className="text-sm text-muted">Memuat keranjang...</p>
           ) : items.length === 0 ? (
-            <div className="border border-[#e5e7eb] rounded-lg p-12 text-center">
-              <p className="text-sm text-[#6b7280] mb-4">Keranjang buku kamu masih kosong.</p>
+            <div className="border border-garis rounded-none p-12 text-center">
+              <p className="text-sm text-muted mb-4">Keranjang buku kamu masih kosong.</p>
               <Link
                 href="/public/buku"
-                className="inline-block bg-[#24143a] text-white px-6 py-3 rounded-md text-xs font-bold uppercase tracking-wider"
+                className="inline-flex items-center justify-center bg-plum text-white px-6 py-3 rounded-none text-xs font-semibold uppercase tracking-wider min-h-12"
               >
                 Lihat Koleksi Buku
               </Link>
@@ -479,13 +479,13 @@ function KeranjangCheckoutContent() {
             <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
               <div>
                 {/* Bar Pilih Semua */}
-                <div className="border border-[#e5e7eb] rounded-lg px-5 py-3.5 mb-4 flex items-center justify-between bg-white">
-                  <label className="flex items-center gap-3 text-xs font-bold text-[#111827] cursor-pointer select-none">
+                <div className="border border-garis rounded-none px-5 py-3.5 mb-4 flex items-center justify-between bg-white">
+                  <label className="flex items-center gap-3 text-xs font-semibold text-plum cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={isAllSelected}
                       onChange={toggleSelectAll}
-                      className="w-4 h-4 accent-[#db2777] cursor-pointer"
+                      className="w-4 h-4 accent-magenta cursor-pointer"
                     />
                     <span>
                       Pilih Semua ({selectedCartItems.length}/{selectableItems.length})
@@ -500,10 +500,10 @@ function KeranjangCheckoutContent() {
                     return (
                       <div
                         key={item.id}
-                        className={`rounded-lg px-5 py-4 flex items-center gap-4 bg-white transition-colors ${
+                        className={`rounded-none px-5 py-4 flex items-center gap-4 bg-white transition-colors ${
                           isChecked
-                            ? 'border-2 border-[#db2777]'
-                            : 'border border-[#e5e7eb]'
+                            ? 'border-2 border-magenta'
+                            : 'border border-garis'
                         }`}
                       >
                         <input
@@ -511,7 +511,7 @@ function KeranjangCheckoutContent() {
                           disabled={outOfStock}
                           checked={isChecked}
                           onChange={() => toggleSelectItem(item)}
-                          className="w-4 h-4 accent-[#db2777] shrink-0 cursor-pointer disabled:opacity-40"
+                          className="w-4 h-4 accent-magenta shrink-0 cursor-pointer disabled:opacity-40"
                         />
 
                         {item.cover_url ? (
@@ -521,29 +521,29 @@ function KeranjangCheckoutContent() {
                             className="w-12.5 h-16.25 object-contain shrink-0"
                           />
                         ) : (
-                          <div className="w-12.5 h-16.25 bg-[#f3e8ff] rounded flex items-center justify-center text-[10px] font-bold text-[#2b0c3d] text-center p-1 shrink-0">
+                          <div className="w-12.5 h-16.25 bg-violet/10 rounded-none flex items-center justify-center text-[10px] font-semibold text-plum text-center p-1 shrink-0">
                             BUKU
                           </div>
                         )}
 
                         <div className="grow min-w-0">
-                          <strong className="text-[0.85rem] block text-[#111827] truncate">
+                          <strong className="text-[0.85rem] block text-plum truncate">
                             {item.judul}
                           </strong>
-                          <span className="text-[0.72rem] text-[#9ca3af] block mb-1">
+                          <span className="text-[0.72rem] text-muted block mb-1">
                             Stok tersedia: {item.stok}
                           </span>
-                          <strong className="text-[0.82rem] text-[#db2777]">
+                          <strong className="text-[0.82rem] text-magenta">
                             Rp. {Number(item.harga).toLocaleString('id-ID')}
                           </strong>
                         </div>
 
-                        <div className="flex items-center border border-[#d1d5db] rounded-sm scale-90">
+                        <div className="flex items-center border border-garis rounded-none scale-90">
                           <button
                             type="button"
                             disabled={busyItemId === item.id}
                             onClick={() => handleUpdateQty(item, item.qty - 1)}
-                            className="w-8 h-8 text-base cursor-pointer disabled:opacity-40"
+                            className="w-12 h-12 text-base cursor-pointer disabled:opacity-40"
                           >
                             -
                           </button>
@@ -551,13 +551,13 @@ function KeranjangCheckoutContent() {
                             type="text"
                             value={item.qty}
                             readOnly
-                            className="w-9 text-center font-bold text-sm focus:outline-none"
+                            className="w-9 text-center font-semibold text-sm focus:outline-none"
                           />
                           <button
                             type="button"
                             disabled={busyItemId === item.id || item.qty >= item.stok}
                             onClick={() => handleUpdateQty(item, item.qty + 1)}
-                            className="w-8 h-8 text-base cursor-pointer disabled:opacity-40"
+                            className="w-12 h-12 text-base cursor-pointer disabled:opacity-40"
                           >
                             +
                           </button>
@@ -567,7 +567,7 @@ function KeranjangCheckoutContent() {
                           type="button"
                           disabled={busyItemId === item.id}
                           onClick={() => handleRemoveItem(item.id)}
-                          className="border border-[#e5e7eb] hover:bg-gray-50 w-8 h-8 rounded-sm flex items-center justify-center text-[#6b7280] shrink-0 cursor-pointer"
+                          className="border border-garis hover:bg-gading w-12 h-12 rounded-none flex items-center justify-center text-muted shrink-0 cursor-pointer"
                         >
                           ✕
                         </button>
@@ -579,17 +579,17 @@ function KeranjangCheckoutContent() {
                 <button
                   type="button"
                   onClick={handleEmptyCart}
-                  className="mt-4 border border-[#d1d5db] bg-white text-[#374151] px-6 py-3.5 rounded-md text-[0.78rem] font-extrabold tracking-[0.5px] uppercase hover:bg-gray-50 cursor-pointer"
+                  className="inline-flex items-center justify-center mt-4 border border-garis bg-white text-muted px-6 py-3.5 rounded-none text-[0.78rem] font-semibold tracking-[0.5px] uppercase hover:bg-gading cursor-pointer min-h-12"
                 >
                   KOSONGKAN KERANJANG
                 </button>
               </div>
 
               {/* Ringkasan */}
-              <div className="border border-[#e5e7eb] rounded-lg p-6 bg-white">
-                <h2 className="text-2xl font-extrabold text-[#2b0c3d] mb-5">Ringkasan</h2>
+              <div className="border border-garis rounded-none p-7 bg-white">
+                <h2 className="text-2xl font-semibold text-plum mb-5">Ringkasan</h2>
                 {selectedCartItems.length === 0 ? (
-                  <p className="text-xs text-[#9ca3af] py-3 border-b border-[#f3f4f6]">
+                  <p className="text-xs text-muted py-3 border-b border-garis">
                     Belum ada buku yang dipilih.
                   </p>
                 ) : (
@@ -597,19 +597,19 @@ function KeranjangCheckoutContent() {
                     {selectedCartItems.map((item) => (
                       <div
                         key={item.id}
-                        className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.82rem] text-[#6b7280] gap-3"
+                        className="flex justify-between py-2.5 border-b border-garis text-[0.82rem] text-muted gap-3"
                       >
                         <span>
                           {item.judul} X {item.qty}
                         </span>
-                        <strong className="text-[#111827] shrink-0">
+                        <strong className="text-plum shrink-0">
                           {formatRupiah(item.subtotal)}
                         </strong>
                       </div>
                     ))}
                   </div>
                 )}
-                <div className="flex justify-between pt-4 text-[0.95rem] font-extrabold text-[#db2777]">
+                <div className="flex justify-between pt-4 text-[0.95rem] font-semibold text-magenta">
                   <span>Total</span>
                   <strong>{formatRupiah(activeTotalHarga)}</strong>
                 </div>
@@ -617,7 +617,7 @@ function KeranjangCheckoutContent() {
                   type="button"
                   disabled={selectedCartItems.length === 0}
                   onClick={goToAddressStep}
-                  className="mt-6 w-full bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-40 text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                  className="inline-flex items-center justify-center mt-6 w-full bg-jingga hover:bg-jingga disabled:opacity-40 text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                 >
                   CHECKOUT ({selectedCartItems.length})
                 </button>
@@ -631,21 +631,21 @@ function KeranjangCheckoutContent() {
       {step === 'address' && (
         <>
           <div className="mb-6">
-            <h1 className="text-[2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px] mb-1">
+            <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px] mb-1">
               Alamat Pengiriman
             </h1>
-            <p className="text-[0.85rem] text-[#6b7280]">
+            <p className="text-[0.85rem] text-muted">
               Pastikan isi data penerima dengan benar
             </p>
           </div>
 
           {loading ? (
-            <p className="text-sm text-[#6b7280]">Memuat data checkout...</p>
+            <p className="text-sm text-muted">Memuat data checkout...</p>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
               <div>
                 {addresses.length === 0 ? (
-                  <div className="border border-[#e5e7eb] rounded-lg p-6 mb-5 text-xs text-[#6b7280]">
+                  <div className="border border-garis rounded-none p-6 mb-5 text-xs text-muted">
                     Belum ada alamat tersimpan. Tambahkan alamat pengiriman terlebih dahulu.
                   </div>
                 ) : (
@@ -656,31 +656,31 @@ function KeranjangCheckoutContent() {
                         <div
                           key={addr.id}
                           onClick={() => setSelectedAddressId(addr.id)}
-                          className={`rounded-lg p-5 flex items-center gap-4 cursor-pointer transition-colors ${
+                          className={`rounded-none p-5 flex items-center gap-4 cursor-pointer transition-colors ${
                             selected
-                              ? 'border-2 border-[#db2777] bg-white'
-                              : 'border border-[#e5e7eb] bg-white hover:border-gray-300'
+                              ? 'border-2 border-magenta bg-white'
+                              : 'border border-garis bg-white hover:border-garis'
                           }`}
                         >
                           <div
                             className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                              selected ? 'border-[#db2777]' : 'border-[#d1d5db]'
+                              selected ? 'border-magenta' : 'border-garis'
                             }`}
                           >
-                            {selected && <div className="w-2 h-2 rounded-full bg-[#db2777]" />}
+                            {selected && <div className="w-2 h-2 rounded-full bg-magenta" />}
                           </div>
                           <div>
                             <div className="flex items-center flex-wrap gap-2">
-                              <strong className="text-[0.9rem] text-[#111827]">
+                              <strong className="text-[0.9rem] text-plum">
                                 {addr.penerima}
                               </strong>
                               {addr.is_default && (
-                                <span className="bg-[#a7f3d0] text-[#065f46] text-[0.7rem] font-bold px-2 py-0.5 rounded-sm">
+                                <span className="bg-sukses/20 text-sukses text-[0.7rem] font-semibold px-2 py-0.5 rounded-full">
                                   Utama
                                 </span>
                               )}
                             </div>
-                            <p className="text-[0.82rem] text-[#6b7280] mt-1">
+                            <p className="text-[0.82rem] text-muted mt-1">
                               {addr.alamat_lengkap}, {addr.kecamatan}, {addr.kota}, {addr.provinsi}{' '}
                               {addr.kode_pos} · {addr.no_hp}
                             </p>
@@ -694,7 +694,7 @@ function KeranjangCheckoutContent() {
                 <button
                   type="button"
                   onClick={openAddressModal}
-                  className="border border-[#d1d5db] bg-white text-[#374151] px-6 py-3.5 rounded-md text-[0.8rem] font-extrabold tracking-[0.5px] uppercase hover:bg-gray-50 mb-5 cursor-pointer"
+                  className="inline-flex items-center justify-center border border-garis bg-white text-muted px-6 py-3.5 rounded-none text-[0.8rem] font-semibold tracking-[0.5px] uppercase hover:bg-gading mb-5 cursor-pointer min-h-12"
                 >
                   TAMBAH ALAMAT BARU
                 </button>
@@ -706,29 +706,29 @@ function KeranjangCheckoutContent() {
                     setStep('review');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-40 text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                  className="inline-flex items-center justify-center w-full bg-jingga hover:bg-jingga disabled:opacity-40 text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                 >
                   LANJUT PENGIRIMAN
                 </button>
               </div>
 
               {/* Ringkasan */}
-              <div className="border border-[#e5e7eb] rounded-lg p-6 bg-white">
-                <h2 className="text-2xl font-extrabold text-[#2b0c3d] mb-5">Ringkasan</h2>
+              <div className="border border-garis rounded-none p-7 bg-white">
+                <h2 className="text-2xl font-semibold text-plum mb-5">Ringkasan</h2>
                 {activeCheckoutItems.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.82rem] text-[#6b7280] gap-3"
+                    className="flex justify-between py-2.5 border-b border-garis text-[0.82rem] text-muted gap-3"
                   >
                     <span>
                       {item.judul} X {item.qty}
                     </span>
-                    <strong className="text-[#111827] shrink-0">
+                    <strong className="text-plum shrink-0">
                       {formatRupiah(item.subtotal)}
                     </strong>
                   </div>
                 ))}
-                <div className="flex justify-between pt-4 text-[0.95rem] font-extrabold text-[#db2777]">
+                <div className="flex justify-between pt-4 text-[0.95rem] font-semibold text-magenta">
                   <span>Total</span>
                   <strong>{formatRupiah(activeTotalHarga)}</strong>
                 </div>
@@ -742,21 +742,21 @@ function KeranjangCheckoutContent() {
       {step === 'review' && (
         <>
           <div className="mb-6">
-            <h1 className="text-[2rem] font-extrabold text-[#2b0c3d] tracking-[-0.5px]">
+            <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px]">
               Tinjau Pesanan
             </h1>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
             <div>
-              <div className="border border-[#e5e7eb] rounded-lg p-6 bg-white">
-                <span className="text-[0.72rem] font-extrabold text-[#db2777] uppercase tracking-[0.5px]">
+              <div className="border border-garis rounded-none p-7 bg-white">
+                <span className="text-[0.72rem] font-semibold text-magenta uppercase tracking-[0.5px]">
                   DIKIRIM KE
                 </span>
-                <h4 className="text-[0.95rem] font-bold text-[#111827] mt-1.5">
+                <h4 className="text-[0.95rem] font-semibold text-plum mt-1.5">
                   {selectedAddress?.penerima} · {selectedAddress?.no_hp}
                 </h4>
-                <p className="text-[0.82rem] text-[#6b7280] mt-1">
+                <p className="text-[0.82rem] text-muted mt-1">
                   {selectedAddress?.alamat_lengkap}, {selectedAddress?.kecamatan},{' '}
                   {selectedAddress?.kota}, {selectedAddress?.provinsi} {selectedAddress?.kode_pos}
                 </p>
@@ -766,26 +766,26 @@ function KeranjangCheckoutContent() {
                 type="button"
                 disabled={submittingCheckout}
                 onClick={handleCheckoutSubmit}
-                className="mt-6 w-full bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white py-3.5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                className="inline-flex items-center justify-center mt-6 w-full bg-jingga hover:bg-jingga disabled:opacity-50 text-white py-3.5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
               >
                 {submittingCheckout ? 'MEMPROSES PESANAN...' : 'BUAT PESANAN'}
               </button>
             </div>
 
-            <div className="border border-[#e5e7eb] rounded-lg p-6 bg-white">
-              <h2 className="text-2xl font-extrabold text-[#2b0c3d] mb-5">Ringkasan</h2>
+            <div className="border border-garis rounded-none p-7 bg-white">
+              <h2 className="text-2xl font-semibold text-plum mb-5">Ringkasan</h2>
               {activeCheckoutItems.map((item) => (
                 <div
                   key={item.id}
-                  className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.82rem] text-[#6b7280] gap-3"
+                  className="flex justify-between py-2.5 border-b border-garis text-[0.82rem] text-muted gap-3"
                 >
                   <span>
                     {item.judul} X {item.qty}
                   </span>
-                  <strong className="text-[#111827] shrink-0">{formatRupiah(item.subtotal)}</strong>
+                  <strong className="text-plum shrink-0">{formatRupiah(item.subtotal)}</strong>
                 </div>
               ))}
-              <div className="flex justify-between pt-4 text-[0.95rem] font-extrabold text-[#db2777]">
+              <div className="flex justify-between pt-4 text-[0.95rem] font-semibold text-magenta">
                 <span>Total</span>
                 <strong>{formatRupiah(activeTotalHarga)}</strong>
               </div>
@@ -801,15 +801,15 @@ function KeranjangCheckoutContent() {
           onClick={closeAddressModal}
         >
           <div
-            className="bg-white rounded-lg p-6 sm:p-8 w-full max-w-150 max-h-[90vh] overflow-y-auto shadow-xl"
+            className="bg-white rounded-none p-6 sm:p-8 w-full max-w-150 max-h-[90vh] overflow-y-auto shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-2xl font-extrabold text-[#2b0c3d] mb-4">Tambah Alamat</h2>
+            <h2 className="text-2xl font-semibold text-plum mb-4">Tambah Alamat</h2>
 
             {addrError && (
               <div
                 role="alert"
-                className="mb-4 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold"
+                className="min-h-12 mb-4 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold"
               >
                 {addrError}
               </div>
@@ -818,7 +818,7 @@ function KeranjangCheckoutContent() {
             <form onSubmit={handleCreateAddress} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">
+                  <label className="block text-xs font-semibold text-muted mb-1">
                     Nama Penerima *
                   </label>
                   <input
@@ -826,11 +826,11 @@ function KeranjangCheckoutContent() {
                     required
                     value={addrForm.penerima}
                     onChange={(e) => updateAddrField('penerima', sanitizeLetters(e.target.value))}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Telepon *</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Telepon *</label>
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -839,47 +839,47 @@ function KeranjangCheckoutContent() {
                     placeholder="10–15 digit angka"
                     value={addrForm.no_hp}
                     onChange={(e) => updateAddrField('no_hp', sanitizeDigits(e.target.value, 15))}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Provinsi *</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Provinsi *</label>
                   <input
                     type="text"
                     required
                     value={addrForm.provinsi}
                     onChange={(e) => updateAddrField('provinsi', sanitizeLetters(e.target.value))}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Kota *</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Kota *</label>
                   <input
                     type="text"
                     required
                     value={addrForm.kota}
                     onChange={(e) => updateAddrField('kota', sanitizeLetters(e.target.value))}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Kecamatan *</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Kecamatan *</label>
                   <input
                     type="text"
                     required
                     value={addrForm.kecamatan}
                     onChange={(e) => updateAddrField('kecamatan', sanitizeLetters(e.target.value))}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">Kode Pos *</label>
+                  <label className="block text-xs font-semibold text-muted mb-1">Kode Pos *</label>
                   <input
                     type="text"
                     inputMode="numeric"
@@ -888,13 +888,13 @@ function KeranjangCheckoutContent() {
                     placeholder="5 digit angka"
                     value={addrForm.kode_pos}
                     onChange={(e) => updateAddrField('kode_pos', sanitizeDigits(e.target.value, 5))}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-sm text-xs"
+                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#374151] mb-1">
+                <label className="block text-xs font-semibold text-muted mb-1">
                   Alamat Lengkap *
                 </label>
                 <textarea
@@ -902,11 +902,11 @@ function KeranjangCheckoutContent() {
                   required
                   value={addrForm.alamat_lengkap}
                   onChange={(e) => updateAddrField('alamat_lengkap', e.target.value)}
-                  className="w-full px-3 py-2 border border-[#d1d5db] rounded-sm text-xs"
+                  className="min-h-12 w-full px-3 py-2 border border-garis rounded-none text-xs"
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-[#4b5563] pt-1">
+              <label className="flex items-center gap-2 text-xs text-muted pt-1">
                 <input
                   type="checkbox"
                   checked={addrForm.is_default}
@@ -919,14 +919,14 @@ function KeranjangCheckoutContent() {
                 <button
                   type="button"
                   onClick={closeAddressModal}
-                  className="px-6 py-2.5 border border-[#d1d5db] rounded-sm text-xs font-bold uppercase text-[#374151] cursor-pointer"
+                  className="inline-flex items-center justify-center px-6 py-2.5 border border-garis rounded-none text-xs font-semibold uppercase text-muted cursor-pointer min-h-12"
                 >
                   BATAL
                 </button>
                 <button
                   type="submit"
                   disabled={savingAddress}
-                  className="px-6 py-2.5 bg-[#24143a] text-white rounded-sm text-xs font-bold uppercase cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center px-6 py-2.5 bg-plum text-white rounded-none text-xs font-semibold uppercase cursor-pointer disabled:opacity-50 min-h-12"
                 >
                   {savingAddress ? 'MENYIMPAN...' : 'SIMPAN'}
                 </button>
@@ -943,8 +943,8 @@ export default function KeranjangCheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
-          <p className="text-sm text-[#6b7280]">Memuat halaman...</p>
+        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+          <p className="text-sm text-muted">Memuat halaman...</p>
         </div>
       }
     >

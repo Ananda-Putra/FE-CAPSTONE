@@ -172,24 +172,24 @@ export default function DetailPendaftaranClient({ id }) {
   }
 
   return (
-    <div className="max-w-285 mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
       {error && (
-        <div className="max-w-175 mx-auto mb-6 px-4 py-3 rounded-md bg-red-50 border border-red-300 text-red-700 text-xs font-semibold">
+        <div className="min-h-12 max-w-175 mx-auto mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
         </div>
       )}
       {info && (
-        <div className="max-w-175 mx-auto mb-6 px-4 py-3 rounded-md bg-[#f0fdf4] border border-[#10b981] text-[#065f46] text-xs font-semibold">
+        <div className="min-h-12 max-w-175 mx-auto mb-6 px-4 py-3 rounded-none bg-sukses/10 border border-sukses text-sukses text-xs font-semibold">
           {info}
         </div>
       )}
 
       {loading ? (
-        <p className="text-sm text-[#6b7280] text-center">Memuat data pendaftaran...</p>
+        <p className="text-sm text-muted text-center">Memuat data pendaftaran...</p>
       ) : !reg ? null : reg.status === 'lunas' ? (
         <>
-          <div className="max-w-175 mx-auto mb-6 border border-[#10b981] bg-[#f0fdf4] rounded-lg p-4 flex items-center gap-3 text-[#065f46]">
-            <span className="text-lg font-bold">✔</span>
+          <div className="max-w-175 mx-auto mb-6 border border-sukses bg-sukses/10 rounded-none p-4 flex items-center gap-3 text-sukses">
+            <span className="text-lg font-semibold">✔</span>
             <div>
               <strong className="block text-[0.85rem]">Pembayaran Berhasil</strong>
               <span className="text-[0.78rem]">
@@ -198,11 +198,11 @@ export default function DetailPendaftaranClient({ id }) {
             </div>
           </div>
 
-          <div className="max-w-175 mx-auto border border-[#e5e7eb] rounded-lg p-6 sm:p-8 bg-white">
+          <div className="max-w-175 mx-auto border border-garis rounded-none p-7 bg-white">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-[1.1rem] font-extrabold text-[#3b0764]">INTAN MUTIA</h2>
-                <span className="text-[#db2777] text-[0.75rem] font-bold uppercase">
+                <h2 className="text-[1.1rem] font-semibold text-plum">INTAN MUTIA</h2>
+                <span className="text-magenta text-[0.75rem] font-semibold uppercase">
                   BUKTI PEMBAYARAN RESMI
                 </span>
               </div>
@@ -210,24 +210,24 @@ export default function DetailPendaftaranClient({ id }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="bg-[#24143a] hover:bg-[#331b57] text-white px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider cursor-pointer print:hidden"
+                className="inline-flex items-center justify-center bg-plum hover:bg-magenta text-white px-4 py-2 rounded-none text-xs font-semibold uppercase tracking-wider cursor-pointer print:hidden min-h-12"
               >
                 CETAK KARTU
               </button>
             </div>
 
-            <div className="bg-[#f3e8ff] rounded-lg p-6 my-5">
-              <span className="text-[0.65rem] font-extrabold text-[#db2777] tracking-[1px] uppercase">
+            <div className="bg-violet/10 rounded-none p-6 my-5">
+              <span className="text-[0.65rem] font-semibold text-magenta tracking-[1px] uppercase">
                 KARTU PESERTA · {reg.event?.judul || 'EVENT'}
               </span>
-              <h1 className="text-[1.6rem] font-extrabold text-[#3b0764] my-1.5">
+              <h1 className="text-[1.6rem] font-semibold text-plum my-1.5">
                 {reg.kode}
               </h1>
-              <strong className="block text-[0.9rem] text-[#111827]">{reg.nama_lengkap}</strong>
-              <span className="text-[0.78rem] text-[#6b7280] block mb-3">
+              <strong className="block text-[0.9rem] text-plum">{reg.nama_lengkap}</strong>
+              <span className="text-[0.78rem] text-muted block mb-3">
                 {reg.subject?.nama || '-'} · Jenjang {reg.jenjang}
               </span>
-              <p className="text-[0.75rem] text-[#4b5563] leading-relaxed">
+              <p className="text-[0.75rem] text-muted leading-relaxed">
                 {reg.event?.judul}
                 <br />
                 {formatTanggal(reg.event?.tanggal_event)}
@@ -235,41 +235,41 @@ export default function DetailPendaftaranClient({ id }) {
               </p>
             </div>
 
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Nama Lengkap Peserta</span>
-              <strong className="text-[#111827] font-bold">{reg.nama_lengkap}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Nama Lengkap Peserta</span>
+              <strong className="text-plum font-semibold">{reg.nama_lengkap}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Asal Sekolah</span>
-              <strong className="text-[#111827] font-bold">{reg.asal_sekolah}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Asal Sekolah</span>
+              <strong className="text-plum font-semibold">{reg.asal_sekolah}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Nama Orang Tua / Wali</span>
-              <strong className="text-[#111827] font-bold">{reg.nama_orang_tua}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Nama Orang Tua / Wali</span>
+              <strong className="text-plum font-semibold">{reg.nama_orang_tua}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Jenjang</span>
-              <strong className="text-[#111827] font-bold">{reg.jenjang}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Jenjang</span>
+              <strong className="text-plum font-semibold">{reg.jenjang}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Pelajaran</span>
-              <strong className="text-[#111827] font-bold">{reg.subject?.nama || '-'}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Pelajaran</span>
+              <strong className="text-plum font-semibold">{reg.subject?.nama || '-'}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">WhatsApp Orang Tua / Wali</span>
-              <strong className="text-[#111827] font-bold">{reg.no_whatsapp}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">WhatsApp Orang Tua / Wali</span>
+              <strong className="text-plum font-semibold">{reg.no_whatsapp}</strong>
             </div>
 
             <div className="flex justify-between py-3 mt-3 text-base">
-              <span className="text-[#6b7280]">Total dibayar</span>
-              <strong className="text-[#db2777] text-[1.2rem] font-extrabold">
+              <span className="text-muted">Total dibayar</span>
+              <strong className="text-magenta text-[1.2rem] font-semibold">
                 {formatRupiah(reg.event?.harga)}
               </strong>
             </div>
 
-            <div className="bg-[#f3e8ff] rounded-md p-3 mt-6 flex items-center justify-between gap-3 text-[0.78rem] text-[#3b0764] print:hidden">
+            <div className="bg-violet/10 rounded-none p-3 mt-6 flex items-center justify-between gap-3 text-[0.78rem] text-plum print:hidden">
               <span>ℹ Bukti pembayaran otomatis tersimpan di profil.</span>
-              <Link href="/public/profil" className="font-bold underline shrink-0">
+              <Link href="/public/profil" className="font-semibold underline shrink-0">
                 Lihat Profil &rarr;
               </Link>
             </div>
@@ -279,14 +279,14 @@ export default function DetailPendaftaranClient({ id }) {
         <>
           {reg.status === 'menunggu_bayar' && (
             <div className="max-w-175 mx-auto mb-10 flex justify-between relative">
-              <div className="absolute top-1/2 left-0 right-0 h-0.75 bg-[#10b981] -translate-y-1/2 z-1" />
-              <span className="relative z-2 bg-white px-2 text-xs font-bold text-[#10b981]">
+              <div className="absolute top-1/2 left-0 right-0 h-0.75 bg-sukses -translate-y-1/2 z-1" />
+              <span className="relative z-2 bg-white px-2 text-xs font-semibold text-sukses">
                 01. Isi Formulir
               </span>
-              <span className="relative z-2 bg-white px-2 text-xs font-bold text-[#10b981]">
+              <span className="relative z-2 bg-white px-2 text-xs font-semibold text-sukses">
                 02. Konfirmasi Data
               </span>
-              <span className="relative z-2 bg-white px-2 text-xs font-bold text-[#db2777]">
+              <span className="relative z-2 bg-white px-2 text-xs font-semibold text-magenta">
                 03. Pembayaran
               </span>
             </div>
@@ -294,58 +294,58 @@ export default function DetailPendaftaranClient({ id }) {
 
           <div className="max-w-200 mx-auto mb-6 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="text-[#db2777] text-[0.8rem] font-bold uppercase tracking-wider block mb-1">
+              <span className="text-magenta text-[0.8rem] font-semibold uppercase tracking-wider block mb-1">
                 PENDAFTARAN EVENT · {reg.kode}
               </span>
-              <h1 className="text-[2rem] font-extrabold text-[#3b0764] tracking-[-0.5px]">
+              <h1 className="text-[2rem] font-semibold text-plum tracking-[-0.5px]">
                 Selesaikan Pembayaran
               </h1>
             </div>
 
             <span
-              className={`border px-3 py-1 text-[0.72rem] font-bold rounded-sm uppercase ${
+              className={`border px-3 py-1 text-[0.72rem] font-semibold rounded-full uppercase ${
                 reg.status === 'menunggu_bayar'
-                  ? 'border-[#fde68a] bg-[#fffbeb] text-[#d97706]'
-                  : 'border-red-200 bg-red-50 text-red-700'
+                  ? 'border-jingga/40 bg-jingga/10 text-plum'
+                  : 'border-error bg-error/10 text-error'
               }`}
             >
               {reg.status === 'menunggu_bayar' ? 'Menunggu Bayar' : reg.status}
             </span>
           </div>
 
-          <div className="max-w-200 mx-auto border border-[#e5e7eb] rounded-lg p-6 sm:p-8 bg-white">
-            <div className="text-[#db2777] text-[0.85rem] font-extrabold tracking-[0.5px] uppercase border-b border-[#f3f4f6] pb-3 mb-4">
+          <div className="max-w-200 mx-auto border border-garis rounded-none p-7 bg-white">
+            <div className="text-magenta text-[0.85rem] font-semibold tracking-[0.5px] uppercase border-b border-garis pb-3 mb-4">
               {reg.event?.judul}
             </div>
 
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Kode Pendaftaran</span>
-              <strong className="text-[#111827] font-bold">{reg.kode}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Kode Pendaftaran</span>
+              <strong className="text-plum font-semibold">{reg.kode}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Nama Lengkap Peserta</span>
-              <strong className="text-[#111827] font-bold">{reg.nama_lengkap}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Nama Lengkap Peserta</span>
+              <strong className="text-plum font-semibold">{reg.nama_lengkap}</strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Jenjang & Pelajaran</span>
-              <strong className="text-[#111827] font-bold">
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Jenjang & Pelajaran</span>
+              <strong className="text-plum font-semibold">
                 {reg.jenjang} · {reg.subject?.nama || '-'}
               </strong>
             </div>
-            <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-              <span className="text-[#6b7280]">Asal Sekolah</span>
-              <strong className="text-[#111827] font-bold">{reg.asal_sekolah}</strong>
+            <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+              <span className="text-muted">Asal Sekolah</span>
+              <strong className="text-plum font-semibold">{reg.asal_sekolah}</strong>
             </div>
             {reg.status === 'menunggu_bayar' && reg.expired_at && (
-              <div className="flex justify-between py-2.5 border-b border-[#f3f4f6] text-[0.85rem]">
-                <span className="text-[#6b7280]">Batas Pembayaran</span>
-                <strong className="text-[#d97706] font-bold">{formatWaktu(reg.expired_at)}</strong>
+              <div className="flex justify-between py-2.5 border-b border-garis text-[0.85rem]">
+                <span className="text-muted">Batas Pembayaran</span>
+                <strong className="text-plum font-semibold">{formatWaktu(reg.expired_at)}</strong>
               </div>
             )}
 
             <div className="flex justify-between py-3 mt-3 text-base">
-              <span className="text-[#6b7280]">Total Pembayaran</span>
-              <strong className="text-[#db2777] text-[1.2rem] font-extrabold">
+              <span className="text-muted">Total Pembayaran</span>
+              <strong className="text-magenta text-[1.2rem] font-semibold">
                 {formatRupiah(reg.event?.harga)}
               </strong>
             </div>
@@ -356,7 +356,7 @@ export default function DetailPendaftaranClient({ id }) {
                   type="button"
                   disabled={paying || syncing}
                   onClick={handlePayNow}
-                  className="flex-1 bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white py-3.5 px-5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                  className="inline-flex items-center justify-center flex-1 bg-jingga hover:bg-jingga disabled:opacity-50 text-white py-3.5 px-5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                 >
                   {paying ? 'MEMBUKA PEMBAYARAN...' : 'BAYAR SEKARANG (MIDTRANS)'}
                 </button>
@@ -365,7 +365,7 @@ export default function DetailPendaftaranClient({ id }) {
                   type="button"
                   disabled={paying || syncing}
                   onClick={() => syncPaymentStatus(false)}
-                  className="sm:w-auto border border-[#24143a] text-[#24143a] hover:bg-[#f3e8ff] disabled:opacity-50 py-3.5 px-5 rounded-md text-[0.82rem] font-extrabold tracking-[0.5px] uppercase cursor-pointer"
+                  className="inline-flex items-center justify-center sm:w-auto border border-plum text-plum hover:bg-violet/10 disabled:opacity-50 py-3.5 px-5 rounded-none text-[0.82rem] font-semibold tracking-[0.5px] uppercase cursor-pointer min-h-12"
                 >
                   {syncing ? 'MEMERIKSA...' : 'SAYA SUDAH BAYAR · CEK STATUS'}
                 </button>
@@ -374,7 +374,7 @@ export default function DetailPendaftaranClient({ id }) {
               <div className="mt-6">
                 <Link
                   href={`/public/event/${reg.event?.slug || ''}`}
-                  className="inline-block bg-[#24143a] text-white px-6 py-3 rounded-md text-xs font-bold uppercase tracking-wider"
+                  className="inline-flex items-center justify-center bg-plum text-white px-6 py-3 rounded-none text-xs font-semibold uppercase tracking-wider min-h-12"
                 >
                   DAFTAR ULANG EVENT
                 </Link>

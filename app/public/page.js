@@ -64,10 +64,10 @@ const FACILITIES = [
 ];
 
 const STATS = [
-  { label: 'Mulai Dari', value: '2022' },
-  { label: 'Ada Lebih Dari', value: '17 Prestasi' },
-  { label: 'Tersebar Di', value: '102 Rayon' },
-  { label: 'Peserta', value: '28.910+' },
+  { label: 'Tahun berdiri', value: '2022' },
+  { label: 'Telah dilaksanakan di', value: '17 Provinsi' },
+  { label: 'Telah dilaksanakan di', value: '112 Rayon' },
+  { label: 'Total Peserta', value: '29.953+' },
 ];
 
 export default function PublicLandingPage() {
@@ -151,35 +151,35 @@ export default function PublicLandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF9FC] text-[#1D1135]">
+    <div className="min-h-screen bg-gading text-plum">
       {/* 1. HERO SECTION (IDENTIK UNTUK GUEST & USER LOGIN) */}
-      <section className="bg-[#EDE4F2] border-b border-[#E3D6EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="bg-gading border-b border-garis">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold tracking-[0.18em] text-[#9C1C4E] uppercase mb-5">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase mb-5">
               YAYASAN INTAN MUTIA
             </p>
-            <h1 className="font-serif-custom text-5xl sm:text-6xl lg:text-[64px] font-bold text-[#1D1135] leading-[1.06] tracking-[-0.02em] mb-6">
+            <h1 className="font-serif-custom text-5xl sm:text-6xl lg:text-[64px] font-semibold text-plum leading-[1.06] tracking-[-0.02em] mb-6">
               Bersama
               <br />
               tumbuh, berani
               <br />
               berprestasi.
             </h1>
-            <p className="text-[13px] sm:text-sm text-[#6E687A] leading-[1.75] max-w-122.5 mb-9">
+            <p className="text-[13px] sm:text-sm text-muted leading-[1.75] max-w-122.5 mb-9">
               Mewujudkan generasi emas Indonesia yang unggul, berkarakter, dan berdaya saing
               global melalui ajang kompetisi sains dan seni berstandar nasional.
             </p>
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/public/event"
-                className="px-7 py-4 bg-[#1D1135] text-white text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-[#2F1D52] transition-colors"
+                className="inline-flex items-center justify-center px-7 py-4 bg-plum text-white text-[11px] font-semibold uppercase tracking-[0.15em] hover:bg-magenta transition-colors min-h-12"
               >
                 LIHAT EVENT BERLANGSUNG
               </Link>
               <Link
                 href="/public/tentang-kami"
-                className="px-7 py-4 border border-[#1D1135]/40 text-[#1D1135] text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-white transition-colors"
+                className="inline-flex items-center justify-center px-7 py-4 border border-plum/40 text-plum text-[11px] font-semibold uppercase tracking-[0.15em] hover:bg-white transition-colors min-h-12"
               >
                 TENTANG KAMI
               </Link>
@@ -189,413 +189,427 @@ export default function PublicLandingPage() {
       </section>
 
       {/* 2. EVENT SECTION (GET /events) */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-[11px] font-bold tracking-[0.18em] text-[#9C1C4E] uppercase block mb-1.5">
-              EVENT
-            </span>
-            <h2 className="font-serif-custom text-3xl sm:text-[34px] font-bold text-[#1D1135] tracking-[-0.015em]">
-              Event Intan Mutia
-            </h2>
+      <section className="bg-white">
+        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase block mb-1.5">
+                EVENT
+              </span>
+              <h2 className="font-serif-custom text-3xl sm:text-[34px] font-semibold text-plum tracking-[-0.015em]">
+                Event Intan Mutia
+              </h2>
+            </div>
+            <Link
+              href="/public/event"
+              className="text-[11px] font-semibold tracking-[0.14em] text-muted hover:text-magenta uppercase transition-colors"
+            >
+              LIHAT SEMUA &rarr;
+            </Link>
           </div>
-          <Link
-            href="/public/event"
-            className="text-[11px] font-bold tracking-[0.14em] text-[#6E687A] hover:text-[#9C1C4E] uppercase transition-colors"
-          >
-            LIHAT SEMUA &rarr;
-          </Link>
-        </div>
 
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div
-                key={n}
-                className="border border-[#E5DFEA] bg-white p-6 h-80 animate-pulse"
-              />
-            ))}
-          </div>
-        ) : events.length === 0 ? (
-          <div className="border border-[#E5DFEA] bg-white p-10 text-center text-xs text-[#6E687A]">
-            Belum ada event yang dipublikasikan saat ini.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {events.map((ev) => (
-              <article
-                key={ev.id}
-                className="border border-[#E5DFEA] bg-white flex flex-col justify-between group hover:border-[#1D1135]/40 transition-colors"
-              >
-                <div>
-                  <div className="h-48 w-full bg-[#F5F0F8] border-b border-[#E5DFEA] flex items-center justify-center overflow-hidden">
-                    {ev.poster_url ? (
-                      <img
-                        src={ev.poster_url}
-                        alt={ev.judul}
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                      />
-                    ) : (
-                      <span className="px-6 text-center font-serif-custom font-bold text-lg text-[#1D1135] line-clamp-2">
-                        {ev.judul}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[10px] font-bold tracking-[0.14em] uppercase text-[#9C1C4E]">
-                        {ev.bisa_daftar ? 'PENDAFTARAN DIBUKA' : 'DITUTUP'}
-                      </span>
-                      <span className="text-[11px] font-medium text-[#8A8296]">
-                        {formatTanggal(ev.tanggal_event)}
-                      </span>
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {[1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  className="border border-garis bg-white p-6 h-80 animate-pulse"
+                />
+              ))}
+            </div>
+          ) : events.length === 0 ? (
+            <div className="border border-garis bg-white p-10 text-center text-xs text-muted">
+              Belum ada event yang dipublikasikan saat ini.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {events.map((ev) => (
+                <article
+                  key={ev.id}
+                  className="border border-garis bg-white flex flex-col justify-between group hover:border-plum/40 transition-colors"
+                >
+                  <div>
+                    <div className="h-48 w-full bg-gading border-b border-garis flex items-center justify-center overflow-hidden">
+                      {ev.poster_url ? (
+                        <img
+                          src={ev.poster_url}
+                          alt={ev.judul}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      ) : (
+                        <span className="px-6 text-center font-serif-custom font-semibold text-lg text-plum line-clamp-2">
+                          {ev.judul}
+                        </span>
+                      )}
                     </div>
 
-                    <h3 className="text-[14px] font-bold text-[#1D1135] tracking-[0.02em] uppercase leading-snug mb-2.5 line-clamp-2">
-                      {ev.judul}
-                    </h3>
+                    <div className="p-7">
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-magenta">
+                          {ev.bisa_daftar ? 'PENDAFTARAN DIBUKA' : 'DITUTUP'}
+                        </span>
+                        <span className="text-[11px] font-semibold text-muted">
+                          {formatTanggal(ev.tanggal_event)}
+                        </span>
+                      </div>
 
-                    {ev.deskripsi && (
-                      <p className="text-xs text-[#6E687A] leading-[1.7] line-clamp-3">
-                        {ev.deskripsi}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                      <h3 className="font-serif-custom text-[18px] font-semibold text-plum leading-[1.3] mb-2.5 line-clamp-2">
+                        {ev.judul}
+                      </h3>
 
-                <div className="px-6 py-4 border-t border-[#EEE8F2] flex items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] font-semibold tracking-[0.12em] text-[#8A8296] uppercase block">
-                      Biaya
-                    </span>
-                    <span className="text-xs font-bold text-[#9C1C4E]">
-                      {formatRupiah(ev.harga, true)}
-                    </span>
+                      {ev.deskripsi && (
+                        <p className="text-xs text-muted leading-[1.7] line-clamp-3">
+                          {ev.deskripsi}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  <Link
-                    href={`/public/event/${ev.slug}`}
-                    className="px-5 py-2.5 bg-[#1D1135] text-white text-[10px] font-bold uppercase tracking-[0.15em] hover:bg-[#2F1D52] transition-colors"
-                  >
-                    {ev.bisa_daftar ? 'DAFTAR' : 'DETAIL'}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+
+                  <div className="px-7 py-4 border-t border-garis flex items-center justify-between gap-3">
+                    <div>
+                      <span className="text-[10px] font-semibold tracking-[0.12em] text-muted uppercase block">
+                        Biaya
+                      </span>
+                      <span className="text-xs font-semibold text-magenta">
+                        {formatRupiah(ev.harga, true)}
+                      </span>
+                    </div>
+                    <Link
+                      href={`/public/event/${ev.slug}`}
+                      className="inline-flex items-center justify-center px-5 py-2.5 bg-plum text-white text-[10px] font-semibold uppercase tracking-[0.15em] hover:bg-magenta transition-colors min-h-12"
+                    >
+                      {ev.bisa_daftar ? 'DAFTAR' : 'DETAIL'}
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* 3. TOKO SECTION (GET /books) */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#EAE3F0]">
-        <div className="flex items-end justify-between gap-4 mb-9">
-          <div>
-            <span className="text-[11px] font-bold tracking-[0.18em] text-[#9C1C4E] uppercase block mb-1.5">
-              BUKU
-            </span>
-            <h2 className="font-serif-custom text-3xl sm:text-[34px] font-bold text-[#1D1135] tracking-[-0.015em]">
-              Koleksi Pilihan
-            </h2>
+      <section className="bg-white border-t border-garis">
+        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-4 mb-9">
+            <div>
+              <span className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase block mb-1.5">
+                BUKU
+              </span>
+              <h2 className="font-serif-custom text-3xl sm:text-[34px] font-semibold text-plum tracking-[-0.015em]">
+                Koleksi Pilihan
+              </h2>
+            </div>
+            <Link
+              href="/public/buku"
+              className="text-[11px] font-semibold tracking-[0.14em] text-muted hover:text-magenta uppercase transition-colors"
+            >
+              LIHAT BUKU &rarr;
+            </Link>
           </div>
-          <Link
-            href="/public/buku"
-            className="text-[11px] font-bold tracking-[0.14em] text-[#6E687A] hover:text-[#9C1C4E] uppercase transition-colors"
-          >
-            LIHAT BUKU &rarr;
-          </Link>
-        </div>
 
-        {cartNotice.text && (
-          <div
-            className={`mb-7 px-5 py-3.5 text-xs font-semibold flex items-center justify-between border ${
-              cartNotice.type === 'success'
-                ? 'bg-white border-[#1D1135] text-[#1D1135]'
-                : 'bg-red-50 border-red-300 text-red-700'
-            }`}
-          >
-            <span>{cartNotice.text}</span>
-            {cartNotice.type === 'success' && (
-              <Link
-                href="/public/keranjang"
-                className="text-[11px] font-bold tracking-[0.12em] text-[#9C1C4E] uppercase ml-4 hover:underline"
-              >
-                BUKA KERANJANG &rarr;
-              </Link>
-            )}
-          </div>
-        )}
-
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4].map((n) => (
-              <div
-                key={n}
-                className="bg-white border border-[#E5DFEA] p-4 h-96 animate-pulse"
-              />
-            ))}
-          </div>
-        ) : books.length === 0 ? (
-          <div className="border border-[#E5DFEA] bg-white p-10 text-center text-xs text-[#6E687A]">
-            Belum ada koleksi buku yang tersedia saat ini.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {books.map((book) => {
-              const outOfStock = Number(book.stok || 0) <= 0;
-              return (
-                <article
-                  key={book.id}
-                  className="bg-white border border-[#E5DFEA] p-4 flex flex-col justify-between group hover:border-[#1D1135]/40 transition-colors"
+          {cartNotice.text && (
+            <div
+              className={`mb-7 px-5 py-3.5 text-xs font-semibold flex items-center justify-between border ${
+                cartNotice.type === 'success'
+                  ? 'bg-white border-plum text-plum'
+                  : 'bg-error/10 border-error text-error'
+              }`}
+            >
+              <span>{cartNotice.text}</span>
+              {cartNotice.type === 'success' && (
+                <Link
+                  href="/public/keranjang"
+                  className="text-[11px] font-semibold tracking-[0.12em] text-magenta uppercase ml-4 hover:underline"
                 >
-                  <div>
-                    <Link
-                      href={`/public/buku/${book.slug}`}
-                      className="aspect-3/4 w-full flex items-center justify-center mb-4 bg-[#F7F4FA] p-4 overflow-hidden"
-                    >
-                      {book.cover_url ? (
-                        <img
-                          src={book.cover_url}
-                          alt={book.judul}
-                          className="h-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-36 h-48 bg-[#EDE4F2] border border-[#DDD0E6] flex items-center justify-center p-4 text-center">
-                          <span className="font-serif-custom text-xs font-bold text-[#1D1135] line-clamp-4">
-                            {book.judul}
-                          </span>
-                        </div>
-                      )}
-                    </Link>
+                  BUKA KERANJANG &rarr;
+                </Link>
+              )}
+            </div>
+          )}
 
-                    <span className="inline-block bg-[#1D1135] text-white text-[10px] font-bold tracking-[0.14em] px-2.5 py-1 uppercase">
-                      {book.kategori || book.mapel || 'BUKU'}
-                    </span>
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+              {[1, 2, 3, 4].map((n) => (
+                <div
+                  key={n}
+                  className="bg-white border border-garis p-4 h-96 animate-pulse"
+                />
+              ))}
+            </div>
+          ) : books.length === 0 ? (
+            <div className="border border-garis bg-white p-10 text-center text-xs text-muted">
+              Belum ada koleksi buku yang tersedia saat ini.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+              {books.map((book) => {
+                const outOfStock = Number(book.stok || 0) <= 0;
+                return (
+                  <article
+                    key={book.id}
+                    className="bg-white border border-garis p-7 flex flex-col justify-between group hover:border-plum/40 transition-colors"
+                  >
+                    <div>
+                      <Link
+                        href={`/public/buku/${book.slug}`}
+                        className="aspect-3/4 w-full flex items-center justify-center mb-4 bg-gading p-4 overflow-hidden"
+                      >
+                        {book.cover_url ? (
+                          <img
+                            src={book.cover_url}
+                            alt={book.judul}
+                            className="h-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                          />
+                        ) : (
+                          <div className="w-36 h-48 bg-gading border border-garis flex items-center justify-center p-4 text-center">
+                            <span className="font-serif-custom text-xs font-semibold text-plum line-clamp-4">
+                              {book.judul}
+                            </span>
+                          </div>
+                        )}
+                      </Link>
 
-                    <Link href={`/public/buku/${book.slug}`}>
-                      <h3 className="text-[13px] font-bold text-[#1D1135] hover:text-[#9C1C4E] mt-3 mb-1.5 leading-snug line-clamp-2 transition-colors">
-                        {book.judul}
-                      </h3>
-                    </Link>
-
-                    <div className="flex items-center justify-between mb-4">
-                      <p className="text-[13px] font-bold text-[#9C1C4E]">
-                        {formatRupiah(book.harga)}
-                      </p>
-                      <span className="text-[10px] font-medium text-[#8A8296]">
-                        {outOfStock ? 'Stok Habis' : `Stok: ${book.stok}`}
+                      <span className="inline-block bg-plum text-white text-[10px] font-semibold tracking-[0.14em] px-2.5 py-1 uppercase">
+                        {book.kategori || book.mapel || 'BUKU'}
                       </span>
-                    </div>
-                  </div>
 
-                  <div className="flex gap-2">
-                    <Link
-                      href={`/public/buku/${book.slug}`}
-                      className="flex-1 py-2.5 border border-[#D8D0E0] text-[10px] font-bold tracking-[0.14em] text-[#1D1135] hover:bg-[#F7F4FA] text-center uppercase transition-colors"
-                    >
-                      BELI BUKU
-                    </Link>
-                    <button
-                      type="button"
-                      disabled={outOfStock || addingBookId === book.id}
-                      onClick={() => handleQuickAddToCart(book)}
-                      title={outOfStock ? 'Stok habis' : 'Tambah ke keranjang'}
-                      className="w-10 flex items-center justify-center bg-[#1D1135] hover:bg-[#2F1D52] disabled:opacity-40 text-white cursor-pointer transition-colors"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1.8"
-                          d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+                      <Link href={`/public/buku/${book.slug}`}>
+                        <h3 className="font-serif-custom text-[16px] font-semibold text-plum hover:text-magenta mt-3 mb-1.5 leading-[1.3] line-clamp-2 transition-colors">
+                          {book.judul}
+                        </h3>
+                      </Link>
+
+                      <div className="flex items-center justify-between mb-4">
+                        <p className="text-[13px] font-semibold text-magenta">
+                          {formatRupiah(book.harga)}
+                        </p>
+                        <span className="text-[10px] font-semibold text-muted">
+                          {outOfStock ? 'Stok Habis' : `Stok: ${book.stok}`}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <Link
+                        href={`/public/buku/${book.slug}`}
+                        className="inline-flex items-center justify-center flex-1 py-2.5 border border-garis text-[10px] font-semibold tracking-[0.14em] text-plum hover:bg-gading text-center uppercase transition-colors min-h-12"
+                      >
+                        BELI BUKU
+                      </Link>
+                      <button
+                        type="button"
+                        disabled={outOfStock || addingBookId === book.id}
+                        onClick={() => handleQuickAddToCart(book)}
+                        title={outOfStock ? 'Stok habis' : 'Tambah ke keranjang'}
+                        className="w-12 h-12 shrink-0 flex items-center justify-center bg-plum hover:bg-magenta disabled:opacity-40 text-white cursor-pointer transition-colors"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="1.8"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* 4. DOKUMENTASI / NOMINASI SECTION (GET /galleries) */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#EAE3F0]">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-[11px] font-bold tracking-[0.18em] text-[#9C1C4E] uppercase block mb-1.5">
-              INFORMASI JUARA
-            </span>
-            <h2 className="font-serif-custom text-3xl sm:text-[34px] font-bold text-[#1D1135] tracking-[-0.015em]">
-              Nominasi
-            </h2>
+      <section className="bg-white border-t border-garis">
+        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase block mb-1.5">
+                INFORMASI JUARA
+              </span>
+              <h2 className="font-serif-custom text-3xl sm:text-[34px] font-semibold text-plum tracking-[-0.015em]">
+                Nominasi
+              </h2>
+            </div>
+            <Link
+              href="/public/nominasi"
+              className="text-[11px] font-semibold tracking-[0.14em] text-muted hover:text-magenta uppercase transition-colors"
+            >
+              LIHAT NOMINASI &rarr;
+            </Link>
           </div>
-          <Link
-            href="/public/nominasi"
-            className="text-[11px] font-bold tracking-[0.14em] text-[#6E687A] hover:text-[#9C1C4E] uppercase transition-colors"
-          >
-            LIHAT NOMINASI &rarr;
-          </Link>
-        </div>
 
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="bg-[#EFE9F4] h-64 animate-pulse" />
-            ))}
-          </div>
-        ) : galleries.length === 0 ? (
-          <div className="border border-[#E5DFEA] bg-white p-10 text-center text-xs text-[#6E687A]">
-            Belum ada dokumentasi kegiatan yang dipublikasikan saat ini.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {galleries.map((item) => (
-              <div key={item.id} className="border border-[#E5DFEA] bg-white overflow-hidden group">
-                <div className="aspect-16/10 overflow-hidden bg-[#EDE4F2] flex items-center justify-center">
-                  {item.gambar_url ? (
-                    <img
-                      src={item.gambar_url}
-                      alt={item.judul}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <span className="font-serif-custom text-sm font-bold text-[#1D1135] px-4 text-center">
-                      {item.judul}
-                    </span>
-                  )}
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="bg-gading h-64 animate-pulse" />
+              ))}
+            </div>
+          ) : galleries.length === 0 ? (
+            <div className="border border-garis bg-white p-10 text-center text-xs text-muted">
+              Belum ada dokumentasi kegiatan yang dipublikasikan saat ini.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {galleries.map((item) => (
+                <div key={item.id} className="border border-garis bg-white overflow-hidden group">
+                  <div className="aspect-16/10 overflow-hidden bg-gading flex items-center justify-center">
+                    {item.gambar_url ? (
+                      <img
+                        src={item.gambar_url}
+                        alt={item.judul}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <span className="font-serif-custom text-sm font-semibold text-plum px-4 text-center">
+                        {item.judul}
+                      </span>
+                    )}
+                  </div>
+                  <div className="bg-plum text-white text-center py-3.5 px-4 font-serif-custom text-[15px] font-semibold truncate">
+                    {item.judul}
+                  </div>
                 </div>
-                <div className="bg-[#1D1135] text-white text-center py-3.5 px-4 text-[11px] font-bold tracking-[0.15em] uppercase truncate">
-                  {item.judul}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* 5. FASILITAS LAYANAN */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#EAE3F0] text-center">
-        <h2 className="font-serif-custom text-3xl sm:text-[38px] font-bold text-[#1D1135] tracking-[-0.015em] mb-3">
-          Fasilitas Layanan
-        </h2>
-        <p className="text-[13px] text-[#6E687A] max-w-xl mx-auto leading-[1.7] mb-12">
-          Yayasan Intan Mutia menyediakan berbagai fitur yang mendukung &amp; memberikan pengalaman
-          terbaik bagi peserta kompetisi.
-        </p>
+      <section className="bg-white border-t border-garis">
+        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-serif-custom text-3xl sm:text-[38px] font-semibold text-plum tracking-[-0.015em] mb-3">
+            Fasilitas Layanan
+          </h2>
+          <p className="text-[13px] text-muted max-w-xl mx-auto leading-[1.7] mb-12">
+            Yayasan Intan Mutia menyediakan berbagai fitur yang mendukung &amp; memberikan pengalaman
+            terbaik bagi peserta kompetisi.
+          </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {FACILITIES.map((item) => (
-            <div
-              key={item.title}
-              className="px-6 py-8 border border-[#E5DFEA] bg-white text-center"
-            >
-              <div className="w-10 h-10 mx-auto mb-4 text-[#2B174E] flex items-center justify-center">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.4"
-                    d={item.icon}
-                  />
-                </svg>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {FACILITIES.map((item) => (
+              <div
+                key={item.title}
+                className="px-7 py-8 border border-garis bg-white text-center"
+              >
+                <div className="w-10 h-10 mx-auto mb-4 text-plum flex items-center justify-center">
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="1.4"
+                      d={item.icon}
+                    />
+                  </svg>
+                </div>
+                <h3 className="font-semibold text-[13px] text-plum mb-1.5">{item.title}</h3>
+                <p className="text-xs text-muted leading-relaxed">{item.desc}</p>
               </div>
-              <h3 className="font-bold text-[13px] text-[#1D1135] mb-1.5">{item.title}</h3>
-              <p className="text-xs text-[#6E687A] leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 6. BANNER PROMOSI OLIMPIADE DENGAN MASKOT */}
-      <section className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#F3ECF7] border border-[#E4D7EC] px-8 py-12 sm:px-14 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="w-full md:w-1/4 flex justify-center">
-            <img
-              src="/Aset/maskot1.png"
-              alt="Maskot Perempuan"
-              className="h-52 sm:h-64 w-auto object-contain"
-            />
-          </div>
+      <section className="bg-white">
+        <div className="py-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white border border-garis px-8 py-12 sm:px-14 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="w-full md:w-1/4 flex justify-center">
+              <img
+                src="/aset/maskot-cewe.png"
+                alt="Maskot Perempuan"
+                className="h-52 sm:h-64 w-auto object-contain"
+              />
+            </div>
 
-          <div className="w-full md:w-2/4 text-center">
-            <span className="text-[10px] font-bold text-[#6E687A] uppercase tracking-[0.22em] block mb-2.5">
-              PENDAFTARAN TELAH DIBUKA
-            </span>
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-[#1D1135] tracking-[0.06em] leading-none mb-2">
-              OLIMPIADE
-            </h2>
-            <p className="text-[11px] font-bold text-[#9C1C4E] tracking-[0.24em] uppercase mb-5">
-              YAYASAN INTAN MUTIA
-            </p>
-            <p className="text-xs text-[#6E687A] leading-[1.7] max-w-sm mx-auto mb-7">
-              Segera daftarkan dirimu dan raih kesempatan emas menjuarai kompetisi bergengsi tingkat
-              nasional.
-            </p>
-            <Link
-              href={isLoggedIn ? '/public/event' : '/auth/login'}
-              className="inline-block px-8 py-3.5 bg-[#1D1135] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#2F1D52] transition-colors"
-            >
-              {isLoggedIn ? 'DAFTAR EVENT SEKARANG' : 'MASUK ATAU DAFTAR'}
-            </Link>
-          </div>
+            <div className="w-full md:w-2/4 text-center">
+              <span className="text-[10px] font-semibold text-muted uppercase tracking-[0.22em] block mb-2.5">
+                PENDAFTARAN TELAH DIBUKA
+              </span>
+              <h2 className="text-4xl sm:text-5xl font-semibold text-plum tracking-[0.06em] leading-none mb-2">
+                OLIMPIADE
+              </h2>
+              <p className="text-[11px] font-semibold text-magenta tracking-[0.24em] uppercase mb-5">
+                YAYASAN INTAN MUTIA
+              </p>
+              <p className="text-xs text-muted leading-[1.7] max-w-sm mx-auto mb-7">
+                Segera daftarkan dirimu dan raih kesempatan emas menjuarai kompetisi bergengsi tingkat
+                nasional.
+              </p>
+              <Link
+                href={isLoggedIn ? '/public/event' : '/auth/login'}
+                className="inline-flex items-center justify-center px-8 py-3.5 bg-plum text-white text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-magenta transition-colors min-h-12"
+              >
+                {isLoggedIn ? 'DAFTAR EVENT SEKARANG' : 'MASUK ATAU DAFTAR'}
+              </Link>
+            </div>
 
-          <div className="w-full md:w-1/4 flex justify-center">
-            <img
-              src="/Aset/maskot2.png"
-              alt="Maskot Laki-Laki"
-              className="h-52 sm:h-64 w-auto object-contain"
-            />
+            <div className="w-full md:w-1/4 flex justify-center">
+              <img
+                src="/aset/maskot-cowo.png"
+                alt="Maskot Laki-Laki"
+                className="h-52 sm:h-64 w-auto object-contain"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* 7. TENTANG KAMI & STATISTIK */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="font-serif-custom text-3xl sm:text-[38px] font-bold text-[#1D1135] tracking-[-0.015em] mb-3">
+      <section className="bg-white border-t border-garis">
+        {/* Judul Section */}
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+          <h2 className="font-serif-custom text-[22px] sm:text-[26px] font-semibold text-plum tracking-[-0.01em] mb-3">
             Tentang Kami
           </h2>
-          <p className="text-[13px] text-[#6E687A] max-w-xl mx-auto leading-[1.7]">
-            Yayasan Intan Mutia berkomitmen menyelenggarakan olimpiade dan edukasi berkualitas
-            tinggi bagi pelajar Indonesia.
+          <div className="w-52 h-px bg-plum mx-auto mb-4" />
+          <p className="text-[12px] text-muted leading-[1.7] max-w-[1060px] mx-auto">
+            Mengenal lebih dekat{' '}
+            <span className="font-semibold text-plum">YAYASAN INTAN MUTIA</span> sebagai wadah
+            pendidikan dan kompetisi untuk mendukung potensi serta prestasi generasi muda Indonesia.
           </p>
         </div>
 
-        <div className="bg-[#EDE4F2] border border-[#E2D5EA] p-9 sm:p-14 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div className="max-w-xl">
-            <span className="text-[#9C1C4E] font-bold text-[11px] uppercase tracking-[0.18em] block mb-3">
-              TENTANG KAMI
-            </span>
-            <h3 className="font-serif-custom text-3xl sm:text-[38px] font-bold text-[#1D1135] leading-[1.12] tracking-[-0.015em] mb-4">
+        {/* Blok Pink */}
+        <div className="bg-magenta/10">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="flex items-start justify-between gap-6 mb-3">
+              <span className="font-serif-custom italic text-magenta text-[18px] leading-none">
+                Tentang Kami
+              </span>
+              <Link
+                href="/public/tentang-kami"
+                className="hidden md:inline-flex items-center justify-center shrink-0 min-h-12 px-7 border border-plum text-[11px] font-semibold uppercase tracking-[0.16em] text-plum hover:bg-plum hover:text-white transition-colors"
+              >
+                Selengkapnya
+              </Link>
+            </div>
+            <h3 className="font-serif-custom text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-plum leading-[1.08] tracking-[-0.01em] mb-5 max-w-[470px]">
               Bersama tumbuh, berani berprestasi.
             </h3>
-            <p className="text-[13px] text-[#6E687A] leading-[1.75]">
+            <p className="text-[14px] text-muted leading-[1.75] max-w-[470px]">
               Kami mendampingi setiap langkah putra-putri bangsa untuk menemukan potensi terbaik
               mereka melintasi berbagai cabang perlombaan nasional.
             </p>
           </div>
-          <Link
-            href="/public/tentang-kami"
-            className="px-7 py-3.5 border border-[#1D1135]/40 text-[11px] font-bold text-[#1D1135] uppercase tracking-[0.15em] hover:bg-white transition-colors shrink-0 text-center"
-          >
-            SELENGKAPNYA
-          </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-white border border-[#E5DFEA] px-5 py-7 text-center"
-            >
-              <span className="text-[10px] font-semibold tracking-[0.15em] text-[#8A8296] block uppercase mb-2">
-                {stat.label}
-              </span>
-              <span className="font-serif-custom text-2xl sm:text-[30px] font-bold text-[#1D1135] leading-tight">
-                {stat.value}
-              </span>
-            </div>
-          ))}
+        {/* Statistik */}
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-7">
+            {STATS.map((stat) => (
+              <div key={stat.label + stat.value} className="bg-white border border-garis px-7 py-7">
+                <span className="text-[12px] text-muted block mb-3">{stat.label}</span>
+                <span className="font-serif-custom text-[30px] sm:text-[34px] font-semibold text-magenta leading-none">
+                  {stat.value}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
