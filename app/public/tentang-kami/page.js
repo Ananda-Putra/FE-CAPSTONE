@@ -209,14 +209,25 @@ export default function TentangKamiPage() {
             {galleries.map((item) => (
               <div
                 key={item.id}
-                className="h-80 rounded-none overflow-hidden bg-gading"
+                className="border border-garis bg-white rounded-none overflow-hidden group"
               >
-                <img
-                  src={item.gambar_url}
-                  alt={item.judul || 'Dokumentasi Yayasan Intan Mutia'}
-                  title={item.judul || ''}
-                  className="w-full h-full object-cover"
-                />
+                <div className="h-80 overflow-hidden bg-gading flex items-center justify-center">
+                  {item.gambar_url ? (
+                    <img
+                      src={item.gambar_url}
+                      alt={item.judul || 'Dokumentasi Yayasan Intan Mutia'}
+                      title={item.judul || ''}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <span className="font-serif-custom text-sm font-semibold text-plum px-4 text-center">
+                      {item.judul || 'Dokumentasi Yayasan Intan Mutia'}
+                    </span>
+                  )}
+                </div>
+                <div className="bg-plum text-white text-center py-3.5 px-4 font-serif-custom text-[15px] font-semibold truncate">
+                  {item.judul || 'Dokumentasi Yayasan Intan Mutia'}
+                </div>
               </div>
             ))}
           </div>

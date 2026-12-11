@@ -100,35 +100,41 @@ export default function EventCatalogPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {events.map((ev) => {
             const badge = getEventBadge(ev);
+            const eventHref = `/public/event/${ev.slug || ev.id}`;
             return (
               <article
                 key={ev.id}
                 className="bg-white rounded-none relative overflow-hidden flex flex-col border border-garis shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
               >
                 <div
-                  className={`absolute top-3 right-3 px-3.5 py-1.5 text-[0.68rem] font-semibold tracking-[0.5px] rounded-full uppercase ${badge.cls}`}
+                  className={`absolute top-3 right-3 z-10 px-3.5 py-1.5 text-[0.68rem] font-semibold tracking-[0.5px] rounded-full uppercase ${badge.cls}`}
                 >
                   {badge.label}
                 </div>
 
-                <div className="h-35 flex items-center justify-center px-5 pt-6 pb-3 border-b border-garis">
+                <Link
+                  href={eventHref}
+                  className="h-48 w-full bg-gading flex items-center justify-center border-b border-garis overflow-hidden"
+                >
                   {ev.poster_url ? (
                     <img
                       src={ev.poster_url}
                       alt={ev.judul}
-                      className="max-h-21.25 max-w-[80%] object-contain"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <div className="px-4 py-2 rounded-none bg-violet/10 text-plum font-serif-custom text-[16px] font-semibold text-center">
                       {ev.judul}
                     </div>
                   )}
-                </div>
+                </Link>
 
                 <div className="p-7 flex flex-col grow">
-                  <h2 className="font-serif-custom text-[18px] sm:text-[19px] font-semibold text-plum mb-3.5 leading-[1.3] line-clamp-2">
-                    {ev.judul}
-                  </h2>
+                  <Link href={eventHref}>
+                    <h2 className="font-serif-custom text-[18px] sm:text-[19px] font-semibold text-plum mb-3.5 leading-[1.3] line-clamp-2">
+                      {ev.judul}
+                    </h2>
+                  </Link>
 
                   <ul className="space-y-2 text-[0.8rem] text-muted mb-4">
                     <li className="flex justify-between items-center gap-2">
@@ -166,7 +172,7 @@ export default function EventCatalogPage() {
                     </div>
 
                     <Link
-                      href={`/public/event/${ev.slug}`}
+                      href={eventHref}
                       className="inline-flex items-center justify-center w-full bg-plum hover:bg-magenta text-white text-center py-3 rounded-none text-[0.78rem] font-semibold tracking-[0.5px] uppercase transition-colors min-h-12"
                     >
                       SELENGKAPNYA

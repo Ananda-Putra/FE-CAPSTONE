@@ -223,66 +223,74 @@ export default function PublicLandingPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {events.map((ev) => (
-                <article
-                  key={ev.id}
-                  className="border border-garis bg-white flex flex-col justify-between group hover:border-plum/40 transition-colors"
-                >
-                  <div>
-                    <div className="h-48 w-full bg-gading border-b border-garis flex items-center justify-center overflow-hidden">
-                      {ev.poster_url ? (
-                        <img
-                          src={ev.poster_url}
-                          alt={ev.judul}
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                        />
-                      ) : (
-                        <span className="px-6 text-center font-serif-custom font-semibold text-lg text-plum line-clamp-2">
-                          {ev.judul}
-                        </span>
-                      )}
+              {events.map((ev) => {
+                const eventHref = `/public/event/${ev.slug || ev.id}`;
+                return (
+                  <article
+                    key={ev.id}
+                    className="border border-garis bg-white flex flex-col justify-between group hover:border-plum/40 transition-colors"
+                  >
+                    <div>
+                      <Link
+                        href={eventHref}
+                        className="h-48 w-full bg-gading border-b border-garis flex items-center justify-center overflow-hidden"
+                      >
+                        {ev.poster_url ? (
+                          <img
+                            src={ev.poster_url}
+                            alt={ev.judul}
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                          />
+                        ) : (
+                          <span className="px-6 text-center font-serif-custom font-semibold text-lg text-plum line-clamp-2">
+                            {ev.judul}
+                          </span>
+                        )}
+                      </Link>
+
+                      <div className="p-7">
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-magenta">
+                            {ev.bisa_daftar ? 'PENDAFTARAN DIBUKA' : 'DITUTUP'}
+                          </span>
+                          <span className="text-[11px] font-semibold text-muted">
+                            {formatTanggal(ev.tanggal_event)}
+                          </span>
+                        </div>
+
+                        <Link href={eventHref}>
+                          <h3 className="font-serif-custom text-[18px] font-semibold text-plum hover:text-magenta leading-[1.3] mb-2.5 line-clamp-2 transition-colors">
+                            {ev.judul}
+                          </h3>
+                        </Link>
+
+                        {ev.deskripsi && (
+                          <p className="text-xs text-muted leading-[1.7] line-clamp-3">
+                            {ev.deskripsi}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="p-7">
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-magenta">
-                          {ev.bisa_daftar ? 'PENDAFTARAN DIBUKA' : 'DITUTUP'}
+                    <div className="px-7 py-4 border-t border-garis flex items-center justify-between gap-3">
+                      <div>
+                        <span className="text-[10px] font-semibold tracking-[0.12em] text-muted uppercase block">
+                          Biaya
                         </span>
-                        <span className="text-[11px] font-semibold text-muted">
-                          {formatTanggal(ev.tanggal_event)}
+                        <span className="text-xs font-semibold text-magenta">
+                          {formatRupiah(ev.harga, true)}
                         </span>
                       </div>
-
-                      <h3 className="font-serif-custom text-[18px] font-semibold text-plum leading-[1.3] mb-2.5 line-clamp-2">
-                        {ev.judul}
-                      </h3>
-
-                      {ev.deskripsi && (
-                        <p className="text-xs text-muted leading-[1.7] line-clamp-3">
-                          {ev.deskripsi}
-                        </p>
-                      )}
+                      <Link
+                        href={eventHref}
+                        className="inline-flex items-center justify-center px-5 py-2.5 bg-plum text-white text-[10px] font-semibold uppercase tracking-[0.15em] hover:bg-magenta transition-colors min-h-12"
+                      >
+                        {ev.bisa_daftar ? 'DAFTAR' : 'DETAIL'}
+                      </Link>
                     </div>
-                  </div>
-
-                  <div className="px-7 py-4 border-t border-garis flex items-center justify-between gap-3">
-                    <div>
-                      <span className="text-[10px] font-semibold tracking-[0.12em] text-muted uppercase block">
-                        Biaya
-                      </span>
-                      <span className="text-xs font-semibold text-magenta">
-                        {formatRupiah(ev.harga, true)}
-                      </span>
-                    </div>
-                    <Link
-                      href={`/public/event/${ev.slug}`}
-                      className="inline-flex items-center justify-center px-5 py-2.5 bg-plum text-white text-[10px] font-semibold uppercase tracking-[0.15em] hover:bg-magenta transition-colors min-h-12"
-                    >
-                      {ev.bisa_daftar ? 'DAFTAR' : 'DETAIL'}
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
@@ -353,16 +361,16 @@ export default function PublicLandingPage() {
                     <div>
                       <Link
                         href={`/public/buku/${book.slug}`}
-                        className="aspect-3/4 w-full flex items-center justify-center mb-4 bg-gading p-4 overflow-hidden"
+                        className="aspect-3/4 w-full flex items-center justify-center mb-4 bg-gading border border-garis overflow-hidden"
                       >
                         {book.cover_url ? (
                           <img
                             src={book.cover_url}
                             alt={book.judul}
-                            className="h-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (
-                          <div className="w-36 h-48 bg-gading border border-garis flex items-center justify-center p-4 text-center">
+                          <div className="w-full h-full bg-gading flex items-center justify-center p-4 text-center">
                             <span className="font-serif-custom text-xs font-semibold text-plum line-clamp-4">
                               {book.judul}
                             </span>

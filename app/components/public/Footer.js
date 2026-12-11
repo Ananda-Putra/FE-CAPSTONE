@@ -205,7 +205,7 @@ export default function Footer() {
 
       {/* Baris Copyright */}
       <div className="bg-plum">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 text-[11px] text-white/70">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-[11px] text-white/70">
           © 2026 Yayasan Intan Mutia. Seluruh hak cipta dilindungi.
         </div>
       </div>

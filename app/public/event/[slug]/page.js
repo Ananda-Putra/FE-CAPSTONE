@@ -220,12 +220,12 @@ function DetailEventContent() {
 
               <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 items-start">
                 <div>
-                  <div className="border border-garis rounded-none p-10 flex items-center justify-center bg-white mb-6">
+                  <div className="border border-garis rounded-none h-72 sm:h-80 w-full flex items-center justify-center bg-gading overflow-hidden mb-6">
                     {event.poster_url ? (
                       <img
                         src={event.poster_url}
                         alt={event.judul}
-                        className="max-w-full max-h-65 object-contain"
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <div className="py-12 px-6 text-center font-semibold text-xl text-plum">

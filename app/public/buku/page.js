@@ -170,16 +170,16 @@ export default function KoleksiBukuPage() {
               >
                 <Link
                   href={`/public/buku/${book.slug}`}
-                  className="h-55 flex items-center justify-center mb-4 overflow-hidden"
+                  className="aspect-3/4 w-full bg-gading border border-garis flex items-center justify-center mb-4 overflow-hidden"
                 >
                   {book.cover_url ? (
                     <img
                       src={book.cover_url}
                       alt={book.judul}
-                      className="max-h-full max-w-full object-contain shadow-[0_4px_8px_rgba(0,0,0,0.1)]"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-35 h-47.5 bg-violet/10 text-plum rounded-none flex items-center justify-center text-center p-3 font-serif-custom text-[14px] font-semibold">
+                    <div className="w-full h-full bg-violet/10 text-plum rounded-none flex items-center justify-center text-center p-3 font-serif-custom text-[14px] font-semibold">
                       {book.judul}
                     </div>
                   )}

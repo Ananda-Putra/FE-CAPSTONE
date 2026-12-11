@@ -138,15 +138,15 @@ function DetailBukuContent() {
         </div>
       ) : (
         <div className="border border-garis rounded-none p-7 sm:p-10 grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 items-center bg-white">
-          <div className="flex items-center justify-center">
+          <div className="w-full aspect-3/4 bg-gading border border-garis flex items-center justify-center overflow-hidden">
             {book.cover_url ? (
               <img
                 src={book.cover_url}
                 alt={book.judul}
-                className="max-w-full max-h-85 object-contain shadow-md"
+                className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-55 h-75 bg-violet/10 text-plum rounded-none flex items-center justify-center text-center p-4 font-semibold text-sm">
+              <div className="w-full h-full bg-violet/10 text-plum rounded-none flex items-center justify-center text-center p-4 font-semibold text-sm">
                 {book.judul}
               </div>
             )}
