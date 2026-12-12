@@ -16,9 +16,13 @@ const poppins = Poppins({
 
 export const metadata = {
   title: 'Yayasan Intan Mutia',
-  description: 'Bersama tumbuh, berani berprestasi.',
+  description: 'Olimpiade & Kompetisi Akademik Nasional Yayasan Intan Mutia',
+  icons: {
+    icon: '/aset/logo-imc.png',
+    shortcut: '/aset/logo-imc.png',
+    apple: '/aset/logo-imc.png',
+  },
 };
-
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={`${ebGaramond.variable} ${poppins.variable}`}>

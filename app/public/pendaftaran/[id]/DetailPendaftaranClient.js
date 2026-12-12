@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import BuktiPendaftaranTicket from '@/app/components/public/BuktiPendaftaranTicket';
 import { apiFetch } from '@/lib/api';
 
 function formatRupiah(val) {
@@ -207,13 +208,7 @@ export default function DetailPendaftaranClient({ id }) {
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center justify-center bg-plum hover:bg-magenta text-white px-4 py-2 rounded-none text-xs font-semibold uppercase tracking-wider cursor-pointer print:hidden min-h-12"
-              >
-                CETAK KARTU
-              </button>
+              <BuktiPendaftaranTicket registration={reg} event={reg.event} />
             </div>
 
             <div className="bg-violet/10 rounded-none p-6 my-5">
