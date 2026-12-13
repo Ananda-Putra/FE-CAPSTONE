@@ -27,11 +27,12 @@ function formatRentangTanggal(mulai, selesai) {
   return a === b ? a : `${a} - ${b}`;
 }
 
-function normalizeWa(raw) {
-  const digits = String(raw || '').replace(/\D/g, '');
-  if (digits.startsWith('08')) return `62${digits.slice(1)}`;
-  if (digits.startsWith('8')) return `62${digits}`;
-  return digits;
+function cleanName(value) {
+  return value.normalize('NFC').replace(/[^\p{L} ]/gu, '').trimStart();
+}
+
+function cleanSchool(value) {
+  return value.normalize('NFC').replace(/[^\p{L}0-9 ]/gu, '').trimStart();
 }
 
 function DetailEventContent() {
@@ -102,13 +103,22 @@ function DetailEventContent() {
     else router.push('/public/event');
   }
 
+  function handleWhatsAppChange(e) {
+    const digits = e.target.value.replace(/\D/g, '');
+    if (digits && digits !== '0' && !digits.startsWith('08')) {
+      setError('Nomor WhatsApp harus diawali 08.');
+      return;
+    }
+    setError('');
+    setForm({ ...form, no_whatsapp: digits });
+  }
+
   function handleFormNext(e) {
     e.preventDefault();
     setError('');
 
-    const waClean = normalizeWa(form.no_whatsapp);
-    if (!/^628\d{7,12}$/.test(waClean)) {
-      setError('Nomor WhatsApp tidak valid. Gunakan format 08xxx atau 628xxx (10–15 digit).');
+    if (!/^08\d{7,12}$/.test(form.no_whatsapp)) {
+      setError('Nomor WhatsApp harus diawali 08 dan terdiri dari 9–14 digit.');
       return;
     }
 
@@ -117,7 +127,6 @@ function DetailEventContent() {
       return;
     }
 
-    setForm((prev) => ({ ...prev, no_whatsapp: waClean }));
     setStep('confirm');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -133,7 +142,7 @@ function DetailEventContent() {
         asal_sekolah: form.asal_sekolah.trim(),
         nama_orang_tua: form.nama_orang_tua.trim(),
         jenjang: form.jenjang,
-        no_whatsapp: normalizeWa(form.no_whatsapp),
+        no_whatsapp: form.no_whatsapp.replace(/^0/, '62'),
       };
 
       const res = await apiFetch(`/events/${slug}/register`, {
@@ -352,7 +361,7 @@ function DetailEventContent() {
                         required
                         placeholder="Masukkan nama lengkap peserta"
                         value={form.nama_lengkap}
-                        onChange={(e) => setForm({ ...form, nama_lengkap: e.target.value })}
+                        onChange={(e) => setForm({ ...form, nama_lengkap: cleanName(e.target.value) })}
                         className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
@@ -383,7 +392,7 @@ function DetailEventContent() {
                         required
                         placeholder="Nama Sekolah"
                         value={form.asal_sekolah}
-                        onChange={(e) => setForm({ ...form, asal_sekolah: e.target.value })}
+                        onChange={(e) => setForm({ ...form, asal_sekolah: cleanSchool(e.target.value) })}
                         className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
@@ -418,7 +427,7 @@ function DetailEventContent() {
                         required
                         placeholder="Masukkan Nama Orang Tua / Wali"
                         value={form.nama_orang_tua}
-                        onChange={(e) => setForm({ ...form, nama_orang_tua: e.target.value })}
+                        onChange={(e) => setForm({ ...form, nama_orang_tua: cleanName(e.target.value) })}
                         className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
                     </div>
@@ -429,12 +438,14 @@ function DetailEventContent() {
                       </label>
                       <input
                         type="tel"
+                        inputMode="numeric"
                         required
-                        placeholder="08xx xxxx xxxx"
+                        placeholder="081234567890"
                         value={form.no_whatsapp}
-                        onChange={(e) => setForm({ ...form, no_whatsapp: e.target.value })}
+                        onChange={handleWhatsAppChange}
                         className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
+                      <span className="text-xs text-muted">Gunakan 9–14 digit, diawali 08.</span>
                     </div>
                   </div>
 

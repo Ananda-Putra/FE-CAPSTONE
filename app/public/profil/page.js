@@ -2,31 +2,12 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import AddressManager, { useAddresses } from '@/app/components/public/AddressManager';
 import { API_URL, apiFetch } from '@/lib/api';
-
-const LETTERS_ONLY_REGEX = /^[A-Za-z\s]+$/;
-const PHONE_REGEX = /^[0-9]{10,15}$/;
-const POSTAL_REGEX = /^[0-9]{5}$/;
-
-const EMPTY_ADDR_FORM = {
-  label: 'Rumah',
-  penerima: '',
-  no_hp: '',
-  provinsi: '',
-  kota: '',
-  kecamatan: '',
-  kode_pos: '',
-  alamat_lengkap: '',
-  is_default: false,
-};
 
 function formatRupiah(val) {
   return `Rp ${Number(val || 0).toLocaleString('id-ID')}`;
-}
-
-function sanitizeLetters(val) {
-  return val.replace(/[^A-Za-z\s]/g, '');
 }
 
 function sanitizeDigits(val, maxLen) {
@@ -42,31 +23,6 @@ function getErrorMessage(err, fallback) {
   return firstFieldError || err?.message || fallback;
 }
 
-function validateAddress(addr) {
-  if (!LETTERS_ONLY_REGEX.test(addr.penerima)) {
-    return 'Nama penerima hanya boleh berisi huruf dan spasi.';
-  }
-  if (!PHONE_REGEX.test(addr.no_hp)) {
-    return 'No. telepon hanya boleh berisi angka (10–15 digit).';
-  }
-  if (!LETTERS_ONLY_REGEX.test(addr.provinsi)) {
-    return 'Provinsi hanya boleh berisi huruf dan spasi.';
-  }
-  if (!LETTERS_ONLY_REGEX.test(addr.kota)) {
-    return 'Kota/Kabupaten hanya boleh berisi huruf dan spasi.';
-  }
-  if (!LETTERS_ONLY_REGEX.test(addr.kecamatan)) {
-    return 'Kecamatan hanya boleh berisi huruf dan spasi.';
-  }
-  if (!POSTAL_REGEX.test(addr.kode_pos)) {
-    return 'Kode pos harus berisi tepat 5 digit angka.';
-  }
-  if (!addr.alamat_lengkap) {
-    return 'Alamat lengkap wajib diisi.';
-  }
-  return null;
-}
-
 export default function ProfilAkunPage() {
   const router = useRouter();
 
@@ -76,34 +32,42 @@ export default function ProfilAkunPage() {
 
   const [profileForm, setProfileForm] = useState({ name: '', email: '', phone: '' });
   const [savingProfile, setSavingProfile] = useState(false);
+  const [savedEmail, setSavedEmail] = useState('');
+  const [emailOtp, setEmailOtp] = useState('');
+  const otpDialog = useRef(null);
+  const [otpMessage, setOtpMessage] = useState('');
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [otpCooldown, setOtpCooldown] = useState(0);
+  const newEmail = profileForm.email.trim().toLowerCase();
+  const emailChanged = newEmail !== savedEmail.toLowerCase();
+
+  useEffect(() => {
+    if (!otpCooldown) return;
+    const timer = setTimeout(() => setOtpCooldown((seconds) => seconds - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [otpCooldown]);
 
   const [registrations, setRegistrations] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [addresses, setAddresses] = useState([]);
+  const addressBook = useAddresses();
   const [downloadingCertId, setDownloadingCertId] = useState(null);
 
-  const [showAddrForm, setShowAddrForm] = useState(false);
-  const [savingAddr, setSavingAddr] = useState(false);
-  const [addrForm, setAddrForm] = useState(EMPTY_ADDR_FORM);
-
-  const loadAllData = useCallback(async () => {
+  useEffect(() => {
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
     if (!token) {
       router.replace('/auth/login');
       return;
     }
 
-    setLoading(true);
-    try {
-      const [meRes, regRes, ordRes, addrRes] = await Promise.all([
-        apiFetch('/me'),
-        apiFetch('/registrations').catch(() => ({ data: [] })),
-        apiFetch('/orders').catch(() => ({ data: [] })),
-        apiFetch('/addresses').catch(() => []),
-      ]);
-
+    Promise.all([
+      apiFetch('/me'),
+      apiFetch('/registrations').catch(() => ({ data: [] })),
+      apiFetch('/orders').catch(() => ({ data: [] })),
+    ]).then(([meRes, regRes, ordRes]) => {
       const u = meRes?.user || meRes || {};
       localStorage.setItem('user', JSON.stringify(u));
+      setSavedEmail(u.email || '');
+      setEmailOtp('');
       setProfileForm({
         name: u.name || '',
         email: u.email || '',
@@ -112,45 +76,82 @@ export default function ProfilAkunPage() {
 
       setRegistrations(Array.isArray(regRes) ? regRes : regRes?.data || []);
       setOrders(Array.isArray(ordRes) ? ordRes : ordRes?.data || []);
-      setAddresses(Array.isArray(addrRes) ? addrRes : addrRes?.data || []);
-    } catch {
+      setLoading(false);
+    }).catch(() => {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       router.replace('/auth/login');
-    } finally {
-      setLoading(false);
-    }
+    });
   }, [router]);
 
-  useEffect(() => {
-    loadAllData();
-  }, [loadAllData]);
+  async function handleSendEmailOtp() {
+    setSendingOtp(true);
+    setOtpMessage('');
+    try {
+      await apiFetch('/me/email-otp', {
+        method: 'POST',
+        body: JSON.stringify({ email: newEmail }),
+      });
+      setEmailOtp('');
+      setOtpCooldown(60);
+      setOtpMessage('Kode OTP telah dikirim dan berlaku selama 5 menit.');
+    } catch (err) {
+      if (err.status === 429 && err.data?.retry_after) setOtpCooldown(err.data.retry_after);
+      setOtpMessage(getErrorMessage(err, 'Gagal mengirim kode OTP.'));
+    } finally {
+      setSendingOtp(false);
+    }
+  }
 
-  async function handleUpdateProfile(e) {
+  async function handleUpdateProfile(e, verifying = false) {
     e.preventDefault();
-    setSavingProfile(true);
+    if (sendingOtp || savingProfile) return;
+    const name = normalizeSpaces(profileForm.name);
+    if (!/^[\p{L} ]+$/u.test(name)) {
+      setFeedback({ type: 'error', text: 'Nama lengkap hanya boleh berisi huruf dan spasi.' });
+      return;
+    }
+    if (profileForm.phone && !/^\d{1,20}$/.test(profileForm.phone)) {
+      setFeedback({ type: 'error', text: 'Nomor handphone hanya boleh berisi angka (maksimal 20 digit).' });
+      return;
+    }
     setFeedback({ type: '', text: '' });
+    if (emailChanged && !verifying) {
+      setOtpMessage('');
+      otpDialog.current.showModal();
+      return;
+    }
+    if (emailChanged && emailOtp.length !== 6) return;
+    setSavingProfile(true);
+    setOtpMessage('');
 
     try {
       const res = await apiFetch('/me', {
         method: 'PUT',
         body: JSON.stringify({
-          name: profileForm.name.trim(),
-          email: profileForm.email.trim(),
+          name,
+          ...(emailChanged && { email: newEmail, otp: emailOtp }),
           phone: profileForm.phone.trim() || null,
         }),
       });
       const updatedUser = res?.user || res;
       if (updatedUser) {
         localStorage.setItem('user', JSON.stringify(updatedUser));
+        setSavedEmail(updatedUser.email);
+        setProfileForm({
+          name: updatedUser.name,
+          email: updatedUser.email,
+          phone: updatedUser.phone || '',
+        });
+        setEmailOtp('');
       }
+      otpDialog.current?.close();
       window.dispatchEvent(new Event('auth-updated'));
       setFeedback({ type: 'success', text: 'Profil berhasil diperbarui.' });
     } catch (err) {
-      setFeedback({
-        type: 'error',
-        text: getErrorMessage(err, 'Gagal memperbarui profil.'),
-      });
+      const text = getErrorMessage(err, 'Gagal memperbarui profil.');
+      if (verifying) setOtpMessage(text);
+      else setFeedback({ type: 'error', text });
     } finally {
       setSavingProfile(false);
     }
@@ -190,74 +191,6 @@ export default function ProfilAkunPage() {
     }
   }
 
-  async function handleAddAddress(e) {
-    e.preventDefault();
-    setFeedback({ type: '', text: '' });
-
-    const cleaned = {
-      ...addrForm,
-      penerima: normalizeSpaces(addrForm.penerima),
-      no_hp: addrForm.no_hp.trim(),
-      provinsi: normalizeSpaces(addrForm.provinsi),
-      kota: normalizeSpaces(addrForm.kota),
-      kecamatan: normalizeSpaces(addrForm.kecamatan),
-      kode_pos: addrForm.kode_pos.trim(),
-      alamat_lengkap: addrForm.alamat_lengkap.trim(),
-    };
-
-    const validationError = validateAddress(cleaned);
-    if (validationError) {
-      setFeedback({ type: 'error', text: validationError });
-      return;
-    }
-
-    setSavingAddr(true);
-    try {
-      await apiFetch('/addresses', {
-        method: 'POST',
-        body: JSON.stringify(cleaned),
-      });
-      setShowAddrForm(false);
-      setAddrForm(EMPTY_ADDR_FORM);
-      setFeedback({ type: 'success', text: 'Alamat berhasil ditambahkan.' });
-      await loadAllData();
-    } catch (err) {
-      setFeedback({
-        type: 'error',
-        text: getErrorMessage(err, 'Gagal menambah alamat.'),
-      });
-    } finally {
-      setSavingAddr(false);
-    }
-  }
-
-  async function handleSetDefaultAddress(addrId) {
-    setFeedback({ type: '', text: '' });
-    try {
-      await apiFetch(`/addresses/${addrId}/default`, { method: 'PATCH' });
-      await loadAllData();
-    } catch (err) {
-      setFeedback({
-        type: 'error',
-        text: getErrorMessage(err, 'Gagal mengatur alamat utama.'),
-      });
-    }
-  }
-
-  async function handleDeleteAddress(addrId) {
-    if (!window.confirm('Hapus alamat ini?')) return;
-    setFeedback({ type: '', text: '' });
-    try {
-      await apiFetch(`/addresses/${addrId}`, { method: 'DELETE' });
-      await loadAllData();
-    } catch (err) {
-      setFeedback({
-        type: 'error',
-        text: getErrorMessage(err, 'Gagal menghapus alamat.'),
-      });
-    }
-  }
-
   return (
     <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
@@ -277,7 +210,7 @@ export default function ProfilAkunPage() {
           { key: 'profil', label: 'Data Diri' },
           { key: 'event', label: `Event Saya (${registrations.length})` },
           { key: 'pesanan', label: `Pesanan Buku (${orders.length})` },
-          { key: 'alamat', label: `Alamat (${addresses.length})` },
+          { key: 'alamat', label: `Alamat (${addressBook.addresses.length})` },
         ].map((t) => (
           <button
             key={t.key}
@@ -319,33 +252,53 @@ export default function ProfilAkunPage() {
               <h2 className="text-lg font-semibold text-plum mb-5">Informasi Akun</h2>
               <form onSubmit={handleUpdateProfile} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Nama Lengkap</label>
+                  <label htmlFor="profile-name" className="block text-xs font-semibold text-muted mb-1">Nama Lengkap</label>
                   <input
+                    id="profile-name"
                     type="text"
                     required
+                    maxLength={255}
+                    disabled={savingProfile}
+                    autoComplete="name"
                     value={profileForm.name}
-                    onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                    onChange={(e) => setProfileForm({
+                      ...profileForm,
+                      name: e.target.value.normalize('NFC').replace(/[^\p{L} ]/gu, '').trimStart(),
+                    })}
                     className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Email</label>
+                  <label htmlFor="profile-email" className="block text-xs font-semibold text-muted mb-1">Email</label>
                   <input
+                    id="profile-email"
+                    name="email"
                     type="email"
                     required
+                    maxLength={255}
+                    autoComplete="email"
+                    disabled={savingProfile || sendingOtp}
                     value={profileForm.email}
-                    onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+                    onChange={(e) => {
+                      setProfileForm({ ...profileForm, email: e.target.value });
+                      setEmailOtp('');
+                      setFeedback({ type: '', text: '' });
+                    }}
                     className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">
+                  <label htmlFor="profile-phone" className="block text-xs font-semibold text-muted mb-1">
                     No. Handphone / WhatsApp
                   </label>
                   <input
-                    type="text"
+                    id="profile-phone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    disabled={savingProfile}
                     value={profileForm.phone}
-                    onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
+                    onChange={(e) => setProfileForm({ ...profileForm, phone: sanitizeDigits(e.target.value, 20) })}
                     className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
                   />
                 </div>
@@ -359,6 +312,65 @@ export default function ProfilAkunPage() {
                 </button>
               </form>
             </div>
+          )}
+
+          {tab === 'profil' && emailChanged && (
+            <dialog
+              ref={otpDialog}
+              aria-labelledby="otp-title"
+              onCancel={(e) => { if (savingProfile) e.preventDefault(); }}
+              onClose={() => setEmailOtp('')}
+              className="m-auto w-full max-w-sm border border-garis bg-white p-6 backdrop:bg-black/40"
+            >
+              <form onSubmit={(e) => handleUpdateProfile(e, true)} className="space-y-4">
+                <h2 id="otp-title" className="text-lg font-semibold text-plum">Verifikasi Perubahan Email</h2>
+                <p className="text-xs text-muted leading-relaxed break-words">
+                  Kirim kode ke email lama <strong>{savedEmail}</strong> untuk menyetujui perubahan ke <strong>{newEmail}</strong>.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleSendEmailOtp}
+                  disabled={savingProfile || sendingOtp || otpCooldown > 0}
+                  className="text-xs font-semibold text-magenta cursor-pointer disabled:opacity-50"
+                >
+                  {sendingOtp ? 'MENGIRIM...' : otpCooldown ? `KIRIM ULANG (${otpCooldown}s)` : 'KIRIM OTP'}
+                </button>
+                <div>
+                  <label htmlFor="profile-otp" className="block text-xs font-semibold text-muted mb-1">Kode OTP</label>
+                  <input
+                    id="profile-otp"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    required
+                    pattern="[0-9]{6}"
+                    placeholder="6 digit OTP"
+                    disabled={savingProfile || sendingOtp}
+                    value={emailOtp}
+                    onChange={(e) => setEmailOtp(sanitizeDigits(e.target.value, 6))}
+                    className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-xs"
+                  />
+                </div>
+                {otpMessage && <p role="status" className="text-xs text-plum">{otpMessage}</p>}
+                <div className="flex justify-end gap-4">
+                  <button
+                    type="button"
+                    disabled={savingProfile}
+                    onClick={() => otpDialog.current.close()}
+                    className="text-xs font-semibold text-muted cursor-pointer"
+                  >
+                    BATAL
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingProfile || sendingOtp || emailOtp.length !== 6}
+                    className="min-h-12 bg-plum hover:bg-magenta text-white px-6 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  >
+                    {savingProfile ? 'MENYIMPAN...' : 'VERIFIKASI & SIMPAN'}
+                  </button>
+                </div>
+              </form>
+            </dialog>
           )}
 
           {/* TAB 2: EVENT SAYA & SERTIFIKAT */}
@@ -453,162 +465,7 @@ export default function ProfilAkunPage() {
           )}
 
           {/* TAB 4: ALAMAT PENGIRIMAN */}
-          {tab === 'alamat' && (
-            <div>
-              <div className="mb-4">
-                <button
-                  type="button"
-                  onClick={() => setShowAddrForm(!showAddrForm)}
-                  className="inline-flex items-center justify-center bg-plum text-white px-5 py-2.5 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
-                >
-                  {showAddrForm ? 'Tutup Form' : '+ Tambah Alamat'}
-                </button>
-              </div>
-
-              {showAddrForm && (
-                <form
-                  onSubmit={handleAddAddress}
-                  className="border border-garis rounded-none p-7 bg-white mb-6 space-y-3 max-w-162.5"
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="text"
-                      required
-                      placeholder="Nama Penerima *"
-                      value={addrForm.penerima}
-                      onChange={(e) =>
-                        setAddrForm({ ...addrForm, penerima: sanitizeLetters(e.target.value) })
-                      }
-                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
-                    />
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      maxLength={15}
-                      required
-                      placeholder="No. Telepon (10–15 angka) *"
-                      value={addrForm.no_hp}
-                      onChange={(e) =>
-                        setAddrForm({ ...addrForm, no_hp: sanitizeDigits(e.target.value, 15) })
-                      }
-                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
-                    />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="text"
-                      required
-                      placeholder="Provinsi *"
-                      value={addrForm.provinsi}
-                      onChange={(e) =>
-                        setAddrForm({ ...addrForm, provinsi: sanitizeLetters(e.target.value) })
-                      }
-                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
-                    />
-                    <input
-                      type="text"
-                      required
-                      placeholder="Kota / Kabupaten *"
-                      value={addrForm.kota}
-                      onChange={(e) =>
-                        setAddrForm({ ...addrForm, kota: sanitizeLetters(e.target.value) })
-                      }
-                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
-                    />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="text"
-                      required
-                      placeholder="Kecamatan *"
-                      value={addrForm.kecamatan}
-                      onChange={(e) =>
-                        setAddrForm({ ...addrForm, kecamatan: sanitizeLetters(e.target.value) })
-                      }
-                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
-                    />
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={5}
-                      required
-                      placeholder="Kode Pos (5 digit) *"
-                      value={addrForm.kode_pos}
-                      onChange={(e) =>
-                        setAddrForm({ ...addrForm, kode_pos: sanitizeDigits(e.target.value, 5) })
-                      }
-                      className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
-                    />
-                  </div>
-                  <textarea
-                    rows={2}
-                    required
-                    placeholder="Alamat Lengkap (Jalan, RT/RW, Nomor Rumah) *"
-                    value={addrForm.alamat_lengkap}
-                    onChange={(e) => setAddrForm({ ...addrForm, alamat_lengkap: e.target.value })}
-                    className="min-h-12 w-full px-3 py-2 border border-garis rounded-none text-xs"
-                  />
-                  <button
-                    type="submit"
-                    disabled={savingAddr}
-                    className="inline-flex items-center justify-center bg-jingga text-white px-5 py-2.5 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
-                  >
-                    {savingAddr ? 'Menyimpan...' : 'Simpan Alamat'}
-                  </button>
-                </form>
-              )}
-
-              {addresses.length === 0 && !showAddrForm ? (
-                <div className="border border-garis rounded-none p-10 text-center text-sm text-muted bg-white">
-                  Belum ada alamat pengiriman tersimpan.
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {addresses.map((addr) => (
-                    <div
-                      key={addr.id}
-                      className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <strong className="text-sm text-plum">{addr.penerima}</strong>
-                          <span className="text-xs text-muted">({addr.no_hp})</span>
-                          {addr.is_default && (
-                            <span className="bg-sukses/20 text-sukses text-[0.68rem] font-semibold px-2 py-0.5 rounded-full">
-                              Utama
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-muted mt-1">
-                          {addr.alamat_lengkap}, {addr.kecamatan}, {addr.kota}, {addr.provinsi}{' '}
-                          {addr.kode_pos}
-                        </p>
-                      </div>
-
-                      <div className="flex gap-2">
-                        {!addr.is_default && (
-                          <button
-                            type="button"
-                            onClick={() => handleSetDefaultAddress(addr.id)}
-                            className="inline-flex items-center justify-center border border-garis px-3 py-1.5 rounded-none text-xs font-semibold text-muted cursor-pointer min-h-12"
-                          >
-                            Jadikan Utama
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteAddress(addr.id)}
-                          className="inline-flex items-center justify-center border border-error text-error px-3 py-1.5 rounded-none text-xs font-semibold cursor-pointer min-h-12"
-                        >
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+          {tab === 'alamat' && <AddressManager {...addressBook} />}
         </>
       )}
     </div>

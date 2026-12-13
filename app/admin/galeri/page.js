@@ -22,24 +22,16 @@ export default function AdminGaleriPage() {
   // State Modal & Form Upload
   const [showModal, setShowModal] = useState(false);
   const [judul, setJudul] = useState('');
-  const [urutan, setUrutan] = useState(0);
+  const nextOrder = galleries.reduce((max, item) => Math.max(max, Number(item.urutan) || 0), 0) + 1;
   const [isActive, setIsActive] = useState(true);
   const [fileGambar, setFileGambar] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
 
-  const loadGalleries = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const res = await apiFetch(`/admin/galleries?_t=${Date.now()}`, {
-        cache: 'no-store',
-      });
-      setGalleries(extractList(res));
-    } catch (err) {
-      setError(err.message || 'Gagal memuat data galeri.');
-    } finally {
-      setLoading(false);
-    }
+  const loadGalleries = useCallback(() => {
+    return apiFetch('/admin/galleries')
+      .then((res) => setGalleries(extractList(res)))
+      .catch((err) => setError(err.message || 'Gagal memuat data galeri.'))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -57,7 +49,6 @@ export default function AdminGaleriPage() {
 
   function resetForm() {
     setJudul('');
-    setUrutan(0);
     setIsActive(true);
     setFileGambar(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -86,19 +77,14 @@ export default function AdminGaleriPage() {
       const formData = new FormData();
       if (judul.trim()) formData.append('judul', judul.trim());
       formData.append('gambar', fileGambar);
-      formData.append('urutan', String(Number(urutan) || 0));
       formData.append('is_active', isActive ? '1' : '0');
 
-      const createdRes = await apiFetch('/admin/galleries', {
+      await apiFetch('/admin/galleries', {
         method: 'POST',
         body: formData,
       });
 
-      const createdItem = createdRes?.data || createdRes?.gallery || createdRes;
-      if (createdItem?.id) {
-        setGalleries((prev) => [createdItem, ...prev]);
-      }
-
+      setLoading(true);
       setShowModal(false);
       resetForm();
       setSuccess('Foto galeri berhasil ditambahkan.');
@@ -121,7 +107,7 @@ export default function AdminGaleriPage() {
       await apiFetch(`/admin/galleries/${item.id}`, {
         method: 'DELETE',
       });
-      setGalleries((prev) => prev.filter((g) => g.id !== item.id));
+      setLoading(true);
       setSuccess('Foto galeri berhasil dihapus.');
       await loadGalleries();
     } catch (err) {
@@ -146,6 +132,7 @@ export default function AdminGaleriPage() {
         <button
           type="button"
           onClick={openModal}
+          disabled={loading || deletingId !== null}
           className="inline-flex items-center justify-center w-full sm:w-auto bg-[#24143a] hover:bg-[#331b57] text-white px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider cursor-pointer"
         >
           + Tambah Foto
@@ -211,14 +198,14 @@ export default function AdminGaleriPage() {
                       {item.judul || 'Tanpa Keterangan'}
                     </h3>
                     <span className="text-[0.72rem] text-[#6b7280]">
-                      Urutan tampil: {item.urutan ?? 0}
+                      Urutan tampil: {item.urutan}
                     </span>
                   </div>
                 </div>
 
                 <button
                   type="button"
-                  disabled={deletingId === item.id}
+                  disabled={deletingId !== null}
                   onClick={() => handleDelete(item)}
                   className="mt-auto w-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 py-2 rounded-[5px] text-xs font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
                 >
@@ -282,15 +269,15 @@ export default function AdminGaleriPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 <div>
-                  <label className="block text-xs font-bold text-[#374151] mb-1">
-                    Urutan Tampil
+                  <label htmlFor="gallery-order" className="block text-xs font-bold text-[#374151] mb-1">
+                    Urutan Tampil (Otomatis)
                   </label>
                   <input
+                    id="gallery-order"
                     type="number"
-                    min="0"
-                    value={urutan}
-                    onChange={(e) => setUrutan(e.target.value)}
-                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-md text-xs focus:outline-none focus:border-[#24143a]"
+                    readOnly
+                    value={nextOrder}
+                    className="w-full px-3 py-2.5 border border-[#d1d5db] rounded-md text-xs bg-[#f3f4f6] text-[#6b7280] cursor-default"
                   />
                 </div>
 
