@@ -81,7 +81,7 @@ export default function OrderDetailModal({ orderId, shipping, onClose, onShip })
         <div className="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-bold text-pink uppercase">Detail Pesanan</p>
-            <h2 className="font-serif-custom text-lg font-semibold break-words">
+            <h2 className="font-serif-custom text-lg font-semibold wrap-break-word">
               {order ? order.kode : `Order #${orderId}`}
             </h2>
           </div>

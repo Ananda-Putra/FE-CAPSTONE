@@ -222,7 +222,7 @@ export default function PenggunaPage() {
         ) : users.length === 0 ? (
           <p className="p-6 text-sm text-textGray font-body">Belum ada pengguna pada filter yang dipilih.</p>
         ) : (
-          <table className="w-full min-w-[860px] text-left border-collapse">
+          <table className="w-full min-w-215 text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Nama & Email</th>

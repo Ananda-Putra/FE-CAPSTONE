@@ -154,7 +154,7 @@ export default function PublicLandingPage() {
     <div className="min-h-screen bg-gading text-plum">
       {/* 1. HERO SECTION (IDENTIK UNTUK GUEST & USER LOGIN) */}
       <section className="bg-gading border-b border-garis">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase mb-5">
               YAYASAN INTAN MUTIA
@@ -190,7 +190,7 @@ export default function PublicLandingPage() {
 
       {/* 2. EVENT SECTION (GET /events) */}
       <section className="bg-white">
-        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-24 max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase block mb-1.5">
@@ -298,7 +298,7 @@ export default function PublicLandingPage() {
 
       {/* 3. TOKO SECTION (GET /books) */}
       <section className="bg-white border-t border-garis">
-        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-24 max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 mb-9">
             <div>
               <span className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase block mb-1.5">
@@ -432,7 +432,7 @@ export default function PublicLandingPage() {
 
       {/* 4. DOKUMENTASI / NOMINASI SECTION (GET /galleries) */}
       <section className="bg-white border-t border-garis">
-        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-24 max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-[11px] font-semibold tracking-[0.18em] text-magenta uppercase block mb-1.5">
@@ -489,7 +489,7 @@ export default function PublicLandingPage() {
 
       {/* 5. FASILITAS LAYANAN */}
       <section className="bg-white border-t border-garis">
-        <div className="py-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="py-24 max-w-300 mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif-custom text-3xl sm:text-[38px] font-semibold text-plum tracking-[-0.015em] mb-3">
             Fasilitas Layanan
           </h2>
@@ -524,7 +524,7 @@ export default function PublicLandingPage() {
 
       {/* 6. BANNER PROMOSI OLIMPIADE DENGAN MASKOT */}
       <section className="bg-white">
-        <div className="py-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-10 max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white border border-garis px-8 py-12 sm:px-14 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="w-full md:w-1/4 flex justify-center">
               <img
@@ -570,12 +570,12 @@ export default function PublicLandingPage() {
       {/* 7. TENTANG KAMI & STATISTIK */}
       <section className="bg-white border-t border-garis">
         {/* Judul Section */}
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+        <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
           <h2 className="font-serif-custom text-[22px] sm:text-[26px] font-semibold text-plum tracking-[-0.01em] mb-3">
             Tentang Kami
           </h2>
           <div className="w-52 h-px bg-plum mx-auto mb-4" />
-          <p className="text-[12px] text-muted leading-[1.7] max-w-[1060px] mx-auto">
+          <p className="text-[12px] text-muted leading-[1.7] max-w-265 mx-auto">
             Mengenal lebih dekat{' '}
             <span className="font-semibold text-plum">YAYASAN INTAN MUTIA</span> sebagai wadah
             pendidikan dan kompetisi untuk mendukung potensi serta prestasi generasi muda Indonesia.
@@ -584,7 +584,7 @@ export default function PublicLandingPage() {
 
         {/* Blok Pink */}
         <div className="bg-magenta/10">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="flex items-start justify-between gap-6 mb-3">
               <span className="font-serif-custom italic text-magenta text-[18px] leading-none">
                 Tentang Kami
@@ -596,10 +596,10 @@ export default function PublicLandingPage() {
                 Selengkapnya
               </Link>
             </div>
-            <h3 className="font-serif-custom text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-plum leading-[1.08] tracking-[-0.01em] mb-5 max-w-[470px]">
+            <h3 className="font-serif-custom text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-plum leading-[1.08] tracking-[-0.01em] mb-5 max-w-117.5">
               Bersama tumbuh, berani berprestasi.
             </h3>
-            <p className="text-[14px] text-muted leading-[1.75] max-w-[470px]">
+            <p className="text-[14px] text-muted leading-[1.75] max-w-117.5">
               Kami mendampingi setiap langkah putra-putri bangsa untuk menemukan potensi terbaik
               mereka melintasi berbagai cabang perlombaan nasional.
             </p>
@@ -607,7 +607,7 @@ export default function PublicLandingPage() {
         </div>
 
         {/* Statistik */}
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-7">
             {STATS.map((stat) => (
               <div key={stat.label + stat.value} className="bg-white border border-garis px-7 py-7">

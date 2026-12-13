@@ -106,7 +106,7 @@ export default function Footer() {
     <footer className="bg-white border-t border-garis text-plum">
       {/* Baris Partner Kami (Tampil untuk Guest & User Login) */}
       <div
-        className={`max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center border-b border-garis ${
+        className={`max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center border-b border-garis ${
           hidePartnersOnMobile ? 'hidden sm:block' : ''
         }`}
       >
@@ -131,7 +131,7 @@ export default function Footer() {
       </div>
 
       {/* Baris Informasi & Kontak Yayasan */}
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
           {/* Kolom 1: Logo Yayasan */}
           <div className="lg:col-span-3">
@@ -205,7 +205,7 @@ export default function Footer() {
 
       {/* Baris Copyright */}
       <div className="bg-plum">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-[11px] text-white/70">
+        <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-[11px] text-white/70">
           © 2026 Yayasan Intan Mutia. Seluruh hak cipta dilindungi.
         </div>
       </div>

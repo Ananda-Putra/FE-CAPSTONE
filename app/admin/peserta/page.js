@@ -289,7 +289,7 @@ function PesertaContent() {
         ) : registrations.length === 0 ? (
           <p className="p-6 text-sm text-textGray font-body">Belum ada peserta pada filter yang dipilih.</p>
         ) : (
-          <table className="w-full min-w-[900px] text-left border-collapse">
+          <table className="w-full min-w-225 text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode Daftar</th>

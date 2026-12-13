@@ -92,7 +92,7 @@ export default function KoleksiBukuPage() {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       {/* Header & Pencarian */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-9">
         <div>

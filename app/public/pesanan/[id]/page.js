@@ -211,7 +211,7 @@ function DetailPesananContent() {
   const isShippedOrMore = order && ['dikirim', 'selesai'].includes(order.status);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       {error && (
         <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
@@ -413,7 +413,7 @@ export default function DetailPesananPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+        <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
           <p className="text-sm text-muted">Memuat status pesanan...</p>
         </div>
       }

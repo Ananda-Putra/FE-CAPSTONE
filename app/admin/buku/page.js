@@ -131,7 +131,7 @@ export default function BookListPage() {
         ) : books.length === 0 ? (
           <p className="p-6 text-sm text-textGray font-body">Belum ada buku yang sesuai dengan pencarian.</p>
         ) : (
-          <table className="w-full min-w-[760px] text-left border-collapse">
+          <table className="w-full min-w-190 text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Buku</th>

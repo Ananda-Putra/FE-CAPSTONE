@@ -193,7 +193,7 @@ export default function NilaiTab({ eventId, subjects, loadingSubjects }) {
             Belum ada peserta berstatus <strong>Lunas</strong> pada mata pelajaran ini.
           </p>
         ) : (
-          <table className="w-full min-w-[760px] text-left border-collapse">
+          <table className="w-full min-w-190 text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode</th>

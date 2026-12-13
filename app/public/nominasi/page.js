@@ -112,21 +112,21 @@ export default function NominasiJuaraPage() {
     <>
       {/* Hero */}
       <section className="bg-violet/10 py-12 px-5">
-        <div className="max-w-[1200px] mx-auto">
+        <div className="max-w-300 mx-auto">
           <span className="font-serif-custom italic text-magenta text-[18px] leading-none block mb-2">
             Nominasi &amp; Prestasi
           </span>
           <h1 className="font-serif-custom text-[32px] sm:text-[44px] font-semibold text-plum tracking-[-0.01em] mb-3 leading-[1.08]">
             Daftar Para Juara
           </h1>
-          <p className="text-muted text-[14px] leading-[1.75] max-w-[560px]">
+          <p className="text-muted text-[14px] leading-[1.75] max-w-140">
             Apresiasi resmi bagi para peserta berprestasi dalam kompetisi pendidikan Yayasan Intan
             Mutia.
           </p>
         </div>
       </section>
 
-      <div className="max-w-[1200px] mx-auto px-5 pt-8 pb-20">
+      <div className="max-w-300 mx-auto px-5 pt-8 pb-20">
         {/* Filter Bar */}
         <div className="border border-garis rounded-none p-5 bg-white mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>

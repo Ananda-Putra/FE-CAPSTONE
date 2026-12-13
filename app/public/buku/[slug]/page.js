@@ -100,7 +100,7 @@ function DetailBukuContent() {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       <button
         type="button"
         onClick={() => router.push('/public/buku')}
@@ -247,7 +247,7 @@ export default function DetailBukuPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+        <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
           <p className="text-sm text-muted">Memuat detail buku...</p>
         </div>
       }

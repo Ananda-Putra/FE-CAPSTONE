@@ -5,66 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 
-const LETTERS_ONLY_REGEX = /^[A-Za-z\s]+$/;
-const PHONE_REGEX = /^[0-9]{10,15}$/;
-const POSTAL_REGEX = /^[0-9]{5}$/;
-
-const EMPTY_ADDR_FORM = {
-  label: 'Rumah',
-  penerima: '',
-  no_hp: '',
-  provinsi: '',
-  kota: '',
-  kecamatan: '',
-  kode_pos: '',
-  alamat_lengkap: '',
-  is_default: false,
-};
-
 function formatRupiah(val) {
   return `Rp ${Number(val || 0).toLocaleString('id-ID')}`;
-}
-
-function sanitizeLetters(val) {
-  return val.replace(/[^A-Za-z\s]/g, '');
-}
-
-function sanitizeDigits(val, maxLen) {
-  return val.replace(/\D/g, '').slice(0, maxLen);
-}
-
-function normalizeSpaces(val) {
-  return val.replace(/\s+/g, ' ').trim();
 }
 
 function getErrorMessage(err, fallback) {
   const firstFieldError = err?.errors ? Object.values(err.errors).flat()[0] : null;
   return firstFieldError || err?.message || fallback;
-}
-
-function validateAddress(addr) {
-  if (!LETTERS_ONLY_REGEX.test(addr.penerima)) {
-    return 'Nama penerima hanya boleh berisi huruf dan spasi.';
-  }
-  if (!PHONE_REGEX.test(addr.no_hp)) {
-    return 'No. telepon hanya boleh berisi angka (10–15 digit).';
-  }
-  if (!LETTERS_ONLY_REGEX.test(addr.provinsi)) {
-    return 'Provinsi hanya boleh berisi huruf dan spasi.';
-  }
-  if (!LETTERS_ONLY_REGEX.test(addr.kota)) {
-    return 'Kota/Kabupaten hanya boleh berisi huruf dan spasi.';
-  }
-  if (!LETTERS_ONLY_REGEX.test(addr.kecamatan)) {
-    return 'Kecamatan hanya boleh berisi huruf dan spasi.';
-  }
-  if (!POSTAL_REGEX.test(addr.kode_pos)) {
-    return 'Kode pos harus berisi tepat 5 digit angka.';
-  }
-  if (!addr.alamat_lengkap) {
-    return 'Alamat lengkap wajib diisi.';
-  }
-  return null;
 }
 
 function KeranjangCheckoutContent() {
@@ -89,12 +36,6 @@ function KeranjangCheckoutContent() {
   const [busyItemId, setBusyItemId] = useState(null);
   const [submittingCheckout, setSubmittingCheckout] = useState(false);
   const [error, setError] = useState('');
-
-  // Modal Tambah Alamat
-  const [showAddressModal, setShowAddressModal] = useState(false);
-  const [savingAddress, setSavingAddress] = useState(false);
-  const [addrError, setAddrError] = useState('');
-  const [addrForm, setAddrForm] = useState(EMPTY_ADDR_FORM);
 
   const loadAddresses = useCallback(async () => {
     try {
@@ -236,22 +177,6 @@ function KeranjangCheckoutContent() {
     );
   }
 
-  function openAddressModal() {
-    setAddrError('');
-    setShowAddressModal(true);
-  }
-
-  function closeAddressModal() {
-    if (savingAddress) return;
-    setAddrError('');
-    setShowAddressModal(false);
-  }
-
-  function updateAddrField(field, value) {
-    setAddrForm((prev) => ({ ...prev, [field]: value }));
-    if (addrError) setAddrError('');
-  }
-
   async function handleUpdateQty(item, newQty) {
     if (newQty < 1) {
       return handleRemoveItem(item.id);
@@ -324,46 +249,6 @@ function KeranjangCheckoutContent() {
     }
   }
 
-  async function handleCreateAddress(e) {
-    e.preventDefault();
-    setAddrError('');
-
-    const cleaned = {
-      ...addrForm,
-      penerima: normalizeSpaces(addrForm.penerima),
-      no_hp: addrForm.no_hp.trim(),
-      provinsi: normalizeSpaces(addrForm.provinsi),
-      kota: normalizeSpaces(addrForm.kota),
-      kecamatan: normalizeSpaces(addrForm.kecamatan),
-      kode_pos: addrForm.kode_pos.trim(),
-      alamat_lengkap: addrForm.alamat_lengkap.trim(),
-    };
-
-    const validationError = validateAddress(cleaned);
-    if (validationError) {
-      setAddrError(validationError);
-      return;
-    }
-
-    setSavingAddress(true);
-    try {
-      const res = await apiFetch('/addresses', {
-        method: 'POST',
-        body: JSON.stringify(cleaned),
-      });
-      const created = res?.address || res;
-      await loadAddresses();
-      if (created?.id) setSelectedAddressId(created.id);
-      setShowAddressModal(false);
-      setAddrError('');
-      setAddrForm(EMPTY_ADDR_FORM);
-    } catch (err) {
-      setAddrError(getErrorMessage(err, 'Gagal menyimpan alamat baru.'));
-    } finally {
-      setSavingAddress(false);
-    }
-  }
-
   async function handleCheckoutSubmit() {
     if (!selectedAddressId) {
       setError('Pilih alamat pengiriman terlebih dahulu.');
@@ -409,7 +294,7 @@ function KeranjangCheckoutContent() {
   const selectedAddress = addresses.find((a) => a.id === selectedAddressId);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       {/* Stepper Bar (Untuk Alamat & Tinjau Pesanan) */}
       {(step === 'address' || step === 'review') && (
         <div className="mb-8">
@@ -691,13 +576,12 @@ function KeranjangCheckoutContent() {
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  onClick={openAddressModal}
+                <Link
+                  href="/public/alamat"
                   className="inline-flex items-center justify-center border border-garis bg-white text-muted px-6 py-3.5 rounded-none text-[0.8rem] font-semibold tracking-[0.5px] uppercase hover:bg-gading mb-5 cursor-pointer min-h-12"
                 >
-                  TAMBAH ALAMAT BARU
-                </button>
+                  KELOLA ALAMAT
+                </Link>
 
                 <button
                   type="button"
@@ -793,148 +677,6 @@ function KeranjangCheckoutContent() {
           </div>
         </>
       )}
-
-      {/* MODAL TAMBAH ALAMAT BARU */}
-      {showAddressModal && (
-        <div
-          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
-          onClick={closeAddressModal}
-        >
-          <div
-            className="bg-white rounded-none p-6 sm:p-8 w-full max-w-150 max-h-[90vh] overflow-y-auto shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h2 className="text-2xl font-semibold text-plum mb-4">Tambah Alamat</h2>
-
-            {addrError && (
-              <div
-                role="alert"
-                className="min-h-12 mb-4 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold"
-              >
-                {addrError}
-              </div>
-            )}
-
-            <form onSubmit={handleCreateAddress} className="space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">
-                    Nama Penerima *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={addrForm.penerima}
-                    onChange={(e) => updateAddrField('penerima', sanitizeLetters(e.target.value))}
-                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Telepon *</label>
-                  <input
-                    type="tel"
-                    inputMode="numeric"
-                    maxLength={15}
-                    required
-                    placeholder="10–15 digit angka"
-                    value={addrForm.no_hp}
-                    onChange={(e) => updateAddrField('no_hp', sanitizeDigits(e.target.value, 15))}
-                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Provinsi *</label>
-                  <input
-                    type="text"
-                    required
-                    value={addrForm.provinsi}
-                    onChange={(e) => updateAddrField('provinsi', sanitizeLetters(e.target.value))}
-                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Kota *</label>
-                  <input
-                    type="text"
-                    required
-                    value={addrForm.kota}
-                    onChange={(e) => updateAddrField('kota', sanitizeLetters(e.target.value))}
-                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Kecamatan *</label>
-                  <input
-                    type="text"
-                    required
-                    value={addrForm.kecamatan}
-                    onChange={(e) => updateAddrField('kecamatan', sanitizeLetters(e.target.value))}
-                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-muted mb-1">Kode Pos *</label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={5}
-                    required
-                    placeholder="5 digit angka"
-                    value={addrForm.kode_pos}
-                    onChange={(e) => updateAddrField('kode_pos', sanitizeDigits(e.target.value, 5))}
-                    className="min-h-12 w-full px-3 py-2.5 border border-garis rounded-none text-xs"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-muted mb-1">
-                  Alamat Lengkap *
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={addrForm.alamat_lengkap}
-                  onChange={(e) => updateAddrField('alamat_lengkap', e.target.value)}
-                  className="min-h-12 w-full px-3 py-2 border border-garis rounded-none text-xs"
-                />
-              </div>
-
-              <label className="flex items-center gap-2 text-xs text-muted pt-1">
-                <input
-                  type="checkbox"
-                  checked={addrForm.is_default}
-                  onChange={(e) => updateAddrField('is_default', e.target.checked)}
-                />
-                Jadikan Alamat Utama
-              </label>
-
-              <div className="flex justify-end gap-3 pt-4">
-                <button
-                  type="button"
-                  onClick={closeAddressModal}
-                  className="inline-flex items-center justify-center px-6 py-2.5 border border-garis rounded-none text-xs font-semibold uppercase text-muted cursor-pointer min-h-12"
-                >
-                  BATAL
-                </button>
-                <button
-                  type="submit"
-                  disabled={savingAddress}
-                  className="inline-flex items-center justify-center px-6 py-2.5 bg-plum text-white rounded-none text-xs font-semibold uppercase cursor-pointer disabled:opacity-50 min-h-12"
-                >
-                  {savingAddress ? 'MENYIMPAN...' : 'SIMPAN'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -943,7 +685,7 @@ export default function KeranjangCheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+        <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
           <p className="text-sm text-muted">Memuat halaman...</p>
         </div>
       }

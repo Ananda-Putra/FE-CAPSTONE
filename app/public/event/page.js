@@ -71,7 +71,7 @@ export default function EventCatalogPage() {
   }, [loadEvents]);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       <header className="mb-9">
         <span className="font-serif-custom italic text-magenta text-[18px] leading-none block mb-2">
           Event

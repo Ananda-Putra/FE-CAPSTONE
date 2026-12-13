@@ -10,7 +10,7 @@ export default function DetailPendaftaranPage({ params }) {
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+        <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
           <p className="text-sm text-muted text-center">Memuat data pendaftaran...</p>
         </div>
       }

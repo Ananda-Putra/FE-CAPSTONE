@@ -70,7 +70,7 @@ export default function UserDetailModal({ userId, onClose }) {
         <div className="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-bold text-pink uppercase">Detail Pengguna</p>
-            <h2 className="font-serif-custom text-lg font-semibold break-words">{user ? user.name : `User #${userId}`}</h2>
+            <h2 className="font-serif-custom text-lg font-semibold wrap-break-word">{user ? user.name : `User #${userId}`}</h2>
           </div>
 
           <div className="flex items-center gap-3">

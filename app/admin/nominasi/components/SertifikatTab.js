@@ -532,7 +532,7 @@ export default function SertifikatTab({ eventId, subjects, loadingSubjects }) {
             Belum ada sertifikat digenerate untuk mata pelajaran & jenjang ini.
           </p>
         ) : (
-          <table className="w-full min-w-[820px] text-left border-collapse">
+          <table className="w-full min-w-205 text-left border-collapse">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-wider text-textGray bg-[#fafafa]">
                 <th className="py-3 px-4 font-semibold">Kode</th>

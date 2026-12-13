@@ -79,12 +79,12 @@ export default function TentangKamiPage() {
     <>
       {/* Page Header */}
       <section className="bg-white border-b border-garis">
-        <div className="max-w-[1200px] mx-auto px-5 py-10 text-center">
+        <div className="max-w-300 mx-auto px-5 py-10 text-center">
           <h1 className="font-serif-custom text-[22px] sm:text-[26px] font-semibold text-plum tracking-[-0.01em] mb-3">
             Tentang Kami
           </h1>
           <div className="w-52 h-px bg-plum mx-auto mb-4" />
-          <p className="text-[12px] text-muted leading-[1.7] max-w-[1060px] mx-auto">
+          <p className="text-[12px] text-muted leading-[1.7] max-w-265 mx-auto">
             Mengenal lebih dekat{' '}
             <span className="font-semibold text-plum">YAYASAN INTAN MUTIA</span> sebagai wadah
             pendidikan dan kompetisi untuk mendukung potensi serta prestasi generasi muda Indonesia.
@@ -94,16 +94,16 @@ export default function TentangKamiPage() {
 
       {/* Hero Section */}
       <section className="bg-magenta/10 py-16 px-5">
-        <div className="max-w-[1200px] mx-auto">
+        <div className="max-w-300 mx-auto">
           <div className="flex items-start justify-between gap-6 mb-3">
             <span className="font-serif-custom italic text-magenta text-[18px] leading-none">
               Tentang Kami
             </span>
           </div>
-          <h2 className="font-serif-custom text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-plum tracking-[-0.01em] mb-5 leading-[1.08] max-w-[470px]">
+          <h2 className="font-serif-custom text-[32px] sm:text-[44px] lg:text-[48px] font-semibold text-plum tracking-[-0.01em] mb-5 leading-[1.08] max-w-117.5">
             Bersama tumbuh, berani berprestasi.
           </h2>
-          <p className="text-muted text-[14px] leading-[1.75] max-w-[470px]">
+          <p className="text-muted text-[14px] leading-[1.75] max-w-117.5">
             Yayasan Intan Mutia lahir dari keyakinan sederhana: setiap anak punya potensi yang
             layak diberi panggung. Kami menghadirkan kompetisi yang adil, buku yang mendidik, dan
             apresiasi yang tulus bagi para juara.
@@ -112,7 +112,7 @@ export default function TentangKamiPage() {
       </section>
 
       {/* Main Content */}
-      <div className="max-w-[1200px] mx-auto px-5 pt-15 pb-24 space-y-15">
+      <div className="max-w-300 mx-auto px-5 pt-15 pb-24 space-y-15">
         {/* Statistik (4 Kolom) */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
           {STATS.map((item) => (

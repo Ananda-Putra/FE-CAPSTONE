@@ -259,7 +259,7 @@ export default function ProfilAkunPage() {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 pt-10 pb-20">
+    <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <span className="text-magenta text-xs font-semibold uppercase tracking-wider block mb-1">
