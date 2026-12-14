@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, fetchPublicGalleries } from '@/lib/api';
 
 function formatRupiah(val, freeLabel = false) {
   const num = Number(val || 0);
@@ -91,17 +91,16 @@ export default function PublicLandingPage() {
     async function loadLandingData() {
       setLoading(true);
       try {
-        const [evRes, bookRes, galRes] = await Promise.all([
+        const [evRes, bookRes, galList] = await Promise.all([
           apiFetch('/events').catch(() => null),
           apiFetch('/books').catch(() => null),
-          apiFetch('/galleries').catch(() => null),
+          fetchPublicGalleries().catch(() => []),
         ]);
 
         if (!active) return;
 
         const evList = evRes?.data || evRes?.events || (Array.isArray(evRes) ? evRes : []);
         const bookList = bookRes?.data || bookRes?.books || (Array.isArray(bookRes) ? bookRes : []);
-        const galList = Array.isArray(galRes) ? galRes : galRes?.data || [];
 
         setEvents(evList.slice(0, 3));
         setBooks(bookList.slice(0, 4));

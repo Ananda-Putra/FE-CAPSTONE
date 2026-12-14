@@ -43,7 +43,7 @@ export const EMPTY_ADDR_FORM = {
   is_default: false,
 };
 
-export default function AddressForm({ initialValues, onSubmit, onCancel, submitting, submitLabel = 'SIMPAN' }) {
+export default function AddressForm({ initialValues, onSubmit, onCancel, submitting, submitLabel = 'SIMPAN', compact = false }) {
   const [form, setForm] = useState({ ...EMPTY_ADDR_FORM, ...initialValues });
   const [error, setError] = useState('');
 
@@ -77,6 +77,53 @@ export default function AddressForm({ initialValues, onSubmit, onCancel, submitt
     }
 
     onSubmit(cleaned);
+  }
+
+  if (compact) {
+    const rows = [
+      [['penerima', 'Nama Penerima *'], ['no_hp', 'No. Telepon (10–15 angka) *', 15]],
+      [['provinsi', 'Provinsi *'], ['kota', 'Kota / Kabupaten *']],
+      [['kecamatan', 'Kecamatan *'], ['kode_pos', 'Kode Pos (5 digit) *', 5]],
+    ];
+    return (
+      <form onSubmit={handleSubmit} className="border border-garis rounded-none p-7 bg-white mb-6 space-y-3 max-w-162.5">
+        {error && <p role="alert" className="text-xs font-semibold text-error">{error}</p>}
+        {rows.map((row) => (
+          <div key={row[0][0]} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {row.map(([field, placeholder, digits]) => (
+              <input
+                key={field}
+                type={field === 'no_hp' ? 'tel' : 'text'}
+                inputMode={digits ? 'numeric' : undefined}
+                maxLength={digits}
+                required
+                placeholder={placeholder}
+                value={form[field]}
+                onChange={(e) => updateField(field, digits
+                  ? sanitizeDigits(e.target.value, digits)
+                  : sanitizeLetters(e.target.value))}
+                className="min-h-12 px-3 py-2 border border-garis rounded-none text-xs"
+              />
+            ))}
+          </div>
+        ))}
+        <textarea
+          rows={2}
+          required
+          placeholder="Alamat Lengkap (Jalan, RT/RW, Nomor Rumah) *"
+          value={form.alamat_lengkap}
+          onChange={(e) => updateField('alamat_lengkap', e.target.value)}
+          className="min-h-12 w-full px-3 py-2 border border-garis rounded-none text-xs"
+        />
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex items-center justify-center bg-jingga text-white px-5 py-2.5 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
+        >
+          {submitting ? 'Menyimpan...' : 'Simpan Alamat'}
+        </button>
+      </form>
+    );
   }
 
   return (

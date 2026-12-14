@@ -465,7 +465,7 @@ export default function ProfilAkunPage() {
           )}
 
           {/* TAB 4: ALAMAT PENGIRIMAN */}
-          {tab === 'alamat' && <AddressManager {...addressBook} />}
+          {tab === 'alamat' && <AddressManager {...addressBook} profile />}
         </>
       )}
     </div>

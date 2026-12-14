@@ -440,12 +440,11 @@ function DetailEventContent() {
                         type="tel"
                         inputMode="numeric"
                         required
-                        placeholder="081234567890"
+                        placeholder="08xx xxxx xxxx"
                         value={form.no_whatsapp}
                         onChange={handleWhatsAppChange}
                         className="min-h-12 w-full px-3.5 py-2.5 border border-garis rounded-none text-[0.85rem] focus:outline-none focus:border-jingga"
                       />
-                      <span className="text-xs text-muted">Gunakan 9–14 digit, diawali 08.</span>
                     </div>
                   </div>
 

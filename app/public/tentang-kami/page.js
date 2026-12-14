@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { fetchPublicGalleries } from '@/lib/api';
 
 const STATS = [
   { label: 'Tahun berdiri', value: '2022' },
@@ -43,13 +43,8 @@ const PRESTASI_LIST = [
 const FALLBACK_GALERI = [
   {
     id: 'default-1',
-    gambar_url: '/aset/dokumentasi1.jpg',
-    judul: 'Momen Kompetisi Yayasan Intan Mutia 1',
-  },
-  {
-    id: 'default-2',
-    gambar_url: '/aset/dokumentasi2.jpg',
-    judul: 'Momen Kompetisi Yayasan Intan Mutia 2',
+    gambar_url: '/aset/dokumentasi1.webp',
+    judul: 'Momen Kompetisi Yayasan Intan Mutia',
   },
 ];
 
@@ -58,10 +53,9 @@ export default function TentangKamiPage() {
 
   useEffect(() => {
     let active = true;
-    apiFetch('/galleries')
-      .then((res) => {
+    fetchPublicGalleries()
+      .then((list) => {
         if (!active) return;
-        const list = Array.isArray(res) ? res : res?.data || [];
         if (list.length > 0) {
           setGalleries(list);
         }
