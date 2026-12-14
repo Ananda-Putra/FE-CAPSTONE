@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import AddressManager, { useAddresses } from '@/app/components/public/AddressManager';
 import { API_URL, apiFetch } from '@/lib/api';
+import useCatalog from '../useCatalog';
 
 function formatRupiah(val) {
   return `Rp ${Number(val || 0).toLocaleString('id-ID')}`;
@@ -21,6 +22,54 @@ function normalizeSpaces(val) {
 function getErrorMessage(err, fallback) {
   const firstFieldError = err?.errors ? Object.values(err.errors).flat()[0] : null;
   return firstFieldError || err?.message || fallback;
+}
+
+function HistoryList({ history, setPage, emptyMessage, children }) {
+  const { items, meta, loading, error, retry } = history;
+  if (loading) return <p role="status" className="text-sm text-muted">Memuat riwayat...</p>;
+  if (error) {
+    return (
+      <div role="alert" className="text-sm text-error">
+        Gagal memuat riwayat.
+        <button type="button" onClick={retry} className="ml-3 underline cursor-pointer">
+          Coba lagi
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {items.length === 0 ? (
+        <div className="border border-garis p-10 text-center text-sm text-muted bg-white">
+          {emptyMessage}
+        </div>
+      ) : children}
+      {meta.last_page > 1 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <span>Halaman {meta.current_page} dari {meta.last_page}</span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={meta.current_page <= 1}
+              onClick={() => setPage(meta.current_page - 1)}
+              className="min-h-12 px-3.5 border border-garis font-semibold disabled:opacity-40 cursor-pointer"
+            >
+              Sebelumnya
+            </button>
+            <button
+              type="button"
+              disabled={meta.current_page >= meta.last_page}
+              onClick={() => setPage(meta.current_page + 1)}
+              className="min-h-12 px-3.5 border border-garis font-semibold disabled:opacity-40 cursor-pointer"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function ProfilAkunPage() {
@@ -47,8 +96,10 @@ export default function ProfilAkunPage() {
     return () => clearTimeout(timer);
   }, [otpCooldown]);
 
-  const [registrations, setRegistrations] = useState([]);
-  const [orders, setOrders] = useState([]);
+  const [registrationPage, setRegistrationPage] = useState(1);
+  const [orderPage, setOrderPage] = useState(1);
+  const registrations = useCatalog(loading ? null : 'registrations', registrationPage);
+  const orders = useCatalog(loading ? null : 'orders', orderPage);
   const addressBook = useAddresses();
   const [downloadingCertId, setDownloadingCertId] = useState(null);
 
@@ -59,11 +110,7 @@ export default function ProfilAkunPage() {
       return;
     }
 
-    Promise.all([
-      apiFetch('/me'),
-      apiFetch('/registrations').catch(() => ({ data: [] })),
-      apiFetch('/orders').catch(() => ({ data: [] })),
-    ]).then(([meRes, regRes, ordRes]) => {
+    apiFetch('/me').then((meRes) => {
       const u = meRes?.user || meRes || {};
       localStorage.setItem('user', JSON.stringify(u));
       setSavedEmail(u.email || '');
@@ -74,8 +121,6 @@ export default function ProfilAkunPage() {
         phone: u.phone || '',
       });
 
-      setRegistrations(Array.isArray(regRes) ? regRes : regRes?.data || []);
-      setOrders(Array.isArray(ordRes) ? ordRes : ordRes?.data || []);
       setLoading(false);
     }).catch(() => {
       localStorage.removeItem('token');
@@ -208,8 +253,8 @@ export default function ProfilAkunPage() {
       <div className="flex flex-wrap gap-2 border-b border-garis pb-4 mb-8">
         {[
           { key: 'profil', label: 'Data Diri' },
-          { key: 'event', label: `Event Saya (${registrations.length})` },
-          { key: 'pesanan', label: `Pesanan Buku (${orders.length})` },
+          { key: 'event', label: 'Event Saya', total: registrations.meta.total },
+          { key: 'pesanan', label: 'Pesanan Buku', total: orders.meta.total },
           { key: 'alamat', label: `Alamat (${addressBook.addresses.length})` },
         ].map((t) => (
           <button
@@ -225,7 +270,7 @@ export default function ProfilAkunPage() {
                 : 'bg-gading text-muted hover:bg-garis'
             } min-h-12`}
           >
-            {t.label}
+            {t.label}{t.total != null && ` (${t.total})`}
           </button>
         ))}
       </div>
@@ -375,93 +420,89 @@ export default function ProfilAkunPage() {
 
           {/* TAB 2: EVENT SAYA & SERTIFIKAT */}
           {tab === 'event' && (
-            <div className="space-y-4">
-              {registrations.length === 0 ? (
-                <div className="border border-garis rounded-none p-10 text-center text-sm text-muted bg-white">
-                  Kamu belum mendaftar event apa pun.
-                </div>
-              ) : (
-                registrations.map((reg) => (
-                  <div
-                    key={reg.id}
-                    className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
-                  >
-                    <div>
-                      <span className="text-xs font-semibold text-magenta uppercase">
-                        {reg.kode} · {reg.status}
-                      </span>
-                      <h3 className="text-base font-semibold text-plum mt-0.5">
-                        {reg.event?.judul || 'Kompetisi'}
-                      </h3>
-                      <p className="text-xs text-muted mt-1">
-                        Peserta: <strong className="text-plum">{reg.nama_lengkap}</strong> ·{' '}
-                        {reg.subject?.nama || '-'} ({reg.jenjang})
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      <Link
-                        href={`/public/pendaftaran/${reg.id}`}
-                        className="inline-flex items-center justify-center border border-garis hover:bg-gading px-4 py-2 rounded-none text-xs font-semibold uppercase text-muted min-h-12"
-                      >
-                        {reg.status === 'menunggu_bayar' ? 'Bayar Sekarang' : 'Detail / Kartu'}
-                      </Link>
-
-                      {reg.status === 'lunas' && (
-                        <button
-                          type="button"
-                          disabled={downloadingCertId === reg.id}
-                          onClick={() => handleDownloadCertificate(reg)}
-                          className="inline-flex items-center justify-center bg-jingga hover:bg-jingga text-white px-4 py-2 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
-                        >
-                          {downloadingCertId === reg.id ? 'Mengunduh...' : 'Unduh Sertifikat'}
-                        </button>
-                      )}
-                    </div>
+            <HistoryList
+              history={registrations}
+              setPage={setRegistrationPage}
+              emptyMessage="Kamu belum mendaftar event apa pun."
+            >
+              {registrations.items.map((reg) => (
+                <div
+                  key={reg.id}
+                  className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div>
+                    <span className="text-xs font-semibold text-magenta uppercase">
+                      {reg.kode} · {reg.status}
+                    </span>
+                    <h3 className="text-base font-semibold text-plum mt-0.5">
+                      {reg.event?.judul || 'Kompetisi'}
+                    </h3>
+                    <p className="text-xs text-muted mt-1">
+                      Peserta: <strong className="text-plum">{reg.nama_lengkap}</strong> ·{' '}
+                      {reg.subject?.nama || '-'} ({reg.jenjang})
+                    </p>
                   </div>
-                ))
-              )}
-            </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/public/pendaftaran/${reg.id}`}
+                      className="inline-flex items-center justify-center border border-garis hover:bg-gading px-4 py-2 rounded-none text-xs font-semibold uppercase text-muted min-h-12"
+                    >
+                      {reg.status === 'menunggu_bayar' ? 'Bayar Sekarang' : 'Detail / Kartu'}
+                    </Link>
+
+                    {reg.status === 'lunas' && (
+                      <button
+                        type="button"
+                        disabled={downloadingCertId === reg.id}
+                        onClick={() => handleDownloadCertificate(reg)}
+                        className="inline-flex items-center justify-center bg-jingga hover:bg-jingga text-white px-4 py-2 rounded-none text-xs font-semibold uppercase cursor-pointer min-h-12"
+                      >
+                        {downloadingCertId === reg.id ? 'Mengunduh...' : 'Unduh Sertifikat'}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </HistoryList>
           )}
 
           {/* TAB 3: PESANAN BUKU */}
           {tab === 'pesanan' && (
-            <div className="space-y-4">
-              {orders.length === 0 ? (
-                <div className="border border-garis rounded-none p-10 text-center text-sm text-muted bg-white">
-                  Belum ada riwayat pesanan buku.
-                </div>
-              ) : (
-                orders.map((ord) => (
-                  <div
-                    key={ord.id}
-                    className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
-                  >
-                    <div>
-                      <span className="text-xs font-semibold text-magenta uppercase">
-                        {ord.kode} · {ord.status}
-                      </span>
-                      <div className="text-sm font-semibold text-plum mt-1">
-                        {(ord.items || [])
-                          .map((it) => `${it.book?.judul || 'Buku'} (${it.qty}x)`)
-                          .join(', ')}
-                      </div>
-                      <div className="text-xs text-muted mt-1">
-                        Total:{' '}
-                        <strong className="text-plum">{formatRupiah(ord.total_harga)}</strong>
-                      </div>
+            <HistoryList
+              history={orders}
+              setPage={setOrderPage}
+              emptyMessage="Belum ada riwayat pesanan buku."
+            >
+              {orders.items.map((ord) => (
+                <div
+                  key={ord.id}
+                  className="border border-garis rounded-none p-5 bg-white flex flex-wrap items-center justify-between gap-4"
+                >
+                  <div>
+                    <span className="text-xs font-semibold text-magenta uppercase">
+                      {ord.kode} · {ord.status}
+                    </span>
+                    <div className="text-sm font-semibold text-plum mt-1">
+                      {(ord.items || [])
+                        .map((it) => `${it.book?.judul || 'Buku'} (${it.qty}x)`)
+                        .join(', ')}
                     </div>
-
-                    <Link
-                      href={`/public/pesanan/${ord.id}`}
-                      className="inline-flex items-center justify-center bg-plum hover:bg-magenta text-white px-4 py-2 rounded-none text-xs font-semibold uppercase min-h-12"
-                    >
-                      Lihat Status
-                    </Link>
+                    <div className="text-xs text-muted mt-1">
+                      Total:{' '}
+                      <strong className="text-plum">{formatRupiah(ord.total_harga)}</strong>
+                    </div>
                   </div>
-                ))
-              )}
-            </div>
+
+                  <Link
+                    href={`/public/pesanan/${ord.id}`}
+                    className="inline-flex items-center justify-center bg-plum hover:bg-magenta text-white px-4 py-2 rounded-none text-xs font-semibold uppercase min-h-12"
+                  >
+                    Lihat Status
+                  </Link>
+                </div>
+              ))}
+            </HistoryList>
           )}
 
           {/* TAB 4: ALAMAT PENGIRIMAN */}

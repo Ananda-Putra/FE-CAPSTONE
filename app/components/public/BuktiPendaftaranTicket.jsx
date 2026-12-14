@@ -23,7 +23,7 @@ function formatTanggalHari(val) {
 
 async function fetchLogoAsDataUrl() {
   for (const path of LOGO_CANDIDATES) {
-    try {
+    try { 
       const res = await fetch(encodeURI(path));
       if (!res.ok) continue;
       const blob = await res.blob();
