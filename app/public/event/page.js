@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '@/lib/api';
+import { useState } from 'react';
+import useCatalog from '../useCatalog';
 
 function formatTanggal(val) {
   if (!val) return '-';
@@ -36,39 +36,8 @@ function getEventBadge(event) {
 }
 
 export default function EventCatalogPage() {
-  const [events, setEvents] = useState([]);
-  const [meta, setMeta] = useState({ current_page: 1, last_page: 1, total: 0 });
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  const loadEvents = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const res = await apiFetch(`/events?page=${page}`);
-      const list = Array.isArray(res) ? res : res?.data || [];
-      setEvents(list);
-
-      if (!Array.isArray(res) && res?.last_page) {
-        setMeta({
-          current_page: res.current_page || 1,
-          last_page: res.last_page || 1,
-          total: res.total ?? list.length,
-        });
-      } else {
-        setMeta({ current_page: 1, last_page: 1, total: list.length });
-      }
-    } catch (err) {
-      setError(err.message || 'Gagal memuat daftar event.');
-    } finally {
-      setLoading(false);
-    }
-  }, [page]);
-
-  useEffect(() => {
-    loadEvents();
-  }, [loadEvents]);
+  const { items: events, meta, loading, error } = useCatalog('events', page);
 
   return (
     <div className="max-w-300 mx-auto px-5 pt-10 pb-20">
@@ -84,13 +53,11 @@ export default function EventCatalogPage() {
         </p>
       </header>
 
-      {error && (
+      {error ? (
         <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
           {error}
         </div>
-      )}
-
-      {loading ? (
+      ) : loading ? (
         <p className="text-sm text-muted">Memuat daftar event...</p>
       ) : events.length === 0 ? (
         <div className="border border-garis rounded-none p-12 text-center text-sm text-muted">
@@ -185,7 +152,7 @@ export default function EventCatalogPage() {
         </div>
       )}
 
-      {meta.last_page > 1 && (
+      {!loading && meta.last_page > 1 && (
         <div className="flex items-center justify-between mt-8 text-xs text-muted">
           <span>
             Halaman {meta.current_page} dari {meta.last_page}

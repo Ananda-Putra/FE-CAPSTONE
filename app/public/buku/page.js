@@ -1,54 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
+import useCatalog from '../useCatalog';
 
 function formatRupiah(val) {
   return `Rp. ${Number(val || 0).toLocaleString('id-ID')}`;
 }
 
 export default function KoleksiBukuPage() {
-  const [books, setBooks] = useState([]);
-  const [meta, setMeta] = useState({ current_page: 1, last_page: 1, total: 0 });
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [loading, setLoading] = useState(true);
+  const { items: books, meta, loading, error } = useCatalog('books', page, searchQuery);
   const [addingId, setAddingId] = useState(null);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
-
-  const loadBooks = useCallback(async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      params.set('page', String(page));
-      if (searchQuery) params.set('q', searchQuery);
-
-      const res = await apiFetch(`/books?${params.toString()}`);
-      const list = Array.isArray(res) ? res : res?.data || [];
-      setBooks(list);
-
-      if (!Array.isArray(res) && res?.last_page) {
-        setMeta({
-          current_page: res.current_page || 1,
-          last_page: res.last_page || 1,
-          total: res.total ?? list.length,
-        });
-      } else {
-        setMeta({ current_page: 1, last_page: 1, total: list.length });
-      }
-    } catch (err) {
-      setFeedback({ type: 'error', text: err.message || 'Gagal memuat koleksi buku.' });
-    } finally {
-      setLoading(false);
-    }
-  }, [page, searchQuery]);
-
-  useEffect(() => {
-    loadBooks();
-  }, [loadBooks]);
 
   function handleSearch(e) {
     e.preventDefault();
@@ -153,7 +121,11 @@ export default function KoleksiBukuPage() {
       )}
 
       {/* Grid Buku */}
-      {loading ? (
+      {error ? (
+        <div role="alert" className="min-h-12 mb-6 px-4 py-3 border bg-error/10 border-error text-error text-xs font-semibold">
+          {error}
+        </div>
+      ) : loading ? (
         <p className="text-sm text-muted">Memuat koleksi buku...</p>
       ) : books.length === 0 ? (
         <div className="border border-garis rounded-none p-12 text-center text-sm text-muted">
@@ -240,7 +212,7 @@ export default function KoleksiBukuPage() {
       )}
 
       {/* Pagination */}
-      {meta.last_page > 1 && (
+      {!loading && meta.last_page > 1 && (
         <div className="flex items-center justify-between mt-8 text-xs text-muted">
           <span>
             Halaman {meta.current_page} dari {meta.last_page}
