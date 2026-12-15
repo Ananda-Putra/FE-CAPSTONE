@@ -1,7 +1,24 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '@/lib/api';
+
+function readList(response, key) {
+  const items = Array.isArray(response) ? response : response?.[key] ?? response?.data;
+  if (!Array.isArray(items)) throw new Error(`Format daftar ${key} tidak sesuai.`);
+  return items;
+}
+
+async function fetchEventFilters(signal) {
+  const first = await apiFetch('/events', { signal });
+  const events = [...readList(first, 'events')];
+  const lastPage = first.meta?.last_page ?? first.last_page ?? 1;
+  for (let page = 2; page <= lastPage; page++) {
+    const response = await apiFetch(`/events?page=${page}`, { signal });
+    events.push(...readList(response, 'events'));
+  }
+  return events;
+}
 
 function getMedalBadge(rank) {
   const r = Number(rank);
@@ -31,29 +48,23 @@ function getMedalBadge(rank) {
 
 export default function NominasiJuaraPage() {
   const [events, setEvents] = useState([]);
-  const [winners, setWinners] = useState([]);
+  const [eventError, setEventError] = useState('');
+  const [result, setResult] = useState(null);
 
   const [selectedEventId, setSelectedEventId] = useState('');
   const [selectedSubjectId, setSelectedSubjectId] = useState('');
   const [selectedJenjang, setSelectedJenjang] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
   useEffect(() => {
-    let active = true;
-    apiFetch('/events')
-      .then((res) => {
-        if (!active) return;
-        const list = Array.isArray(res) ? res : res?.data || [];
-        setEvents(list);
-      })
-      .catch(() => {});
+    const controller = new AbortController();
+    fetchEventFilters(controller.signal)
+      .then(setEvents)
+      .catch(() => {
+        if (!controller.signal.aborted) setEventError('Gagal memuat filter event dan mata pelajaran.');
+      });
 
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, []);
 
   const availableSubjects = useMemo(() => {
@@ -70,31 +81,29 @@ export default function NominasiJuaraPage() {
     return Array.from(map.values());
   }, [events, selectedEventId]);
 
-  const loadWinners = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const params = new URLSearchParams();
-      if (selectedEventId) params.set('event_id', selectedEventId);
-      if (selectedSubjectId) params.set('subject_id', selectedSubjectId);
-
-      const query = params.toString();
-      const res = await apiFetch(query ? `/juara?${query}` : '/juara');
-      const list = Array.isArray(res) ? res : res?.data || [];
-      setWinners(list);
-    } catch (err) {
-      setError(err.message || 'Gagal memuat daftar juara.');
-    } finally {
-      setLoading(false);
-    }
-  }, [selectedEventId, selectedSubjectId]);
+  const params = new URLSearchParams();
+  if (selectedEventId) params.set('event_id', selectedEventId);
+  if (selectedSubjectId) params.set('subject_id', selectedSubjectId);
+  const path = params.size ? `/juara?${params}` : '/juara';
 
   useEffect(() => {
-    loadWinners();
-  }, [loadWinners]);
+    const controller = new AbortController();
+    apiFetch(path, { signal: controller.signal })
+      .then((res) => {
+        if (!controller.signal.aborted) setResult({ path, winners: readList(res, 'juara') });
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setResult({ path, error: err.message || 'Gagal memuat daftar juara.' });
+        }
+      });
+    return () => controller.abort();
+  }, [path]);
 
+  const loading = result?.path !== path;
+  const winners = result?.winners;
   const filteredWinners = useMemo(() => {
-    return winners.filter((item) => {
+    return (winners ?? []).filter((item) => {
       if (selectedJenjang && String(item.jenjang).toUpperCase() !== selectedJenjang) {
         return false;
       }
@@ -199,15 +208,17 @@ export default function NominasiJuaraPage() {
           </div>
         </div>
 
-        {error && (
-          <div className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
-            {error}
+        {eventError && (
+          <div role="alert" className="min-h-12 mb-6 px-4 py-3 rounded-none bg-error/10 border border-error text-error text-xs font-semibold">
+            {eventError}
           </div>
         )}
 
         {/* Tabel Daftar Juara */}
         {loading ? (
           <p className="text-sm text-muted">Memuat daftar para juara...</p>
+        ) : result.error ? (
+          <p role="alert" className="text-sm text-error">{result.error}</p>
         ) : filteredWinners.length === 0 ? (
           <div className="border border-garis rounded-none p-12 text-center text-sm text-muted bg-white">
             Belum ada data juara yang sesuai dengan filter.
